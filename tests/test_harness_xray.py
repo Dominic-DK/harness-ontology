@@ -10,7 +10,12 @@ LIVE_SCAN = ROOT / "docs" / "live-scan.json"
 ATLAS_HTML = ROOT / "docs" / "index.html"
 ONTOLOGY_MD = ROOT / "ONTOLOGY.md"
 SUITE_MD = ROOT / "SUITE_ALIGNMENT.md"
-README_MD = ROOT / "README.md"
+READMES = (
+    ROOT / "README.md",
+    ROOT / "README.ko.md",
+    ROOT / "README.ja.md",
+    ROOT / "README.zh-CN.md",
+)
 
 SECRET_RE = re.compile(
     r"(sk-ant-[A-Za-z0-9_-]{16,}|sk-proj-[A-Za-z0-9_-]{16,}|AIza[0-9A-Za-z_-]{20,}|ghp_[A-Za-z0-9]{20,}|gho_[A-Za-z0-9]{20,}|Bearer\s+[A-Za-z0-9._-]{20,})"
@@ -36,14 +41,31 @@ class TestHarnessOntologyV2(unittest.TestCase):
         self.assertGreaterEqual(len(self.scan["rosetta_stone"]), 10)
         self.assertEqual(set(self.scan["spawn_rules_matrix"].keys()), {"main", "fork", "subagent", "teammate", "headless"})
 
-    def test_skill_drift_three_buckets(self) -> None:
+    def test_skill_drift_and_zero_broken_stubs(self) -> None:
         drift = self.scan["skill_drift"]
-        self.assertEqual(set(drift.keys()), {"linked_shared", "duplicated_identical", "drifted_copies"})
-        total = sum(len(v) for v in drift.values())
-        self.assertGreater(total, 0)
+        expected_keys = {
+            "linked_shared",
+            "stubbed_by_harnist",
+            "duplicated_identical",
+            "drifted_copies",
+            "vendor_builtin_variants",
+            "broken_stubs",
+        }
+        self.assertEqual(set(drift.keys()), expected_keys)
+        self.assertEqual(len(drift["drifted_copies"]), 0)
+        self.assertEqual(len(drift["duplicated_identical"]), 0)
+        self.assertEqual(len(drift["broken_stubs"]), 0)
+        self.assertGreater(len(drift["linked_shared"]) + len(drift["stubbed_by_harnist"]), 0)
+
+    def test_public_nda_safe_invariants(self) -> None:
+        self.assertTrue(self.scan["summary"]["nda_safe"])
+        raw_json = LIVE_SCAN.read_text(encoding="utf-8")
+        self.assertNotIn("/Users/", raw_json)
+        self.assertNotIn("/Users/", self.html)
 
     def test_zero_secret_invariant(self) -> None:
-        for path in (LIVE_SCAN, ATLAS_HTML, ONTOLOGY_MD, SUITE_MD, README_MD):
+        for path in (LIVE_SCAN, ATLAS_HTML, ONTOLOGY_MD, SUITE_MD, *READMES):
+            self.assertTrue(path.exists(), f"Missing file: {path.name}")
             text = path.read_text(encoding="utf-8")
             self.assertIsNone(SECRET_RE.search(text), f"Secret-like pattern found in {path.name}")
 
@@ -53,7 +75,7 @@ class TestHarnessOntologyV2(unittest.TestCase):
         self.assertGreater(sims["claude-bare"]["amputated_count"], 0)
 
     def test_no_tilde_in_markdown_prose(self) -> None:
-        for path in (ONTOLOGY_MD, SUITE_MD, README_MD):
+        for path in (ONTOLOGY_MD, SUITE_MD, *READMES):
             in_code = False
             for idx, ln in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
                 if ln.strip().startswith("```"):

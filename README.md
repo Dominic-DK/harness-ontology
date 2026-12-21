@@ -1,23 +1,72 @@
-# Harness Standard Ontology (HSO v2.0) — Dominic Harness Suite Unified Hub
+<p align="center">
+  <img src="assets/banner.svg" alt="Harness Standard Ontology (HSO v2.0) — Dominic Harness Suite Unified Hub" width="100%" />
+</p>
 
-보이지 않고 잡히지 않던 **"AI 에이전트 하네스(Harness)"** 개념을 **5대 실행 그릇(`V1`-`V5`) × 7대 고정 코퍼스·제어 축(`C1`-`C7`) × 4단계 실재성 상태(`S1`-`S4`) × 4대 스폰 전달 규칙(`P1`-`P4`) × 7대 결합·변이 연산자(`O1`-`O7`)**의 직교 온톨로지로 표준화하고, 기존 하네스 제품군(`harness-map`, `codex-harness-research`, `harnist`, `harnel`, `foundry-doctor`)의 모든 용어와 스키마를 하나의 통합 계층과 오프라인 인터랙티브 아틀라스로 정렬한 프로젝트입니다.
+<p align="center">
+  <strong>English</strong> · <a href="README.ko.md">한국어</a> · <a href="README.ja.md">日本語</a> · <a href="README.zh-CN.md">简体中文</a>
+</p>
 
-## 구성 요소
+<p align="center">
+  <a href="https://dominic-dk.github.io/harness-ontology/">Live Interactive Atlas (GitHub Pages)</a> ·
+  <a href="ONTOLOGY.md">HSO v2.0 Specification</a> ·
+  <a href="SUITE_ALIGNMENT.md">Suite Alignment &amp; Rosetta Stone</a> ·
+  <a href="schema/hso-v2.schema.json">JSON Schema</a>
+</p>
 
-- `SUITE_ALIGNMENT.md`: 5대 프로젝트(`harness-ontology` -> `harness-map` -> `harnist` -> `harnel` -> `foundry-doctor`) 통합 수직 파이프라인 및 1:1 코드 심볼 로제타 스톤
-- `ONTOLOGY.md`: HSO v2.0 공식 표준 명세서 및 Claude Code CLI(`2.1.348`) · AGY CLI(`1.6.1`) · Codex CLI(`0.172.0`) 1차 실물 딥다이브 해부
-- `schema/hso-v2.schema.json` & `schema/hso-v2.context.jsonld`: 기계 가독형 JSON Schema 및 JSON-LD 컨텍스트
-- `harness_xray.py`: 외부 의존성 없는 Python 3.9+ 로컬 실측 스캐너 (Zero-Secret, 6개 스위트 저장소 실시간 프로브, SHA-256 기반 멀티런타임 스킬 드리프트 3분류 `linked_shared`/`duplicated_identical`/`drifted_copies`)
-- `docs/index.html`: 외부 CDN 없이 로컬에서 즉시 열어 탐색할 수 있는 5대 뷰 오프라인 인터랙티브 아틀라스
-- `tests/test_harness_xray.py`: HSO v2.0 온톨로지 완전성, 스위트 프로브, SHA-256 드리프트 분류, Zero-Secret 불변식, HTML/JS 문법 검증 단위 테스트
+# Harness Standard Ontology (HSO v2.0)
 
-## 빠른 실행
+**Harness Standard Ontology (HSO v2.0)** brings the invisible, overloaded word **"AI agent harness"** down from hand-waving abstraction into a deterministic, orthogonal engineering ontology and live local X-Ray scanner.
+
+Whether an agent runs inside a consumer desktop app (ChatGPT / Claude Desktop), an agentic IDE (Antigravity / Cursor), a first-party sovereign CLI (`claude`, `agy`, `codex`), a multiplexer/supervisor substrate (`herdr`, `tmux`, Harnel L5), or an ephemeral spawned subagent, HSO v2.0 locates every influencing corpus and control boundary on a single coordinate system:
+
+- **5 Execution Vessels (`V1`-`V5`)**: Consumer GUI App, Agentic IDE / Hybrid Host, First-Party Sovereign CLI, Multiplexer & Supervisor Substrate, Ephemeral Spawned Subagent.
+- **7 Fixed Corpus & Control Axes (`C1`-`C7`)**: Constitutional Vendor Core, Hierarchical Directive Corpus, Progressive Capability Corpus, Tool & External Perception Surface, State/Memory/Artifact Ledger, Execution Boundary & Permission Envelope, Lifecycle Interceptors & Multi-Model Loop.
+- **4 Epistemic Reality States (`S1`-`S4`)**: `Declared` -> `Applied` -> `Exposed` -> `Used` (grounded in `codex-harness-research` and `harnist`).
+- **4 Spawn Propagation Modes (`P1`-`P4`)**: `Carry`, `Reload`, `Cond`, `Cut` (aligned 1:1 with `harness-map` `SPAWN_RULES`).
+- **7 Composition & Mutation Operators (`O1`-`O7`)**: `Override`, `Cascade & Concat`, `Merge (Deny-Wins)`, `Run-All`, `Demote & Lazy-Load`, `Snapshot & Freeze`, `Scrub & Amputate`.
+
+## Dominic Harness Suite — 5-Stage Unified Pipeline
+
+HSO v2.0 serves as the **Stage 0 vocabulary & X-Ray hub** unifying five companion repositories into one closed meta-engineering pipeline:
+
+| Stage | Repository | Role in the Pipeline | HSO Coordinates Owned |
+| --- | --- | --- | --- |
+| **Stage 0** | **[harness-ontology](https://github.com/Dominic-DK/harness-ontology)** *(this repo)* | Standard vocabulary, JSON Schema/JSON-LD, local X-Ray scanner, offline interactive Atlas | `V1`-`V5`, `C1`-`C7`, `S1`-`S3`, `O1`-`O7` |
+| **Stage 1** | **[harness-map](https://github.com/Dominic-DK/harness-map)** | Directory (`--cwd`) & spawn propagation map, cross-runtime drift diagnostics, 6-area scorecard | `V3`, `V5`, `S1`-`S3`, `P1`-`P4`, `O1`-`O4` |
+| **Stage 2** | **[harnist](https://github.com/Dominic-DK/harnist)** | Usage-driven skill diet (`Unused`/`Narrow`/`Common`), `base`/`domain`/`project` modules, `harnist-stub` & `roles:` slimming | `V3`, `V5`, `C2`-`C4`, `S3`-`S4`, `O5`, `O7` |
+| **Stage 3** | **[harnel](https://github.com/Dominic-DK/harnel)** | 7-layer enterprise multi-machine topology (entry, gateways, observability, supervisor, isolated host, wiki) | `V1`-`V5`, `C5`-`C7`, `S4` |
+| **Stage 4** | **[foundry-doctor](https://github.com/Dominic-DK/foundry-doctor)** | Multi-model agent team forging (`--owned-path` + cross-family critique) & deterministic 5-axis (80 design + 20 maturity) audit/cure | `V3`-`V5`, `C6`-`C7`, `S1`-`S4`, `O7` |
+
+## What Is Inside
+
+- `ONTOLOGY.md`: Formal HSO v2.0 specification plus first-party CLI deep-dive (`claude` CLI, `agy` CLI, `codex` CLI).
+- `SUITE_ALIGNMENT.md`: 5-stage vertical pipeline and 1:1 Rosetta Stone mapping across every suite repository.
+- `schema/hso-v2.schema.json` & `schema/hso-v2.context.jsonld`: Machine-readable JSON Schema and JSON-LD context.
+- `harness_xray.py`: Zero-dependency Python 3.9+ scanner with Zero-Secret invariant, `--nda-safe` anonymization for public publishing, `harnist-stub` awareness (`linked_shared` / `stubbed_by_harnist` / `duplicated_identical` / `drifted_copies` / `broken_stubs`), and spawn-amputation simulation.
+- `docs/index.html`: Self-contained offline 5-view interactive Atlas with 4-language UI (`KO · EN · JA · ZH`), zero external CDN dependencies, and GitHub Pages support.
+- `tests/test_harness_xray.py`: Automated contract tests covering schema completeness, drift invariants, NDA anonymization, Zero-Secret checks, and inline JS syntax verification (`node --check`).
+
+## Quick Start
 
 ```bash
+# Public NDA-safe scan (anonymizes private skills, local MCPs, and local paths)
 python3 harness_xray.py \
-  --workspace /Users/dk/Documents/github/new-idea/Projects \
+  --workspace /path/to/your/workspace \
+  --nda-safe \
   --json-out docs/live-scan.json \
   --inject-html docs/index.html
 
+# Full local unmasked scan (git-ignored under _workspace/)
+cp docs/index.html _workspace/local-atlas.html
+python3 harness_xray.py \
+  --workspace /path/to/your/workspace \
+  --json-out _workspace/local-scan.json \
+  --inject-html _workspace/local-atlas.html
+
+# Run contract tests
 python3 -m unittest discover -s tests -v
 ```
+
+## License
+
+MIT License — see `LICENSE`.

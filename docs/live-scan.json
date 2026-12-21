@@ -1,7 +1,7 @@
 {
   "schema_version": "hso-v2.0",
-  "generated_at": "2026-12-21T01:35:49+00:00",
-  "workspace": "~/Documents/github/new-idea/Projects",
+  "generated_at": "2026-12-21T01:49:42+00:00",
+  "workspace": "~/workspace",
   "ontology": {
     "vessels": [
       {
@@ -355,9 +355,9 @@
       "stage": "Stage 0 · 표준 어휘·엑스레이",
       "name": "harness-ontology (HSO v2.0)",
       "exists": true,
-      "path_display": "~/Documents/github/new-idea/Projects/harness-ontology",
+      "path_display": "~/suite/harness-ontology",
       "git_branch": "main",
-      "git_head": "d0db0f7",
+      "git_head": "ded6a77",
       "git_date": "2026-12-21",
       "role_ko": "5대 실행 그릇(V1-V5), 7대 코퍼스 축(C1-C7), 4단계 실재성(S1-S4), 7연산자(O1-O7) 공통 표준과 실시간 엑스레이 스캐너.",
       "owns": [
@@ -377,7 +377,7 @@
       "stage": "Stage 1 · 관측·조립 지도",
       "name": "harness-map v2.0",
       "exists": true,
-      "path_display": "~/Documents/github/harness-map-public",
+      "path_display": "~/suite/harness-map",
       "git_branch": "main",
       "git_head": "8887509",
       "git_date": "2026-12-15",
@@ -400,7 +400,7 @@
       "stage": "Stage 1b · 크로스런타임 실증",
       "name": "codex-harness-research",
       "exists": true,
-      "path_display": "~/Documents/github/codex-harness-research",
+      "path_display": "~/suite/codex-harness-research",
       "git_branch": "-",
       "git_head": "-",
       "git_date": "-",
@@ -420,7 +420,7 @@
       "stage": "Stage 2 · 감량·모듈 패키지 매니저",
       "name": "harnist (+ lens · runtime)",
       "exists": true,
-      "path_display": "~/Documents/github/harnist",
+      "path_display": "~/suite/harnist",
       "git_branch": "main",
       "git_head": "f030a31",
       "git_date": "2026-12-15",
@@ -445,7 +445,7 @@
       "stage": "Stage 3 · 사내 멀티머신 배치",
       "name": "harnel (7-Layer Architecture)",
       "exists": true,
-      "path_display": "~/Documents/github/new-idea/Projects/harnel",
+      "path_display": "~/suite/harnel",
       "git_branch": "main",
       "git_head": "aee165b",
       "git_date": "2026-11-12",
@@ -464,7 +464,7 @@
       "stage": "Stage 4 · 주조·5축 품질 감리",
       "name": "foundry-doctor (forge + audit + cure)",
       "exists": true,
-      "path_display": "~/Documents/github/new-idea/Projects/foundry-doctor",
+      "path_display": "~/suite/foundry-doctor",
       "git_branch": "main",
       "git_head": "dbca998",
       "git_date": "2026-12-16",
@@ -717,10 +717,10 @@
       "inline_tokens": 6769
     },
     "C3": {
-      "count": 88,
-      "total_bytes": 827150,
-      "potential_tokens": 243277,
-      "inline_tokens": 5745
+      "count": 86,
+      "total_bytes": 814361,
+      "potential_tokens": 239515,
+      "inline_tokens": 5259
     },
     "C4": {
       "count": 12,
@@ -730,8 +730,8 @@
     },
     "C5": {
       "count": 7,
-      "total_bytes": 104983570,
-      "potential_tokens": 30877521,
+      "total_bytes": 104984260,
+      "potential_tokens": 30877724,
       "inline_tokens": 0
     },
     "C6": {
@@ -848,7 +848,7 @@
       "scope": "workspace",
       "kind": "directive_rule",
       "name": "CLAUDE.md",
-      "path_display": "~/Documents/github/new-idea/Projects/CLAUDE.md",
+      "path_display": "~/workspace/CLAUDE.md",
       "bytes": 295,
       "est_tokens": 87,
       "inline_tokens": 87,
@@ -865,7 +865,7 @@
       "scope": "workspace",
       "kind": "directive_rule",
       "name": "CLAUDE.md",
-      "path_display": "~/Documents/github/new-idea/CLAUDE.md",
+      "path_display": "~/repos/new-idea/CLAUDE.md",
       "bytes": 3437,
       "est_tokens": 1011,
       "inline_tokens": 1011,
@@ -882,7 +882,7 @@
       "scope": "plugin",
       "kind": "directive_rule",
       "name": "foundry-doctor/AGENTS.md",
-      "path_display": "~/Documents/github/new-idea/Projects/foundry-doctor/rules/AGENTS.md",
+      "path_display": "~/workspace/foundry-doctor/rules/AGENTS.md",
       "bytes": 1118,
       "est_tokens": 329,
       "inline_tokens": 329,
@@ -898,8 +898,8 @@
       "runtime": "shared",
       "scope": "user_shared",
       "kind": "skill",
-      "name": "aside-browser",
-      "path_display": "~/.agents/skills/aside-browser/SKILL.md",
+      "name": "skill-private-01",
+      "path_display": "~/.agents/skills/skill-private-01/SKILL.md",
       "bytes": 1330,
       "est_tokens": 391,
       "inline_tokens": 87,
@@ -907,7 +907,9 @@
       "epistemic_state": "S2",
       "meta": {
         "priority_rank": 2,
-        "sha256": "28723f6a65c2bc4e"
+        "sha256": "28723f6a65c2bc4e",
+        "is_stub": false,
+        "stub_valid": null
       }
     },
     {
@@ -925,7 +927,9 @@
       "epistemic_state": "S2",
       "meta": {
         "priority_rank": 2,
-        "sha256": "c54f39d1b7714b5e"
+        "sha256": "c54f39d1b7714b5e",
+        "is_stub": false,
+        "stub_valid": null
       }
     },
     {
@@ -935,7 +939,7 @@
       "scope": "user_shared",
       "kind": "skill",
       "name": "cast-collider",
-      "path_display": "~/Documents/github/new-idea/Projects/cast-collider/skills/cast-collider/SKILL.md",
+      "path_display": "~/workspace/cast-collider/skills/cast-collider/SKILL.md",
       "bytes": 7113,
       "est_tokens": 2092,
       "inline_tokens": 12,
@@ -943,7 +947,9 @@
       "epistemic_state": "S2",
       "meta": {
         "priority_rank": 2,
-        "sha256": "f779c4862bf24096"
+        "sha256": "f779c4862bf24096",
+        "is_stub": false,
+        "stub_valid": null
       }
     },
     {
@@ -961,7 +967,9 @@
       "epistemic_state": "S2",
       "meta": {
         "priority_rank": 2,
-        "sha256": "67c0b1d6418b080a"
+        "sha256": "67c0b1d6418b080a",
+        "is_stub": false,
+        "stub_valid": null
       }
     },
     {
@@ -979,7 +987,9 @@
       "epistemic_state": "S2",
       "meta": {
         "priority_rank": 2,
-        "sha256": "9b85cb54f923ef2c"
+        "sha256": "9b85cb54f923ef2c",
+        "is_stub": false,
+        "stub_valid": null
       }
     },
     {
@@ -988,8 +998,8 @@
       "runtime": "shared",
       "scope": "user_shared",
       "kind": "skill",
-      "name": "gongnyangi-ppt",
-      "path_display": "~/.agents/skills/gongnyangi-ppt/SKILL.md",
+      "name": "skill-private-02",
+      "path_display": "~/.agents/skills/skill-private-02/SKILL.md",
       "bytes": 15732,
       "est_tokens": 4627,
       "inline_tokens": 12,
@@ -997,7 +1007,9 @@
       "epistemic_state": "S2",
       "meta": {
         "priority_rank": 2,
-        "sha256": "8d490075865c6635"
+        "sha256": "8d490075865c6635",
+        "is_stub": false,
+        "stub_valid": null
       }
     },
     {
@@ -1015,7 +1027,9 @@
       "epistemic_state": "S2",
       "meta": {
         "priority_rank": 2,
-        "sha256": "8a60eb8d3ae26277"
+        "sha256": "8a60eb8d3ae26277",
+        "is_stub": false,
+        "stub_valid": null
       }
     },
     {
@@ -1033,7 +1047,9 @@
       "epistemic_state": "S2",
       "meta": {
         "priority_rank": 2,
-        "sha256": "83f3f2221ea03d30"
+        "sha256": "83f3f2221ea03d30",
+        "is_stub": false,
+        "stub_valid": null
       }
     },
     {
@@ -1051,29 +1067,13 @@
       "epistemic_state": "S2",
       "meta": {
         "priority_rank": 2,
-        "sha256": "f3b1976ed5627200"
+        "sha256": "f3b1976ed5627200",
+        "is_stub": false,
+        "stub_valid": null
       }
     },
     {
       "id": "art-0019",
-      "axis": "C3",
-      "runtime": "shared",
-      "scope": "user_shared",
-      "kind": "skill",
-      "name": "llm-assemble",
-      "path_display": "~/.agents/skills/llm-assemble.v1.bak/SKILL.md",
-      "bytes": 10424,
-      "est_tokens": 3066,
-      "inline_tokens": 12,
-      "loading_mode": "progressive",
-      "epistemic_state": "S2",
-      "meta": {
-        "priority_rank": 2,
-        "sha256": "3fa6e49a16ba2429"
-      }
-    },
-    {
-      "id": "art-0020",
       "axis": "C3",
       "runtime": "shared",
       "scope": "user_shared",
@@ -1087,17 +1087,19 @@
       "epistemic_state": "S2",
       "meta": {
         "priority_rank": 2,
-        "sha256": "03026087be428ef3"
+        "sha256": "03026087be428ef3",
+        "is_stub": false,
+        "stub_valid": null
       }
     },
     {
-      "id": "art-0021",
+      "id": "art-0020",
       "axis": "C3",
       "runtime": "shared",
       "scope": "user_shared",
       "kind": "skill",
       "name": "middle-out",
-      "path_display": "~/Documents/github/new-idea/Projects/middle-out/skills/middle-out/SKILL.md",
+      "path_display": "~/workspace/middle-out/skills/middle-out/SKILL.md",
       "bytes": 7707,
       "est_tokens": 2267,
       "inline_tokens": 12,
@@ -1105,11 +1107,13 @@
       "epistemic_state": "S2",
       "meta": {
         "priority_rank": 2,
-        "sha256": "29163f3aafe28950"
+        "sha256": "29163f3aafe28950",
+        "is_stub": false,
+        "stub_valid": null
       }
     },
     {
-      "id": "art-0022",
+      "id": "art-0021",
       "axis": "C3",
       "runtime": "shared",
       "scope": "user_shared",
@@ -1123,11 +1127,13 @@
       "epistemic_state": "S2",
       "meta": {
         "priority_rank": 2,
-        "sha256": "7eaceabe0b5f8579"
+        "sha256": "7eaceabe0b5f8579",
+        "is_stub": false,
+        "stub_valid": null
       }
     },
     {
-      "id": "art-0023",
+      "id": "art-0022",
       "axis": "C3",
       "runtime": "shared",
       "scope": "user_shared",
@@ -1141,7 +1147,29 @@
       "epistemic_state": "S2",
       "meta": {
         "priority_rank": 2,
-        "sha256": "57b95910b1eaee6d"
+        "sha256": "57b95910b1eaee6d",
+        "is_stub": false,
+        "stub_valid": null
+      }
+    },
+    {
+      "id": "art-0023",
+      "axis": "C3",
+      "runtime": "shared",
+      "scope": "user_shared",
+      "kind": "skill",
+      "name": "papercraft",
+      "path_display": "~/workspace/papercraft/skills/papercraft/SKILL.md",
+      "bytes": 29454,
+      "est_tokens": 8663,
+      "inline_tokens": 12,
+      "loading_mode": "progressive",
+      "epistemic_state": "S2",
+      "meta": {
+        "priority_rank": 2,
+        "sha256": "4e1ed9e51d21dd83",
+        "is_stub": false,
+        "stub_valid": null
       }
     },
     {
@@ -1150,16 +1178,18 @@
       "runtime": "shared",
       "scope": "user_shared",
       "kind": "skill",
-      "name": "papercraft",
-      "path_display": "~/Documents/github/new-idea/Projects/papercraft/skills/papercraft/SKILL.md",
-      "bytes": 29454,
-      "est_tokens": 8663,
-      "inline_tokens": 12,
+      "name": "skill-private-03",
+      "path_display": "~/.agents/skills/skill-private-03/SKILL.md",
+      "bytes": 3974,
+      "est_tokens": 1169,
+      "inline_tokens": 126,
       "loading_mode": "progressive",
       "epistemic_state": "S2",
       "meta": {
         "priority_rank": 2,
-        "sha256": "4e1ed9e51d21dd83"
+        "sha256": "51821026352fb6d2",
+        "is_stub": false,
+        "stub_valid": null
       }
     },
     {
@@ -1168,16 +1198,18 @@
       "runtime": "shared",
       "scope": "user_shared",
       "kind": "skill",
-      "name": "persona-country-analysis",
-      "path_display": "~/.agents/skills/persona-country-analysis/SKILL.md",
-      "bytes": 3974,
-      "est_tokens": 1169,
-      "inline_tokens": 126,
+      "name": "skill-private-04",
+      "path_display": "~/.agents/skills/skill-private-04/SKILL.md",
+      "bytes": 6065,
+      "est_tokens": 1784,
+      "inline_tokens": 198,
       "loading_mode": "progressive",
       "epistemic_state": "S2",
       "meta": {
         "priority_rank": 2,
-        "sha256": "51821026352fb6d2"
+        "sha256": "00d228eac41cedba",
+        "is_stub": false,
+        "stub_valid": null
       }
     },
     {
@@ -1186,16 +1218,18 @@
       "runtime": "shared",
       "scope": "user_shared",
       "kind": "skill",
-      "name": "persona-fgi",
-      "path_display": "~/.agents/skills/persona-fgi/SKILL.md",
-      "bytes": 6065,
-      "est_tokens": 1784,
-      "inline_tokens": 198,
+      "name": "skill-private-05",
+      "path_display": "~/.agents/skills/skill-private-05/SKILL.md",
+      "bytes": 7136,
+      "est_tokens": 2099,
+      "inline_tokens": 216,
       "loading_mode": "progressive",
       "epistemic_state": "S2",
       "meta": {
         "priority_rank": 2,
-        "sha256": "00d228eac41cedba"
+        "sha256": "cca352f6e95f24f9",
+        "is_stub": false,
+        "stub_valid": null
       }
     },
     {
@@ -1204,16 +1238,18 @@
       "runtime": "shared",
       "scope": "user_shared",
       "kind": "skill",
-      "name": "persona-idi",
-      "path_display": "~/.agents/skills/persona-idi/SKILL.md",
-      "bytes": 7136,
-      "est_tokens": 2099,
-      "inline_tokens": 216,
+      "name": "skill-private-06",
+      "path_display": "~/.agents/skills/skill-private-06/SKILL.md",
+      "bytes": 9324,
+      "est_tokens": 2742,
+      "inline_tokens": 253,
       "loading_mode": "progressive",
       "epistemic_state": "S2",
       "meta": {
         "priority_rank": 2,
-        "sha256": "cca352f6e95f24f9"
+        "sha256": "c6d0c8fadd2d6e9d",
+        "is_stub": false,
+        "stub_valid": null
       }
     },
     {
@@ -1222,16 +1258,18 @@
       "runtime": "shared",
       "scope": "user_shared",
       "kind": "skill",
-      "name": "persona-lightsim",
-      "path_display": "~/.agents/skills/persona-lightsim/SKILL.md",
-      "bytes": 9324,
-      "est_tokens": 2742,
-      "inline_tokens": 253,
+      "name": "skill-private-07",
+      "path_display": "~/.agents/skills/skill-private-07/SKILL.md",
+      "bytes": 7146,
+      "est_tokens": 2102,
+      "inline_tokens": 182,
       "loading_mode": "progressive",
       "epistemic_state": "S2",
       "meta": {
         "priority_rank": 2,
-        "sha256": "c6d0c8fadd2d6e9d"
+        "sha256": "7658c2fb5d936b02",
+        "is_stub": false,
+        "stub_valid": null
       }
     },
     {
@@ -1240,26 +1278,8 @@
       "runtime": "shared",
       "scope": "user_shared",
       "kind": "skill",
-      "name": "persona-research",
-      "path_display": "~/.agents/skills/persona-research/SKILL.md",
-      "bytes": 7146,
-      "est_tokens": 2102,
-      "inline_tokens": 182,
-      "loading_mode": "progressive",
-      "epistemic_state": "S2",
-      "meta": {
-        "priority_rank": 2,
-        "sha256": "7658c2fb5d936b02"
-      }
-    },
-    {
-      "id": "art-0030",
-      "axis": "C3",
-      "runtime": "shared",
-      "scope": "user_shared",
-      "kind": "skill",
-      "name": "reelforge",
-      "path_display": "~/Documents/github/reelforge/skills/reelforge/SKILL.md",
+      "name": "skill-private-08",
+      "path_display": "~/repos/reelforge/skills/skill-private-08/SKILL.md",
       "bytes": 9599,
       "est_tokens": 2823,
       "inline_tokens": 136,
@@ -1267,11 +1287,13 @@
       "epistemic_state": "S2",
       "meta": {
         "priority_rank": 2,
-        "sha256": "80518345306b4510"
+        "sha256": "80518345306b4510",
+        "is_stub": false,
+        "stub_valid": null
       }
     },
     {
-      "id": "art-0031",
+      "id": "art-0030",
       "axis": "C3",
       "runtime": "shared",
       "scope": "user_shared",
@@ -1285,11 +1307,13 @@
       "epistemic_state": "S2",
       "meta": {
         "priority_rank": 2,
-        "sha256": "5112f24a08f034f6"
+        "sha256": "5112f24a08f034f6",
+        "is_stub": false,
+        "stub_valid": null
       }
     },
     {
-      "id": "art-0032",
+      "id": "art-0031",
       "axis": "C3",
       "runtime": "shared",
       "scope": "user_shared",
@@ -1303,11 +1327,13 @@
       "epistemic_state": "S2",
       "meta": {
         "priority_rank": 2,
-        "sha256": "a9279dd9608d4f1f"
+        "sha256": "a9279dd9608d4f1f",
+        "is_stub": false,
+        "stub_valid": null
       }
     },
     {
-      "id": "art-0033",
+      "id": "art-0032",
       "axis": "C3",
       "runtime": "shared",
       "scope": "user_shared",
@@ -1321,17 +1347,19 @@
       "epistemic_state": "S2",
       "meta": {
         "priority_rank": 2,
-        "sha256": "e312d303cd091a1b"
+        "sha256": "e312d303cd091a1b",
+        "is_stub": false,
+        "stub_valid": null
       }
     },
     {
-      "id": "art-0034",
+      "id": "art-0033",
       "axis": "C3",
       "runtime": "shared",
       "scope": "user_shared",
       "kind": "skill",
       "name": "year-in-review",
-      "path_display": "~/Documents/github/new-idea/Projects/year-in-review/skills/year-in-review/SKILL.md",
+      "path_display": "~/workspace/year-in-review/skills/year-in-review/SKILL.md",
       "bytes": 9660,
       "est_tokens": 2841,
       "inline_tokens": 12,
@@ -1339,17 +1367,19 @@
       "epistemic_state": "S2",
       "meta": {
         "priority_rank": 2,
-        "sha256": "9d1350faae6df2c4"
+        "sha256": "9d1350faae6df2c4",
+        "is_stub": false,
+        "stub_valid": null
       }
     },
     {
-      "id": "art-0035",
+      "id": "art-0034",
       "axis": "C3",
       "runtime": "claude",
       "scope": "user_claude",
       "kind": "skill",
-      "name": "aside-browser",
-      "path_display": "~/.agents/skills/aside-browser/SKILL.md",
+      "name": "skill-private-01",
+      "path_display": "~/.agents/skills/skill-private-01/SKILL.md",
       "bytes": 1330,
       "est_tokens": 391,
       "inline_tokens": 87,
@@ -1357,7 +1387,29 @@
       "epistemic_state": "S2",
       "meta": {
         "priority_rank": 3,
-        "sha256": "28723f6a65c2bc4e"
+        "sha256": "28723f6a65c2bc4e",
+        "is_stub": false,
+        "stub_valid": null
+      }
+    },
+    {
+      "id": "art-0035",
+      "axis": "C3",
+      "runtime": "claude",
+      "scope": "user_claude",
+      "kind": "harnist_stub",
+      "name": "astra-team",
+      "path_display": "~/.claude/skills/astra-team/SKILL.md",
+      "bytes": 1109,
+      "est_tokens": 326,
+      "inline_tokens": 0,
+      "loading_mode": "progressive",
+      "epistemic_state": "S1",
+      "meta": {
+        "priority_rank": 3,
+        "sha256": "c201e114f60211cb",
+        "is_stub": true,
+        "stub_valid": true
       }
     },
     {
@@ -1366,16 +1418,18 @@
       "runtime": "claude",
       "scope": "user_claude",
       "kind": "skill",
-      "name": "astra-team",
-      "path_display": "~/.claude/skills/astra-team/SKILL.md",
-      "bytes": 1257,
-      "est_tokens": 370,
-      "inline_tokens": 26,
+      "name": "cast-collider",
+      "path_display": "~/workspace/cast-collider/skills/cast-collider/SKILL.md",
+      "bytes": 7113,
+      "est_tokens": 2092,
+      "inline_tokens": 12,
       "loading_mode": "progressive",
       "epistemic_state": "S2",
       "meta": {
         "priority_rank": 3,
-        "sha256": "465ad91a13611422"
+        "sha256": "f779c4862bf24096",
+        "is_stub": false,
+        "stub_valid": null
       }
     },
     {
@@ -1384,26 +1438,8 @@
       "runtime": "claude",
       "scope": "user_claude",
       "kind": "skill",
-      "name": "cast-collider",
-      "path_display": "~/Documents/github/new-idea/Projects/cast-collider/skills/cast-collider/SKILL.md",
-      "bytes": 7113,
-      "est_tokens": 2092,
-      "inline_tokens": 12,
-      "loading_mode": "progressive",
-      "epistemic_state": "S2",
-      "meta": {
-        "priority_rank": 3,
-        "sha256": "f779c4862bf24096"
-      }
-    },
-    {
-      "id": "art-0038",
-      "axis": "C3",
-      "runtime": "claude",
-      "scope": "user_claude",
-      "kind": "skill",
       "name": "critic_loop_research",
-      "path_display": "~/.claude/skills/critic_loop_research/SKILL.md",
+      "path_display": "~/.agents/skills/critic_loop_research/SKILL.md",
       "bytes": 23107,
       "est_tokens": 6796,
       "inline_tokens": 360,
@@ -1411,11 +1447,13 @@
       "epistemic_state": "S2",
       "meta": {
         "priority_rank": 3,
-        "sha256": "67c0b1d6418b080a"
+        "sha256": "67c0b1d6418b080a",
+        "is_stub": false,
+        "stub_valid": null
       }
     },
     {
-      "id": "art-0039",
+      "id": "art-0038",
       "axis": "C3",
       "runtime": "claude",
       "scope": "user_claude",
@@ -1429,29 +1467,33 @@
       "epistemic_state": "S2",
       "meta": {
         "priority_rank": 3,
-        "sha256": "9b85cb54f923ef2c"
+        "sha256": "9b85cb54f923ef2c",
+        "is_stub": false,
+        "stub_valid": null
+      }
+    },
+    {
+      "id": "art-0039",
+      "axis": "C3",
+      "runtime": "claude",
+      "scope": "user_claude",
+      "kind": "harnist_stub",
+      "name": "skill-private-02",
+      "path_display": "~/.claude/skills/skill-private-02/SKILL.md",
+      "bytes": 1187,
+      "est_tokens": 349,
+      "inline_tokens": 0,
+      "loading_mode": "progressive",
+      "epistemic_state": "S1",
+      "meta": {
+        "priority_rank": 3,
+        "sha256": "451cb30d984e9974",
+        "is_stub": true,
+        "stub_valid": true
       }
     },
     {
       "id": "art-0040",
-      "axis": "C3",
-      "runtime": "claude",
-      "scope": "user_claude",
-      "kind": "skill",
-      "name": "gongnyangi-ppt",
-      "path_display": "~/.claude/skills/gongnyangi-ppt/SKILL.md",
-      "bytes": 1319,
-      "est_tokens": 388,
-      "inline_tokens": 44,
-      "loading_mode": "progressive",
-      "epistemic_state": "S2",
-      "meta": {
-        "priority_rank": 3,
-        "sha256": "eefd0f7ccad68a8a"
-      }
-    },
-    {
-      "id": "art-0041",
       "axis": "C3",
       "runtime": "claude",
       "scope": "user_claude",
@@ -1465,29 +1507,33 @@
       "epistemic_state": "S2",
       "meta": {
         "priority_rank": 3,
-        "sha256": "8a60eb8d3ae26277"
+        "sha256": "8a60eb8d3ae26277",
+        "is_stub": false,
+        "stub_valid": null
+      }
+    },
+    {
+      "id": "art-0041",
+      "axis": "C3",
+      "runtime": "claude",
+      "scope": "user_claude",
+      "kind": "harnist_stub",
+      "name": "image-gen",
+      "path_display": "~/.claude/skills/image-gen/SKILL.md",
+      "bytes": 1184,
+      "est_tokens": 348,
+      "inline_tokens": 0,
+      "loading_mode": "progressive",
+      "epistemic_state": "S1",
+      "meta": {
+        "priority_rank": 3,
+        "sha256": "e1c6ca57f69629c3",
+        "is_stub": true,
+        "stub_valid": true
       }
     },
     {
       "id": "art-0042",
-      "axis": "C3",
-      "runtime": "claude",
-      "scope": "user_claude",
-      "kind": "skill",
-      "name": "image-gen",
-      "path_display": "~/.claude/skills/image-gen/SKILL.md",
-      "bytes": 1324,
-      "est_tokens": 389,
-      "inline_tokens": 48,
-      "loading_mode": "progressive",
-      "epistemic_state": "S2",
-      "meta": {
-        "priority_rank": 3,
-        "sha256": "1380845801e44bc7"
-      }
-    },
-    {
-      "id": "art-0043",
       "axis": "C3",
       "runtime": "claude",
       "scope": "user_claude",
@@ -1501,7 +1547,29 @@
       "epistemic_state": "S2",
       "meta": {
         "priority_rank": 3,
-        "sha256": "f3b1976ed5627200"
+        "sha256": "f3b1976ed5627200",
+        "is_stub": false,
+        "stub_valid": null
+      }
+    },
+    {
+      "id": "art-0043",
+      "axis": "C3",
+      "runtime": "claude",
+      "scope": "user_claude",
+      "kind": "harnist_stub",
+      "name": "maestro",
+      "path_display": "~/.claude/skills/maestro/SKILL.md",
+      "bytes": 1165,
+      "est_tokens": 343,
+      "inline_tokens": 0,
+      "loading_mode": "progressive",
+      "epistemic_state": "S1",
+      "meta": {
+        "priority_rank": 3,
+        "sha256": "39dc55a118db4bf3",
+        "is_stub": true,
+        "stub_valid": true
       }
     },
     {
@@ -1510,26 +1578,8 @@
       "runtime": "claude",
       "scope": "user_claude",
       "kind": "skill",
-      "name": "maestro",
-      "path_display": "~/.claude/skills/maestro/SKILL.md",
-      "bytes": 1313,
-      "est_tokens": 386,
-      "inline_tokens": 47,
-      "loading_mode": "progressive",
-      "epistemic_state": "S2",
-      "meta": {
-        "priority_rank": 3,
-        "sha256": "38c5066d9f0b2655"
-      }
-    },
-    {
-      "id": "art-0045",
-      "axis": "C3",
-      "runtime": "claude",
-      "scope": "user_claude",
-      "kind": "skill",
       "name": "middle-out",
-      "path_display": "~/Documents/github/new-idea/Projects/middle-out/skills/middle-out/SKILL.md",
+      "path_display": "~/workspace/middle-out/skills/middle-out/SKILL.md",
       "bytes": 7707,
       "est_tokens": 2267,
       "inline_tokens": 12,
@@ -1537,7 +1587,29 @@
       "epistemic_state": "S2",
       "meta": {
         "priority_rank": 3,
-        "sha256": "29163f3aafe28950"
+        "sha256": "29163f3aafe28950",
+        "is_stub": false,
+        "stub_valid": null
+      }
+    },
+    {
+      "id": "art-0045",
+      "axis": "C3",
+      "runtime": "claude",
+      "scope": "user_claude",
+      "kind": "harnist_stub",
+      "name": "ontologize",
+      "path_display": "~/.claude/skills/ontologize/SKILL.md",
+      "bytes": 1099,
+      "est_tokens": 323,
+      "inline_tokens": 0,
+      "loading_mode": "progressive",
+      "epistemic_state": "S1",
+      "meta": {
+        "priority_rank": 3,
+        "sha256": "5e2828d43f8c474f",
+        "is_stub": true,
+        "stub_valid": true
       }
     },
     {
@@ -1545,17 +1617,19 @@
       "axis": "C3",
       "runtime": "claude",
       "scope": "user_claude",
-      "kind": "skill",
-      "name": "ontologize",
-      "path_display": "~/.claude/skills/ontologize/SKILL.md",
-      "bytes": 1237,
-      "est_tokens": 364,
-      "inline_tokens": 26,
+      "kind": "harnist_stub",
+      "name": "ontologize-mind",
+      "path_display": "~/.claude/skills/ontologize-mind/SKILL.md",
+      "bytes": 1138,
+      "est_tokens": 335,
+      "inline_tokens": 0,
       "loading_mode": "progressive",
-      "epistemic_state": "S2",
+      "epistemic_state": "S1",
       "meta": {
         "priority_rank": 3,
-        "sha256": "f87a5ef173c9324d"
+        "sha256": "d1c217c3c0b26787",
+        "is_stub": true,
+        "stub_valid": true
       }
     },
     {
@@ -1564,26 +1638,8 @@
       "runtime": "claude",
       "scope": "user_claude",
       "kind": "skill",
-      "name": "ontologize-mind",
-      "path_display": "~/.claude/skills/ontologize-mind/SKILL.md",
-      "bytes": 1276,
-      "est_tokens": 375,
-      "inline_tokens": 26,
-      "loading_mode": "progressive",
-      "epistemic_state": "S2",
-      "meta": {
-        "priority_rank": 3,
-        "sha256": "b0a7cf99f092503c"
-      }
-    },
-    {
-      "id": "art-0048",
-      "axis": "C3",
-      "runtime": "claude",
-      "scope": "user_claude",
-      "kind": "skill",
       "name": "papercraft",
-      "path_display": "~/Documents/github/new-idea/Projects/papercraft/skills/papercraft/SKILL.md",
+      "path_display": "~/workspace/papercraft/skills/papercraft/SKILL.md",
       "bytes": 29454,
       "est_tokens": 8663,
       "inline_tokens": 12,
@@ -1591,7 +1647,29 @@
       "epistemic_state": "S2",
       "meta": {
         "priority_rank": 3,
-        "sha256": "4e1ed9e51d21dd83"
+        "sha256": "4e1ed9e51d21dd83",
+        "is_stub": false,
+        "stub_valid": null
+      }
+    },
+    {
+      "id": "art-0048",
+      "axis": "C3",
+      "runtime": "claude",
+      "scope": "user_claude",
+      "kind": "harnist_stub",
+      "name": "skill-private-03",
+      "path_display": "~/.claude/skills/skill-private-03/SKILL.md",
+      "bytes": 1284,
+      "est_tokens": 378,
+      "inline_tokens": 0,
+      "loading_mode": "progressive",
+      "epistemic_state": "S1",
+      "meta": {
+        "priority_rank": 3,
+        "sha256": "df76f4f115977f42",
+        "is_stub": true,
+        "stub_valid": true
       }
     },
     {
@@ -1599,17 +1677,19 @@
       "axis": "C3",
       "runtime": "claude",
       "scope": "user_claude",
-      "kind": "skill",
-      "name": "persona-country-analysis",
-      "path_display": "~/.claude/skills/persona-country-analysis/SKILL.md",
-      "bytes": 1284,
-      "est_tokens": 378,
-      "inline_tokens": 44,
+      "kind": "harnist_stub",
+      "name": "skill-private-06",
+      "path_display": "~/.claude/skills/skill-private-06/SKILL.md",
+      "bytes": 1266,
+      "est_tokens": 372,
+      "inline_tokens": 0,
       "loading_mode": "progressive",
-      "epistemic_state": "S2",
+      "epistemic_state": "S1",
       "meta": {
         "priority_rank": 3,
-        "sha256": "df76f4f115977f42"
+        "sha256": "34ed285a4b3efcbd",
+        "is_stub": true,
+        "stub_valid": true
       }
     },
     {
@@ -1617,17 +1697,19 @@
       "axis": "C3",
       "runtime": "claude",
       "scope": "user_claude",
-      "kind": "skill",
-      "name": "persona-lightsim",
-      "path_display": "~/.claude/skills/persona-lightsim/SKILL.md",
-      "bytes": 1266,
-      "est_tokens": 372,
-      "inline_tokens": 51,
+      "kind": "harnist_stub",
+      "name": "skill-private-07",
+      "path_display": "~/.claude/skills/skill-private-07/SKILL.md",
+      "bytes": 1213,
+      "est_tokens": 357,
+      "inline_tokens": 0,
       "loading_mode": "progressive",
-      "epistemic_state": "S2",
+      "epistemic_state": "S1",
       "meta": {
         "priority_rank": 3,
-        "sha256": "34ed285a4b3efcbd"
+        "sha256": "26f0e145bf9dd418",
+        "is_stub": true,
+        "stub_valid": true
       }
     },
     {
@@ -1635,17 +1717,19 @@
       "axis": "C3",
       "runtime": "claude",
       "scope": "user_claude",
-      "kind": "skill",
-      "name": "persona-research",
-      "path_display": "~/.claude/skills/persona-research/SKILL.md",
-      "bytes": 1213,
-      "est_tokens": 357,
-      "inline_tokens": 36,
+      "kind": "harnist_stub",
+      "name": "skill-private-08",
+      "path_display": "~/.claude/skills/skill-private-08/SKILL.md",
+      "bytes": 1086,
+      "est_tokens": 319,
+      "inline_tokens": 0,
       "loading_mode": "progressive",
-      "epistemic_state": "S2",
+      "epistemic_state": "S1",
       "meta": {
         "priority_rank": 3,
-        "sha256": "26f0e145bf9dd418"
+        "sha256": "2d4715ed074aaa7c",
+        "is_stub": true,
+        "stub_valid": true
       }
     },
     {
@@ -1654,26 +1738,8 @@
       "runtime": "claude",
       "scope": "user_claude",
       "kind": "skill",
-      "name": "reelforge",
-      "path_display": "~/.claude/skills/reelforge/SKILL.md",
-      "bytes": 1218,
-      "est_tokens": 358,
-      "inline_tokens": 27,
-      "loading_mode": "progressive",
-      "epistemic_state": "S2",
-      "meta": {
-        "priority_rank": 3,
-        "sha256": "9cf6adcf5894fa39"
-      }
-    },
-    {
-      "id": "art-0053",
-      "axis": "C3",
-      "runtime": "claude",
-      "scope": "user_claude",
-      "kind": "skill",
       "name": "reference-bench",
-      "path_display": "~/.claude/skills/reference-bench/SKILL.md",
+      "path_display": "~/.agents/skills/reference-bench/SKILL.md",
       "bytes": 12741,
       "est_tokens": 3747,
       "inline_tokens": 112,
@@ -1681,11 +1747,13 @@
       "epistemic_state": "S2",
       "meta": {
         "priority_rank": 3,
-        "sha256": "5112f24a08f034f6"
+        "sha256": "5112f24a08f034f6",
+        "is_stub": false,
+        "stub_valid": null
       }
     },
     {
-      "id": "art-0054",
+      "id": "art-0053",
       "axis": "C3",
       "runtime": "claude",
       "scope": "user_claude",
@@ -1699,7 +1767,29 @@
       "epistemic_state": "S2",
       "meta": {
         "priority_rank": 3,
-        "sha256": "a9279dd9608d4f1f"
+        "sha256": "a9279dd9608d4f1f",
+        "is_stub": false,
+        "stub_valid": null
+      }
+    },
+    {
+      "id": "art-0054",
+      "axis": "C3",
+      "runtime": "claude",
+      "scope": "user_claude",
+      "kind": "harnist_stub",
+      "name": "revenue-fit",
+      "path_display": "~/.claude/skills/revenue-fit/SKILL.md",
+      "bytes": 1204,
+      "est_tokens": 354,
+      "inline_tokens": 0,
+      "loading_mode": "progressive",
+      "epistemic_state": "S1",
+      "meta": {
+        "priority_rank": 3,
+        "sha256": "8f38800fa36c7c1c",
+        "is_stub": true,
+        "stub_valid": true
       }
     },
     {
@@ -1708,44 +1798,8 @@
       "runtime": "claude",
       "scope": "user_claude",
       "kind": "skill",
-      "name": "revenue-fit",
-      "path_display": "~/.claude/skills/revenue-fit/SKILL.md",
-      "bytes": 1204,
-      "est_tokens": 354,
-      "inline_tokens": 46,
-      "loading_mode": "progressive",
-      "epistemic_state": "S2",
-      "meta": {
-        "priority_rank": 3,
-        "sha256": "8f38800fa36c7c1c"
-      }
-    },
-    {
-      "id": "art-0056",
-      "axis": "C3",
-      "runtime": "claude",
-      "scope": "user_claude",
-      "kind": "skill",
-      "name": "web-research-skill",
-      "path_display": "~/.claude/skills/web-research-skill/SKILL.md",
-      "bytes": 1389,
-      "est_tokens": 409,
-      "inline_tokens": 53,
-      "loading_mode": "progressive",
-      "epistemic_state": "S2",
-      "meta": {
-        "priority_rank": 3,
-        "sha256": "4799a817026ddb3e"
-      }
-    },
-    {
-      "id": "art-0057",
-      "axis": "C3",
-      "runtime": "claude",
-      "scope": "user_claude",
-      "kind": "skill",
       "name": "year-in-review",
-      "path_display": "~/Documents/github/new-idea/Projects/year-in-review/skills/year-in-review/SKILL.md",
+      "path_display": "~/workspace/year-in-review/skills/year-in-review/SKILL.md",
       "bytes": 9660,
       "est_tokens": 2841,
       "inline_tokens": 12,
@@ -1753,17 +1807,19 @@
       "epistemic_state": "S2",
       "meta": {
         "priority_rank": 3,
-        "sha256": "9d1350faae6df2c4"
+        "sha256": "9d1350faae6df2c4",
+        "is_stub": false,
+        "stub_valid": null
       }
     },
     {
-      "id": "art-0058",
+      "id": "art-0056",
       "axis": "C3",
       "runtime": "agy",
       "scope": "user_gemini",
       "kind": "skill",
       "name": "foundry-doctor",
-      "path_display": "~/Documents/github/new-idea/Projects/foundry-doctor/skills/foundry-doctor/SKILL.md",
+      "path_display": "~/workspace/foundry-doctor/skills/foundry-doctor/SKILL.md",
       "bytes": 2853,
       "est_tokens": 839,
       "inline_tokens": 12,
@@ -1771,11 +1827,13 @@
       "epistemic_state": "S2",
       "meta": {
         "priority_rank": 4,
-        "sha256": "03d82b4dfc229faa"
+        "sha256": "03d82b4dfc229faa",
+        "is_stub": false,
+        "stub_valid": null
       }
     },
     {
-      "id": "art-0059",
+      "id": "art-0057",
       "axis": "C3",
       "runtime": "agy",
       "scope": "user_gemini",
@@ -1789,11 +1847,13 @@
       "epistemic_state": "S2",
       "meta": {
         "priority_rank": 4,
-        "sha256": "8a60eb8d3ae26277"
+        "sha256": "8a60eb8d3ae26277",
+        "is_stub": false,
+        "stub_valid": null
       }
     },
     {
-      "id": "art-0060",
+      "id": "art-0058",
       "axis": "C3",
       "runtime": "agy",
       "scope": "user_gemini",
@@ -1807,7 +1867,49 @@
       "epistemic_state": "S2",
       "meta": {
         "priority_rank": 4,
-        "sha256": "f3b1976ed5627200"
+        "sha256": "f3b1976ed5627200",
+        "is_stub": false,
+        "stub_valid": null
+      }
+    },
+    {
+      "id": "art-0059",
+      "axis": "C3",
+      "runtime": "agy",
+      "scope": "plugin_gemini",
+      "kind": "skill",
+      "name": "agent-doctor",
+      "path_display": "~/workspace/foundry-doctor/skills/agent-doctor/SKILL.md",
+      "bytes": 1080,
+      "est_tokens": 318,
+      "inline_tokens": 12,
+      "loading_mode": "progressive",
+      "epistemic_state": "S2",
+      "meta": {
+        "priority_rank": 5,
+        "sha256": "f7002d6da22b1823",
+        "is_stub": false,
+        "stub_valid": null
+      }
+    },
+    {
+      "id": "art-0060",
+      "axis": "C3",
+      "runtime": "agy",
+      "scope": "plugin_gemini",
+      "kind": "skill",
+      "name": "agent-foundry",
+      "path_display": "~/workspace/foundry-doctor/skills/agent-foundry/SKILL.md",
+      "bytes": 1261,
+      "est_tokens": 371,
+      "inline_tokens": 12,
+      "loading_mode": "progressive",
+      "epistemic_state": "S2",
+      "meta": {
+        "priority_rank": 5,
+        "sha256": "3b8ba5d13f847675",
+        "is_stub": false,
+        "stub_valid": null
       }
     },
     {
@@ -1816,44 +1918,8 @@
       "runtime": "agy",
       "scope": "plugin_gemini",
       "kind": "skill",
-      "name": "agent-doctor",
-      "path_display": "~/Documents/github/new-idea/Projects/foundry-doctor/skills/agent-doctor/SKILL.md",
-      "bytes": 1080,
-      "est_tokens": 318,
-      "inline_tokens": 12,
-      "loading_mode": "progressive",
-      "epistemic_state": "S2",
-      "meta": {
-        "priority_rank": 5,
-        "sha256": "f7002d6da22b1823"
-      }
-    },
-    {
-      "id": "art-0062",
-      "axis": "C3",
-      "runtime": "agy",
-      "scope": "plugin_gemini",
-      "kind": "skill",
-      "name": "agent-foundry",
-      "path_display": "~/Documents/github/new-idea/Projects/foundry-doctor/skills/agent-foundry/SKILL.md",
-      "bytes": 1261,
-      "est_tokens": 371,
-      "inline_tokens": 12,
-      "loading_mode": "progressive",
-      "epistemic_state": "S2",
-      "meta": {
-        "priority_rank": 5,
-        "sha256": "3b8ba5d13f847675"
-      }
-    },
-    {
-      "id": "art-0063",
-      "axis": "C3",
-      "runtime": "agy",
-      "scope": "plugin_gemini",
-      "kind": "skill",
       "name": "foundry-doctor",
-      "path_display": "~/Documents/github/new-idea/Projects/foundry-doctor/skills/foundry-doctor/SKILL.md",
+      "path_display": "~/workspace/foundry-doctor/skills/foundry-doctor/SKILL.md",
       "bytes": 2853,
       "est_tokens": 839,
       "inline_tokens": 12,
@@ -1861,11 +1927,13 @@
       "epistemic_state": "S2",
       "meta": {
         "priority_rank": 5,
-        "sha256": "03d82b4dfc229faa"
+        "sha256": "03d82b4dfc229faa",
+        "is_stub": false,
+        "stub_valid": null
       }
     },
     {
-      "id": "art-0064",
+      "id": "art-0062",
       "axis": "C3",
       "runtime": "agy",
       "scope": "builtin_agy",
@@ -1879,17 +1947,19 @@
       "epistemic_state": "S2",
       "meta": {
         "priority_rank": 6,
-        "sha256": "1d1811ded3584ec9"
+        "sha256": "1d1811ded3584ec9",
+        "is_stub": false,
+        "stub_valid": null
       }
     },
     {
-      "id": "art-0065",
+      "id": "art-0063",
       "axis": "C3",
       "runtime": "agy",
       "scope": "builtin_agy",
       "kind": "skill",
       "name": "antigravity-guide",
-      "path_display": "~/.gemini/antigravity-cli/builtin/skills/antigravity_guide/SKILL.md",
+      "path_display": "~/.gemini/antigravity-cli/builtin/skills/antigravity-guide/SKILL.md",
       "bytes": 8863,
       "est_tokens": 2607,
       "inline_tokens": 12,
@@ -1897,17 +1967,19 @@
       "epistemic_state": "S2",
       "meta": {
         "priority_rank": 6,
-        "sha256": "6d1180a356d8783c"
+        "sha256": "6d1180a356d8783c",
+        "is_stub": false,
+        "stub_valid": null
       }
     },
     {
-      "id": "art-0066",
+      "id": "art-0064",
       "axis": "C3",
       "runtime": "agy",
       "scope": "builtin_agy",
       "kind": "skill",
-      "name": "automation",
-      "path_display": "~/.gemini/antigravity-cli/builtin/skills/automation/SKILL.md",
+      "name": "skill-private-09",
+      "path_display": "~/.gemini/antigravity-cli/builtin/skills/skill-private-09/SKILL.md",
       "bytes": 32835,
       "est_tokens": 9657,
       "inline_tokens": 118,
@@ -1915,11 +1987,13 @@
       "epistemic_state": "S2",
       "meta": {
         "priority_rank": 6,
-        "sha256": "a4eec8a7e5020c14"
+        "sha256": "a4eec8a7e5020c14",
+        "is_stub": false,
+        "stub_valid": null
       }
     },
     {
-      "id": "art-0067",
+      "id": "art-0065",
       "axis": "C3",
       "runtime": "agy",
       "scope": "builtin_agy",
@@ -1933,7 +2007,49 @@
       "epistemic_state": "S2",
       "meta": {
         "priority_rank": 6,
-        "sha256": "a2c580b26b4d2aa3"
+        "sha256": "a2c580b26b4d2aa3",
+        "is_stub": false,
+        "stub_valid": null
+      }
+    },
+    {
+      "id": "art-0066",
+      "axis": "C3",
+      "runtime": "agy",
+      "scope": "builtin_agy",
+      "kind": "skill",
+      "name": "skill-private-10",
+      "path_display": "~/.gemini/antigravity-cli/builtin/skills/skill-private-10/SKILL.md",
+      "bytes": 575,
+      "est_tokens": 169,
+      "inline_tokens": 12,
+      "loading_mode": "progressive",
+      "epistemic_state": "S2",
+      "meta": {
+        "priority_rank": 6,
+        "sha256": "60b64caf64cb6541",
+        "is_stub": false,
+        "stub_valid": null
+      }
+    },
+    {
+      "id": "art-0067",
+      "axis": "C3",
+      "runtime": "agy",
+      "scope": "builtin_agy",
+      "kind": "skill",
+      "name": "skill-private-11",
+      "path_display": "~/.gemini/antigravity-cli/builtin/skills/skill-private-11/SKILL.md",
+      "bytes": 7999,
+      "est_tokens": 2353,
+      "inline_tokens": 85,
+      "loading_mode": "progressive",
+      "epistemic_state": "S2",
+      "meta": {
+        "priority_rank": 6,
+        "sha256": "850e8f6cfff62c36",
+        "is_stub": false,
+        "stub_valid": null
       }
     },
     {
@@ -1942,16 +2058,18 @@
       "runtime": "agy",
       "scope": "builtin_agy",
       "kind": "skill",
-      "name": "document_deliverables",
-      "path_display": "~/.gemini/antigravity-cli/builtin/skills/document_deliverables/SKILL.md",
-      "bytes": 575,
-      "est_tokens": 169,
+      "name": "skill-private-12",
+      "path_display": "~/.gemini/antigravity-cli/builtin/skills/skill-private-12/SKILL.md",
+      "bytes": 15033,
+      "est_tokens": 4421,
       "inline_tokens": 12,
       "loading_mode": "progressive",
       "epistemic_state": "S2",
       "meta": {
         "priority_rank": 6,
-        "sha256": "60b64caf64cb6541"
+        "sha256": "a0213d9abba63ca6",
+        "is_stub": false,
+        "stub_valid": null
       }
     },
     {
@@ -1960,16 +2078,18 @@
       "runtime": "agy",
       "scope": "builtin_agy",
       "kind": "skill",
-      "name": "generative_ui",
-      "path_display": "~/.gemini/antigravity-cli/builtin/skills/generative_ui/SKILL.md",
-      "bytes": 7999,
-      "est_tokens": 2353,
-      "inline_tokens": 85,
+      "name": "skill-private-13",
+      "path_display": "~/.gemini/antigravity-cli/builtin/skills/skill-private-13/SKILL.md",
+      "bytes": 427,
+      "est_tokens": 126,
+      "inline_tokens": 25,
       "loading_mode": "progressive",
       "epistemic_state": "S2",
       "meta": {
         "priority_rank": 6,
-        "sha256": "850e8f6cfff62c36"
+        "sha256": "daacef5cd5525112",
+        "is_stub": false,
+        "stub_valid": null
       }
     },
     {
@@ -1978,16 +2098,18 @@
       "runtime": "agy",
       "scope": "builtin_agy",
       "kind": "skill",
-      "name": "mcp-app-development",
-      "path_display": "~/.gemini/antigravity-cli/builtin/skills/mcp-app-development/SKILL.md",
-      "bytes": 15033,
-      "est_tokens": 4421,
-      "inline_tokens": 12,
+      "name": "skill-private-14",
+      "path_display": "~/.gemini/antigravity-cli/builtin/skills/skill-private-14/SKILL.md",
+      "bytes": 10447,
+      "est_tokens": 3073,
+      "inline_tokens": 126,
       "loading_mode": "progressive",
       "epistemic_state": "S2",
       "meta": {
         "priority_rank": 6,
-        "sha256": "a0213d9abba63ca6"
+        "sha256": "8fe7bd2a9fded989",
+        "is_stub": false,
+        "stub_valid": null
       }
     },
     {
@@ -1996,16 +2118,18 @@
       "runtime": "agy",
       "scope": "builtin_agy",
       "kind": "skill",
-      "name": "memory",
-      "path_display": "~/.gemini/antigravity-cli/builtin/skills/memory/SKILL.md",
-      "bytes": 427,
-      "est_tokens": 126,
-      "inline_tokens": 25,
+      "name": "skill-private-15",
+      "path_display": "~/.gemini/antigravity-cli/builtin/skills/skill-private-15/SKILL.md",
+      "bytes": 6039,
+      "est_tokens": 1776,
+      "inline_tokens": 64,
       "loading_mode": "progressive",
       "epistemic_state": "S2",
       "meta": {
         "priority_rank": 6,
-        "sha256": "daacef5cd5525112"
+        "sha256": "ee8b18d875bba52c",
+        "is_stub": false,
+        "stub_valid": null
       }
     },
     {
@@ -2014,16 +2138,18 @@
       "runtime": "agy",
       "scope": "builtin_agy",
       "kind": "skill",
-      "name": "migrate-agent-settings",
-      "path_display": "~/.gemini/antigravity-cli/builtin/skills/migrate-agent-settings/SKILL.md",
-      "bytes": 10447,
-      "est_tokens": 3073,
-      "inline_tokens": 126,
+      "name": "swarm",
+      "path_display": "~/.gemini/antigravity-cli/builtin/skills/swarm/SKILL.md",
+      "bytes": 20946,
+      "est_tokens": 6161,
+      "inline_tokens": 12,
       "loading_mode": "progressive",
       "epistemic_state": "S2",
       "meta": {
         "priority_rank": 6,
-        "sha256": "8fe7bd2a9fded989"
+        "sha256": "7d958ec8aea22282",
+        "is_stub": false,
+        "stub_valid": null
       }
     },
     {
@@ -2032,16 +2158,18 @@
       "runtime": "agy",
       "scope": "builtin_agy",
       "kind": "skill",
-      "name": "migrate-workflows",
-      "path_display": "~/.gemini/antigravity-cli/builtin/skills/migrate-workflows/SKILL.md",
-      "bytes": 6039,
-      "est_tokens": 1776,
-      "inline_tokens": 64,
+      "name": "swarm",
+      "path_display": "~/.gemini/antigravity-cli/builtin/skills/swarm/SKILL.md",
+      "bytes": 21145,
+      "est_tokens": 6219,
+      "inline_tokens": 12,
       "loading_mode": "progressive",
       "epistemic_state": "S2",
       "meta": {
         "priority_rank": 6,
-        "sha256": "ee8b18d875bba52c"
+        "sha256": "6f9391fd6fbb04df",
+        "is_stub": false,
+        "stub_valid": null
       }
     },
     {
@@ -2051,15 +2179,17 @@
       "scope": "builtin_agy",
       "kind": "skill",
       "name": "swarm",
-      "path_display": "~/.gemini/antigravity-cli/builtin/skills/native_swarm/SKILL.md",
-      "bytes": 20946,
-      "est_tokens": 6161,
+      "path_display": "~/.gemini/antigravity-cli/builtin/skills/swarm/SKILL.md",
+      "bytes": 21405,
+      "est_tokens": 6296,
       "inline_tokens": 12,
       "loading_mode": "progressive",
       "epistemic_state": "S2",
       "meta": {
         "priority_rank": 6,
-        "sha256": "7d958ec8aea22282"
+        "sha256": "ee665e3eeb4ae960",
+        "is_stub": false,
+        "stub_valid": null
       }
     },
     {
@@ -2068,16 +2198,18 @@
       "runtime": "agy",
       "scope": "builtin_agy",
       "kind": "skill",
-      "name": "swarm",
-      "path_display": "~/.gemini/antigravity-cli/builtin/skills/native_swarm_coordination/SKILL.md",
-      "bytes": 21145,
-      "est_tokens": 6219,
-      "inline_tokens": 12,
+      "name": "skill-private-16",
+      "path_display": "~/.gemini/antigravity-cli/builtin/skills/skill-private-16/SKILL.md",
+      "bytes": 8293,
+      "est_tokens": 2439,
+      "inline_tokens": 48,
       "loading_mode": "progressive",
       "epistemic_state": "S2",
       "meta": {
         "priority_rank": 6,
-        "sha256": "6f9391fd6fbb04df"
+        "sha256": "5779716732c7a756",
+        "is_stub": false,
+        "stub_valid": null
       }
     },
     {
@@ -2086,44 +2218,8 @@
       "runtime": "agy",
       "scope": "builtin_agy",
       "kind": "skill",
-      "name": "swarm",
-      "path_display": "~/.gemini/antigravity-cli/builtin/skills/native_swarm_sizing/SKILL.md",
-      "bytes": 21405,
-      "est_tokens": 6296,
-      "inline_tokens": 12,
-      "loading_mode": "progressive",
-      "epistemic_state": "S2",
-      "meta": {
-        "priority_rank": 6,
-        "sha256": "ee665e3eeb4ae960"
-      }
-    },
-    {
-      "id": "art-0077",
-      "axis": "C3",
-      "runtime": "agy",
-      "scope": "builtin_agy",
-      "kind": "skill",
-      "name": "permissioned-github",
-      "path_display": "~/.gemini/antigravity-cli/builtin/skills/permissioned-github/SKILL.md",
-      "bytes": 8293,
-      "est_tokens": 2439,
-      "inline_tokens": 48,
-      "loading_mode": "progressive",
-      "epistemic_state": "S2",
-      "meta": {
-        "priority_rank": 6,
-        "sha256": "5779716732c7a756"
-      }
-    },
-    {
-      "id": "art-0078",
-      "axis": "C3",
-      "runtime": "agy",
-      "scope": "builtin_agy",
-      "kind": "skill",
-      "name": "plugin",
-      "path_display": "~/.gemini/antigravity-cli/builtin/skills/plugin/SKILL.md",
+      "name": "skill-private-17",
+      "path_display": "~/.gemini/antigravity-cli/builtin/skills/skill-private-17/SKILL.md",
       "bytes": 22372,
       "est_tokens": 6580,
       "inline_tokens": 189,
@@ -2131,11 +2227,13 @@
       "epistemic_state": "S2",
       "meta": {
         "priority_rank": 6,
-        "sha256": "494220012c9c91a1"
+        "sha256": "494220012c9c91a1",
+        "is_stub": false,
+        "stub_valid": null
       }
     },
     {
-      "id": "art-0079",
+      "id": "art-0077",
       "axis": "C3",
       "runtime": "agy",
       "scope": "builtin_agy",
@@ -2149,11 +2247,13 @@
       "epistemic_state": "S2",
       "meta": {
         "priority_rank": 6,
-        "sha256": "6f475d976cd99511"
+        "sha256": "6f475d976cd99511",
+        "is_stub": false,
+        "stub_valid": null
       }
     },
     {
-      "id": "art-0080",
+      "id": "art-0078",
       "axis": "C3",
       "runtime": "agy",
       "scope": "builtin_agy",
@@ -2167,17 +2267,19 @@
       "epistemic_state": "S2",
       "meta": {
         "priority_rank": 6,
-        "sha256": "462cd202225cb08e"
+        "sha256": "462cd202225cb08e",
+        "is_stub": false,
+        "stub_valid": null
       }
     },
     {
-      "id": "art-0081",
+      "id": "art-0079",
       "axis": "C3",
       "runtime": "agy",
       "scope": "builtin_agy",
       "kind": "skill",
-      "name": "swarm_narrator",
-      "path_display": "~/.gemini/antigravity-cli/builtin/skills/swarm_narrator/SKILL.md",
+      "name": "skill-private-18",
+      "path_display": "~/.gemini/antigravity-cli/builtin/skills/skill-private-18/SKILL.md",
       "bytes": 11674,
       "est_tokens": 3434,
       "inline_tokens": 12,
@@ -2185,11 +2287,13 @@
       "epistemic_state": "S2",
       "meta": {
         "priority_rank": 6,
-        "sha256": "beb1c6b476ca499a"
+        "sha256": "beb1c6b476ca499a",
+        "is_stub": false,
+        "stub_valid": null
       }
     },
     {
-      "id": "art-0082",
+      "id": "art-0080",
       "axis": "C3",
       "runtime": "agy",
       "scope": "builtin_agy",
@@ -2203,17 +2307,19 @@
       "epistemic_state": "S2",
       "meta": {
         "priority_rank": 6,
-        "sha256": "64d9281a62c2568a"
+        "sha256": "64d9281a62c2568a",
+        "is_stub": false,
+        "stub_valid": null
       }
     },
     {
-      "id": "art-0083",
+      "id": "art-0081",
       "axis": "C3",
       "runtime": "agy",
       "scope": "builtin_agy",
       "kind": "skill",
-      "name": "theme",
-      "path_display": "~/.gemini/antigravity-cli/builtin/skills/theme/SKILL.md",
+      "name": "skill-private-19",
+      "path_display": "~/.gemini/antigravity-cli/builtin/skills/skill-private-19/SKILL.md",
       "bytes": 7489,
       "est_tokens": 2203,
       "inline_tokens": 12,
@@ -2221,17 +2327,19 @@
       "epistemic_state": "S2",
       "meta": {
         "priority_rank": 6,
-        "sha256": "e90138998692296f"
+        "sha256": "e90138998692296f",
+        "is_stub": false,
+        "stub_valid": null
       }
     },
     {
-      "id": "art-0084",
+      "id": "art-0082",
       "axis": "C3",
       "runtime": "agy",
       "scope": "builtin_agy",
       "kind": "skill",
-      "name": "ui-plugin-navigation",
-      "path_display": "~/.gemini/antigravity-cli/builtin/skills/ui-plugin-navigation/SKILL.md",
+      "name": "skill-private-20",
+      "path_display": "~/.gemini/antigravity-cli/builtin/skills/skill-private-20/SKILL.md",
       "bytes": 3753,
       "est_tokens": 1104,
       "inline_tokens": 94,
@@ -2239,16 +2347,18 @@
       "epistemic_state": "S2",
       "meta": {
         "priority_rank": 6,
-        "sha256": "b7ca882ae6c76c3f"
+        "sha256": "b7ca882ae6c76c3f",
+        "is_stub": false,
+        "stub_valid": null
       }
     },
     {
-      "id": "art-0085",
+      "id": "art-0083",
       "axis": "C3",
       "runtime": "claude",
       "scope": "user_claude",
       "kind": "plugin",
-      "name": "crew@cc-mods",
+      "name": "plugin-local-01",
       "path_display": "~/.claude/settings.json",
       "bytes": 640,
       "est_tokens": 188,
@@ -2257,7 +2367,7 @@
       "epistemic_state": "S2"
     },
     {
-      "id": "art-0086",
+      "id": "art-0084",
       "axis": "C3",
       "runtime": "claude",
       "scope": "user_claude",
@@ -2271,7 +2381,7 @@
       "epistemic_state": "S2"
     },
     {
-      "id": "art-0087",
+      "id": "art-0085",
       "axis": "C3",
       "runtime": "claude",
       "scope": "user_claude",
@@ -2285,12 +2395,40 @@
       "epistemic_state": "S2"
     },
     {
+      "id": "art-0086",
+      "axis": "C3",
+      "runtime": "claude",
+      "scope": "user_claude",
+      "kind": "plugin",
+      "name": "plugin-local-02",
+      "path_display": "~/.claude/settings.json",
+      "bytes": 640,
+      "est_tokens": 188,
+      "inline_tokens": 45,
+      "loading_mode": "progressive",
+      "epistemic_state": "S2"
+    },
+    {
+      "id": "art-0087",
+      "axis": "C3",
+      "runtime": "claude",
+      "scope": "user_claude",
+      "kind": "plugin",
+      "name": "plugin-local-03",
+      "path_display": "~/.claude/settings.json",
+      "bytes": 640,
+      "est_tokens": 188,
+      "inline_tokens": 45,
+      "loading_mode": "progressive",
+      "epistemic_state": "S2"
+    },
+    {
       "id": "art-0088",
       "axis": "C3",
       "runtime": "claude",
       "scope": "user_claude",
       "kind": "plugin",
-      "name": "inbox@cc-mods",
+      "name": "plugin-local-04",
       "path_display": "~/.claude/settings.json",
       "bytes": 640,
       "est_tokens": 188,
@@ -2304,7 +2442,7 @@
       "runtime": "claude",
       "scope": "user_claude",
       "kind": "plugin",
-      "name": "insane-search@gptaku-plugins",
+      "name": "lens@harnist",
       "path_display": "~/.claude/settings.json",
       "bytes": 640,
       "est_tokens": 188,
@@ -2318,7 +2456,7 @@
       "runtime": "claude",
       "scope": "user_claude",
       "kind": "plugin",
-      "name": "korean-guard@korean-guard",
+      "name": "plugin-local-05",
       "path_display": "~/.claude/settings.json",
       "bytes": 640,
       "est_tokens": 188,
@@ -2332,7 +2470,7 @@
       "runtime": "claude",
       "scope": "user_claude",
       "kind": "plugin",
-      "name": "lens@harnist",
+      "name": "plugin-local-06",
       "path_display": "~/.claude/settings.json",
       "bytes": 640,
       "est_tokens": 188,
@@ -2346,7 +2484,7 @@
       "runtime": "claude",
       "scope": "user_claude",
       "kind": "plugin",
-      "name": "memory-bank@memory-bank-dev",
+      "name": "runtime@harnist",
       "path_display": "~/.claude/settings.json",
       "bytes": 640,
       "est_tokens": 188,
@@ -2360,7 +2498,7 @@
       "runtime": "claude",
       "scope": "user_claude",
       "kind": "plugin",
-      "name": "router@cc-mods",
+      "name": "plugin-local-07",
       "path_display": "~/.claude/settings.json",
       "bytes": 640,
       "est_tokens": 188,
@@ -2374,7 +2512,7 @@
       "runtime": "claude",
       "scope": "user_claude",
       "kind": "plugin",
-      "name": "runtime@harnist",
+      "name": "plugin-local-08",
       "path_display": "~/.claude/settings.json",
       "bytes": 640,
       "est_tokens": 188,
@@ -2388,7 +2526,7 @@
       "runtime": "claude",
       "scope": "user_claude",
       "kind": "plugin",
-      "name": "wiki-ledger@learn-llm-wiki",
+      "name": "plugin-local-09",
       "path_display": "~/.claude/settings.json",
       "bytes": 640,
       "est_tokens": 188,
@@ -2398,39 +2536,11 @@
     },
     {
       "id": "art-0096",
-      "axis": "C3",
-      "runtime": "claude",
-      "scope": "user_claude",
-      "kind": "plugin",
-      "name": "wiki-reader@learn-llm-wiki",
-      "path_display": "~/.claude/settings.json",
-      "bytes": 640,
-      "est_tokens": 188,
-      "inline_tokens": 45,
-      "loading_mode": "progressive",
-      "epistemic_state": "S2"
-    },
-    {
-      "id": "art-0097",
-      "axis": "C3",
-      "runtime": "claude",
-      "scope": "user_claude",
-      "kind": "plugin",
-      "name": "wiki-trail@learn-llm-wiki",
-      "path_display": "~/.claude/settings.json",
-      "bytes": 640,
-      "est_tokens": 188,
-      "inline_tokens": 45,
-      "loading_mode": "progressive",
-      "epistemic_state": "S2"
-    },
-    {
-      "id": "art-0098",
       "axis": "C4",
       "runtime": "agy",
       "scope": "global",
       "kind": "mcp_server",
-      "name": "elevenlabs-creative",
+      "name": "mcp-local-01",
       "path_display": "~/.gemini/config/mcp_config.json",
       "bytes": 1800,
       "est_tokens": 529,
@@ -2439,7 +2549,7 @@
       "epistemic_state": "S2"
     },
     {
-      "id": "art-0099",
+      "id": "art-0097",
       "axis": "C4",
       "runtime": "agy",
       "scope": "global",
@@ -2453,13 +2563,13 @@
       "epistemic_state": "S2"
     },
     {
-      "id": "art-0100",
+      "id": "art-0098",
       "axis": "C4",
       "runtime": "shared",
       "scope": "workspace",
       "kind": "mcp_server",
-      "name": "halo-company",
-      "path_display": "~/Documents/github/new-idea/Projects/.mcp.json",
+      "name": "mcp-local-02",
+      "path_display": "~/workspace/.mcp.json",
       "bytes": 1800,
       "est_tokens": 529,
       "inline_tokens": 40,
@@ -2467,7 +2577,7 @@
       "epistemic_state": "S2"
     },
     {
-      "id": "art-0101",
+      "id": "art-0099",
       "axis": "C4",
       "runtime": "claude_desktop",
       "scope": "desktop",
@@ -2481,12 +2591,40 @@
       "epistemic_state": "S2"
     },
     {
+      "id": "art-0100",
+      "axis": "C4",
+      "runtime": "codex",
+      "scope": "global",
+      "kind": "mcp_server",
+      "name": "mcp-local-03",
+      "path_display": "~/.codex/config.toml",
+      "bytes": 1800,
+      "est_tokens": 529,
+      "inline_tokens": 40,
+      "loading_mode": "lazy_schema",
+      "epistemic_state": "S2"
+    },
+    {
+      "id": "art-0101",
+      "axis": "C4",
+      "runtime": "codex",
+      "scope": "global",
+      "kind": "mcp_server",
+      "name": "mcp-local-04",
+      "path_display": "~/.codex/config.toml",
+      "bytes": 1800,
+      "est_tokens": 529,
+      "inline_tokens": 40,
+      "loading_mode": "lazy_schema",
+      "epistemic_state": "S2"
+    },
+    {
       "id": "art-0102",
       "axis": "C4",
       "runtime": "codex",
       "scope": "global",
       "kind": "mcp_server",
-      "name": "blender",
+      "name": "mcp-local-05",
       "path_display": "~/.codex/config.toml",
       "bytes": 1800,
       "est_tokens": 529,
@@ -2500,7 +2638,7 @@
       "runtime": "codex",
       "scope": "global",
       "kind": "mcp_server",
-      "name": "computer-use",
+      "name": "mcp-local-06",
       "path_display": "~/.codex/config.toml",
       "bytes": 1800,
       "est_tokens": 529,
@@ -2514,7 +2652,7 @@
       "runtime": "codex",
       "scope": "global",
       "kind": "mcp_server",
-      "name": "elevenlabs_creative",
+      "name": "node_repl",
       "path_display": "~/.codex/config.toml",
       "bytes": 1800,
       "est_tokens": 529,
@@ -2528,7 +2666,7 @@
       "runtime": "codex",
       "scope": "global",
       "kind": "mcp_server",
-      "name": "ios-ontology-working",
+      "name": "mcp-local-07",
       "path_display": "~/.codex/config.toml",
       "bytes": 1800,
       "est_tokens": 529,
@@ -2542,34 +2680,6 @@
       "runtime": "codex",
       "scope": "global",
       "kind": "mcp_server",
-      "name": "node_repl",
-      "path_display": "~/.codex/config.toml",
-      "bytes": 1800,
-      "est_tokens": 529,
-      "inline_tokens": 40,
-      "loading_mode": "lazy_schema",
-      "epistemic_state": "S2"
-    },
-    {
-      "id": "art-0107",
-      "axis": "C4",
-      "runtime": "codex",
-      "scope": "global",
-      "kind": "mcp_server",
-      "name": "opencrab",
-      "path_display": "~/.codex/config.toml",
-      "bytes": 1800,
-      "est_tokens": 529,
-      "inline_tokens": 40,
-      "loading_mode": "lazy_schema",
-      "epistemic_state": "S2"
-    },
-    {
-      "id": "art-0108",
-      "axis": "C4",
-      "runtime": "codex",
-      "scope": "global",
-      "kind": "mcp_server",
       "name": "pencil",
       "path_display": "~/.codex/config.toml",
       "bytes": 1800,
@@ -2579,7 +2689,7 @@
       "epistemic_state": "S2"
     },
     {
-      "id": "art-0109",
+      "id": "art-0107",
       "axis": "C4",
       "runtime": "agy",
       "scope": "lazy_mcp",
@@ -2593,7 +2703,7 @@
       "epistemic_state": "S3"
     },
     {
-      "id": "art-0110",
+      "id": "art-0108",
       "axis": "C5",
       "runtime": "claude",
       "scope": "global",
@@ -2607,7 +2717,7 @@
       "epistemic_state": "S4"
     },
     {
-      "id": "art-0111",
+      "id": "art-0109",
       "axis": "C5",
       "runtime": "codex",
       "scope": "global",
@@ -2621,7 +2731,7 @@
       "epistemic_state": "S4"
     },
     {
-      "id": "art-0112",
+      "id": "art-0110",
       "axis": "C5",
       "runtime": "codex",
       "scope": "global",
@@ -2635,7 +2745,7 @@
       "epistemic_state": "S4"
     },
     {
-      "id": "art-0113",
+      "id": "art-0111",
       "axis": "C5",
       "runtime": "codex",
       "scope": "global",
@@ -2649,7 +2759,7 @@
       "epistemic_state": "S4"
     },
     {
-      "id": "art-0114",
+      "id": "art-0112",
       "axis": "C5",
       "runtime": "codex",
       "scope": "global",
@@ -2663,7 +2773,7 @@
       "epistemic_state": "S4"
     },
     {
-      "id": "art-0115",
+      "id": "art-0113",
       "axis": "C5",
       "runtime": "agy",
       "scope": "global",
@@ -2677,21 +2787,21 @@
       "epistemic_state": "S4"
     },
     {
-      "id": "art-0116",
+      "id": "art-0114",
       "axis": "C5",
       "runtime": "agy",
       "scope": "global",
       "kind": "history_jsonl",
       "name": "history.jsonl",
       "path_display": "~/.gemini/antigravity-cli/history.jsonl",
-      "bytes": 528629,
-      "est_tokens": 155479,
+      "bytes": 529319,
+      "est_tokens": 155682,
       "inline_tokens": 0,
       "loading_mode": "external_ledger",
       "epistemic_state": "S4"
     },
     {
-      "id": "art-0117",
+      "id": "art-0115",
       "axis": "C6",
       "runtime": "claude",
       "scope": "global",
@@ -2705,13 +2815,13 @@
       "epistemic_state": "S2"
     },
     {
-      "id": "art-0118",
+      "id": "art-0116",
       "axis": "C6",
       "runtime": "harnist",
       "scope": "workspace",
       "kind": "harness_manifest",
       "name": "harness.yaml",
-      "path_display": "~/Documents/github/new-idea/Projects/harness.yaml",
+      "path_display": "~/workspace/harness.yaml",
       "bytes": 157,
       "est_tokens": 46,
       "inline_tokens": 0,
@@ -2719,7 +2829,7 @@
       "epistemic_state": "S1"
     },
     {
-      "id": "art-0119",
+      "id": "art-0117",
       "axis": "C6",
       "runtime": "harnist",
       "scope": "global",
@@ -2733,7 +2843,7 @@
       "epistemic_state": "S2"
     },
     {
-      "id": "art-0120",
+      "id": "art-0118",
       "axis": "C7",
       "runtime": "claude",
       "scope": "global",
@@ -2747,7 +2857,7 @@
       "epistemic_state": "S2"
     },
     {
-      "id": "art-0121",
+      "id": "art-0119",
       "axis": "C7",
       "runtime": "claude",
       "scope": "global",
@@ -2761,7 +2871,7 @@
       "epistemic_state": "S2"
     },
     {
-      "id": "art-0122",
+      "id": "art-0120",
       "axis": "C7",
       "runtime": "claude",
       "scope": "global",
@@ -2775,7 +2885,7 @@
       "epistemic_state": "S2"
     },
     {
-      "id": "art-0123",
+      "id": "art-0121",
       "axis": "C7",
       "runtime": "claude",
       "scope": "global",
@@ -2789,7 +2899,7 @@
       "epistemic_state": "S2"
     },
     {
-      "id": "art-0124",
+      "id": "art-0122",
       "axis": "C7",
       "runtime": "claude",
       "scope": "global",
@@ -2803,7 +2913,7 @@
       "epistemic_state": "S2"
     },
     {
-      "id": "art-0125",
+      "id": "art-0123",
       "axis": "C7",
       "runtime": "claude",
       "scope": "global",
@@ -2817,7 +2927,7 @@
       "epistemic_state": "S2"
     },
     {
-      "id": "art-0126",
+      "id": "art-0124",
       "axis": "C7",
       "runtime": "claude",
       "scope": "global",
@@ -2831,7 +2941,7 @@
       "epistemic_state": "S2"
     },
     {
-      "id": "art-0127",
+      "id": "art-0125",
       "axis": "C7",
       "runtime": "claude",
       "scope": "global",
@@ -2845,7 +2955,7 @@
       "epistemic_state": "S2"
     },
     {
-      "id": "art-0128",
+      "id": "art-0126",
       "axis": "C7",
       "runtime": "claude",
       "scope": "global",
@@ -2859,7 +2969,7 @@
       "epistemic_state": "S2"
     },
     {
-      "id": "art-0129",
+      "id": "art-0127",
       "axis": "C7",
       "runtime": "claude",
       "scope": "global",
@@ -2873,7 +2983,7 @@
       "epistemic_state": "S2"
     },
     {
-      "id": "art-0130",
+      "id": "art-0128",
       "axis": "C7",
       "runtime": "agy",
       "scope": "global",
@@ -2887,7 +2997,7 @@
       "epistemic_state": "S2"
     },
     {
-      "id": "art-0131",
+      "id": "art-0129",
       "axis": "C7",
       "runtime": "codex",
       "scope": "global",
@@ -2901,7 +3011,7 @@
       "epistemic_state": "S2"
     },
     {
-      "id": "art-0132",
+      "id": "art-0130",
       "axis": "C7",
       "runtime": "codex",
       "scope": "global",
@@ -2915,7 +3025,7 @@
       "epistemic_state": "S2"
     },
     {
-      "id": "art-0133",
+      "id": "art-0131",
       "axis": "C7",
       "runtime": "codex",
       "scope": "global",
@@ -2929,7 +3039,7 @@
       "epistemic_state": "S2"
     },
     {
-      "id": "art-0134",
+      "id": "art-0132",
       "axis": "C7",
       "runtime": "codex",
       "scope": "global",
@@ -2943,433 +3053,34 @@
       "epistemic_state": "S2"
     }
   ],
-  "shadow_conflicts": [
-    {
-      "skill_name": "astra-team",
-      "drift_kind": "drifted_copies",
-      "winner": {
-        "priority_rank": 2,
-        "scope": "user_shared",
-        "runtime": "shared",
-        "raw_path": "~/.agents/skills/astra-team/SKILL.md",
-        "path_display": "~/.agents/skills/astra-team/SKILL.md",
-        "bytes": 5287,
-        "sha256": "c54f39d1b7714b5e"
-      },
-      "shadowed": [
-        {
-          "priority_rank": 3,
-          "scope": "user_claude",
-          "runtime": "claude",
-          "raw_path": "~/.claude/skills/astra-team/SKILL.md",
-          "path_display": "~/.claude/skills/astra-team/SKILL.md",
-          "bytes": 1257,
-          "sha256": "465ad91a13611422"
-        }
-      ],
-      "operator": "O1"
-    },
-    {
-      "skill_name": "critic_loop_research",
-      "drift_kind": "duplicated_identical",
-      "winner": {
-        "priority_rank": 2,
-        "scope": "user_shared",
-        "runtime": "shared",
-        "raw_path": "~/.agents/skills/critic_loop_research/SKILL.md",
-        "path_display": "~/.agents/skills/critic_loop_research/SKILL.md",
-        "bytes": 23107,
-        "sha256": "67c0b1d6418b080a"
-      },
-      "shadowed": [
-        {
-          "priority_rank": 3,
-          "scope": "user_claude",
-          "runtime": "claude",
-          "raw_path": "~/.claude/skills/critic_loop_research/SKILL.md",
-          "path_display": "~/.claude/skills/critic_loop_research/SKILL.md",
-          "bytes": 23107,
-          "sha256": "67c0b1d6418b080a"
-        }
-      ],
-      "operator": "O1"
-    },
-    {
-      "skill_name": "gongnyangi-ppt",
-      "drift_kind": "drifted_copies",
-      "winner": {
-        "priority_rank": 2,
-        "scope": "user_shared",
-        "runtime": "shared",
-        "raw_path": "~/.agents/skills/gongnyangi-ppt/SKILL.md",
-        "path_display": "~/.agents/skills/gongnyangi-ppt/SKILL.md",
-        "bytes": 15732,
-        "sha256": "8d490075865c6635"
-      },
-      "shadowed": [
-        {
-          "priority_rank": 3,
-          "scope": "user_claude",
-          "runtime": "claude",
-          "raw_path": "~/.claude/skills/gongnyangi-ppt/SKILL.md",
-          "path_display": "~/.claude/skills/gongnyangi-ppt/SKILL.md",
-          "bytes": 1319,
-          "sha256": "eefd0f7ccad68a8a"
-        }
-      ],
-      "operator": "O1"
-    },
-    {
-      "skill_name": "image-gen",
-      "drift_kind": "drifted_copies",
-      "winner": {
-        "priority_rank": 2,
-        "scope": "user_shared",
-        "runtime": "shared",
-        "raw_path": "~/.agents/skills/image-gen/SKILL.md",
-        "path_display": "~/.agents/skills/image-gen/SKILL.md",
-        "bytes": 15728,
-        "sha256": "83f3f2221ea03d30"
-      },
-      "shadowed": [
-        {
-          "priority_rank": 3,
-          "scope": "user_claude",
-          "runtime": "claude",
-          "raw_path": "~/.claude/skills/image-gen/SKILL.md",
-          "path_display": "~/.claude/skills/image-gen/SKILL.md",
-          "bytes": 1324,
-          "sha256": "1380845801e44bc7"
-        }
-      ],
-      "operator": "O1"
-    },
-    {
-      "skill_name": "llm-assemble",
-      "drift_kind": "drifted_copies",
-      "winner": {
-        "priority_rank": 2,
-        "scope": "user_shared",
-        "runtime": "shared",
-        "raw_path": "~/.agents/skills/llm-assemble/SKILL.md",
-        "path_display": "~/.agents/skills/llm-assemble/SKILL.md",
-        "bytes": 11017,
-        "sha256": "f3b1976ed5627200"
-      },
-      "shadowed": [
-        {
-          "priority_rank": 2,
-          "scope": "user_shared",
-          "runtime": "shared",
-          "raw_path": "~/.agents/skills/llm-assemble.v1.bak/SKILL.md",
-          "path_display": "~/.agents/skills/llm-assemble.v1.bak/SKILL.md",
-          "bytes": 10424,
-          "sha256": "3fa6e49a16ba2429"
-        },
-        {
-          "priority_rank": 3,
-          "scope": "user_claude",
-          "runtime": "claude",
-          "raw_path": "~/.claude/skills/llm-assemble/SKILL.md",
-          "path_display": "~/.agents/skills/llm-assemble/SKILL.md",
-          "bytes": 11017,
-          "sha256": "f3b1976ed5627200"
-        },
-        {
-          "priority_rank": 4,
-          "scope": "user_gemini",
-          "runtime": "agy",
-          "raw_path": "~/.gemini/skills/llm-assemble/SKILL.md",
-          "path_display": "~/.agents/skills/llm-assemble/SKILL.md",
-          "bytes": 11017,
-          "sha256": "f3b1976ed5627200"
-        }
-      ],
-      "operator": "O1"
-    },
-    {
-      "skill_name": "maestro",
-      "drift_kind": "drifted_copies",
-      "winner": {
-        "priority_rank": 2,
-        "scope": "user_shared",
-        "runtime": "shared",
-        "raw_path": "~/.agents/skills/maestro/SKILL.md",
-        "path_display": "~/.agents/skills/maestro/SKILL.md",
-        "bytes": 8276,
-        "sha256": "03026087be428ef3"
-      },
-      "shadowed": [
-        {
-          "priority_rank": 3,
-          "scope": "user_claude",
-          "runtime": "claude",
-          "raw_path": "~/.claude/skills/maestro/SKILL.md",
-          "path_display": "~/.claude/skills/maestro/SKILL.md",
-          "bytes": 1313,
-          "sha256": "38c5066d9f0b2655"
-        }
-      ],
-      "operator": "O1"
-    },
-    {
-      "skill_name": "ontologize",
-      "drift_kind": "drifted_copies",
-      "winner": {
-        "priority_rank": 2,
-        "scope": "user_shared",
-        "runtime": "shared",
-        "raw_path": "~/.agents/skills/ontologize/SKILL.md",
-        "path_display": "~/.agents/skills/ontologize/SKILL.md",
-        "bytes": 155371,
-        "sha256": "7eaceabe0b5f8579"
-      },
-      "shadowed": [
-        {
-          "priority_rank": 3,
-          "scope": "user_claude",
-          "runtime": "claude",
-          "raw_path": "~/.claude/skills/ontologize/SKILL.md",
-          "path_display": "~/.claude/skills/ontologize/SKILL.md",
-          "bytes": 1237,
-          "sha256": "f87a5ef173c9324d"
-        }
-      ],
-      "operator": "O1"
-    },
-    {
-      "skill_name": "ontologize-mind",
-      "drift_kind": "drifted_copies",
-      "winner": {
-        "priority_rank": 2,
-        "scope": "user_shared",
-        "runtime": "shared",
-        "raw_path": "~/.agents/skills/ontologize-mind/SKILL.md",
-        "path_display": "~/.agents/skills/ontologize-mind/SKILL.md",
-        "bytes": 18780,
-        "sha256": "57b95910b1eaee6d"
-      },
-      "shadowed": [
-        {
-          "priority_rank": 3,
-          "scope": "user_claude",
-          "runtime": "claude",
-          "raw_path": "~/.claude/skills/ontologize-mind/SKILL.md",
-          "path_display": "~/.claude/skills/ontologize-mind/SKILL.md",
-          "bytes": 1276,
-          "sha256": "b0a7cf99f092503c"
-        }
-      ],
-      "operator": "O1"
-    },
-    {
-      "skill_name": "persona-country-analysis",
-      "drift_kind": "drifted_copies",
-      "winner": {
-        "priority_rank": 2,
-        "scope": "user_shared",
-        "runtime": "shared",
-        "raw_path": "~/.agents/skills/persona-country-analysis/SKILL.md",
-        "path_display": "~/.agents/skills/persona-country-analysis/SKILL.md",
-        "bytes": 3974,
-        "sha256": "51821026352fb6d2"
-      },
-      "shadowed": [
-        {
-          "priority_rank": 3,
-          "scope": "user_claude",
-          "runtime": "claude",
-          "raw_path": "~/.claude/skills/persona-country-analysis/SKILL.md",
-          "path_display": "~/.claude/skills/persona-country-analysis/SKILL.md",
-          "bytes": 1284,
-          "sha256": "df76f4f115977f42"
-        }
-      ],
-      "operator": "O1"
-    },
-    {
-      "skill_name": "persona-lightsim",
-      "drift_kind": "drifted_copies",
-      "winner": {
-        "priority_rank": 2,
-        "scope": "user_shared",
-        "runtime": "shared",
-        "raw_path": "~/.agents/skills/persona-lightsim/SKILL.md",
-        "path_display": "~/.agents/skills/persona-lightsim/SKILL.md",
-        "bytes": 9324,
-        "sha256": "c6d0c8fadd2d6e9d"
-      },
-      "shadowed": [
-        {
-          "priority_rank": 3,
-          "scope": "user_claude",
-          "runtime": "claude",
-          "raw_path": "~/.claude/skills/persona-lightsim/SKILL.md",
-          "path_display": "~/.claude/skills/persona-lightsim/SKILL.md",
-          "bytes": 1266,
-          "sha256": "34ed285a4b3efcbd"
-        }
-      ],
-      "operator": "O1"
-    },
-    {
-      "skill_name": "persona-research",
-      "drift_kind": "drifted_copies",
-      "winner": {
-        "priority_rank": 2,
-        "scope": "user_shared",
-        "runtime": "shared",
-        "raw_path": "~/.agents/skills/persona-research/SKILL.md",
-        "path_display": "~/.agents/skills/persona-research/SKILL.md",
-        "bytes": 7146,
-        "sha256": "7658c2fb5d936b02"
-      },
-      "shadowed": [
-        {
-          "priority_rank": 3,
-          "scope": "user_claude",
-          "runtime": "claude",
-          "raw_path": "~/.claude/skills/persona-research/SKILL.md",
-          "path_display": "~/.claude/skills/persona-research/SKILL.md",
-          "bytes": 1213,
-          "sha256": "26f0e145bf9dd418"
-        }
-      ],
-      "operator": "O1"
-    },
-    {
-      "skill_name": "reelforge",
-      "drift_kind": "drifted_copies",
-      "winner": {
-        "priority_rank": 2,
-        "scope": "user_shared",
-        "runtime": "shared",
-        "raw_path": "~/.agents/skills/reelforge/SKILL.md",
-        "path_display": "~/Documents/github/reelforge/skills/reelforge/SKILL.md",
-        "bytes": 9599,
-        "sha256": "80518345306b4510"
-      },
-      "shadowed": [
-        {
-          "priority_rank": 3,
-          "scope": "user_claude",
-          "runtime": "claude",
-          "raw_path": "~/.claude/skills/reelforge/SKILL.md",
-          "path_display": "~/.claude/skills/reelforge/SKILL.md",
-          "bytes": 1218,
-          "sha256": "9cf6adcf5894fa39"
-        }
-      ],
-      "operator": "O1"
-    },
-    {
-      "skill_name": "reference-bench",
-      "drift_kind": "duplicated_identical",
-      "winner": {
-        "priority_rank": 2,
-        "scope": "user_shared",
-        "runtime": "shared",
-        "raw_path": "~/.agents/skills/reference-bench/SKILL.md",
-        "path_display": "~/.agents/skills/reference-bench/SKILL.md",
-        "bytes": 12741,
-        "sha256": "5112f24a08f034f6"
-      },
-      "shadowed": [
-        {
-          "priority_rank": 3,
-          "scope": "user_claude",
-          "runtime": "claude",
-          "raw_path": "~/.claude/skills/reference-bench/SKILL.md",
-          "path_display": "~/.claude/skills/reference-bench/SKILL.md",
-          "bytes": 12741,
-          "sha256": "5112f24a08f034f6"
-        }
-      ],
-      "operator": "O1"
-    },
-    {
-      "skill_name": "revenue-fit",
-      "drift_kind": "drifted_copies",
-      "winner": {
-        "priority_rank": 2,
-        "scope": "user_shared",
-        "runtime": "shared",
-        "raw_path": "~/.agents/skills/revenue-fit/SKILL.md",
-        "path_display": "~/.agents/skills/revenue-fit/SKILL.md",
-        "bytes": 9810,
-        "sha256": "e312d303cd091a1b"
-      },
-      "shadowed": [
-        {
-          "priority_rank": 3,
-          "scope": "user_claude",
-          "runtime": "claude",
-          "raw_path": "~/.claude/skills/revenue-fit/SKILL.md",
-          "path_display": "~/.claude/skills/revenue-fit/SKILL.md",
-          "bytes": 1204,
-          "sha256": "8f38800fa36c7c1c"
-        }
-      ],
-      "operator": "O1"
-    },
-    {
-      "skill_name": "swarm",
-      "drift_kind": "drifted_copies",
-      "winner": {
-        "priority_rank": 6,
-        "scope": "builtin_agy",
-        "runtime": "agy",
-        "raw_path": "~/.gemini/antigravity-cli/builtin/skills/native_swarm/SKILL.md",
-        "path_display": "~/.gemini/antigravity-cli/builtin/skills/native_swarm/SKILL.md",
-        "bytes": 20946,
-        "sha256": "7d958ec8aea22282"
-      },
-      "shadowed": [
-        {
-          "priority_rank": 6,
-          "scope": "builtin_agy",
-          "runtime": "agy",
-          "raw_path": "~/.gemini/antigravity-cli/builtin/skills/native_swarm_coordination/SKILL.md",
-          "path_display": "~/.gemini/antigravity-cli/builtin/skills/native_swarm_coordination/SKILL.md",
-          "bytes": 21145,
-          "sha256": "6f9391fd6fbb04df"
-        },
-        {
-          "priority_rank": 6,
-          "scope": "builtin_agy",
-          "runtime": "agy",
-          "raw_path": "~/.gemini/antigravity-cli/builtin/skills/native_swarm_sizing/SKILL.md",
-          "path_display": "~/.gemini/antigravity-cli/builtin/skills/native_swarm_sizing/SKILL.md",
-          "bytes": 21405,
-          "sha256": "ee665e3eeb4ae960"
-        }
-      ],
-      "operator": "O1"
-    }
-  ],
+  "shadow_conflicts": [],
   "skill_drift": {
     "linked_shared": [
       {
-        "skill_name": "aside-browser",
+        "skill_name": "skill-private-01",
         "drift_kind": "linked_shared",
         "winner": {
           "priority_rank": 2,
           "scope": "user_shared",
           "runtime": "shared",
-          "raw_path": "~/.agents/skills/aside-browser/SKILL.md",
-          "path_display": "~/.agents/skills/aside-browser/SKILL.md",
+          "raw_path": "~/.agents/skills/skill-private-01/SKILL.md",
+          "path_display": "~/.agents/skills/skill-private-01/SKILL.md",
           "bytes": 1330,
-          "sha256": "28723f6a65c2bc4e"
+          "sha256": "28723f6a65c2bc4e",
+          "is_stub": false,
+          "stub_valid": null
         },
         "shadowed": [
           {
             "priority_rank": 3,
             "scope": "user_claude",
             "runtime": "claude",
-            "raw_path": "~/.claude/skills/aside-browser/SKILL.md",
-            "path_display": "~/.agents/skills/aside-browser/SKILL.md",
+            "raw_path": "~/.claude/skills/skill-private-01/SKILL.md",
+            "path_display": "~/.agents/skills/skill-private-01/SKILL.md",
             "bytes": 1330,
-            "sha256": "28723f6a65c2bc4e"
+            "sha256": "28723f6a65c2bc4e",
+            "is_stub": false,
+            "stub_valid": null
           }
         ],
         "operator": "O1"
@@ -3382,9 +3093,11 @@
           "scope": "user_shared",
           "runtime": "shared",
           "raw_path": "~/.agents/skills/cast-collider/SKILL.md",
-          "path_display": "~/Documents/github/new-idea/Projects/cast-collider/skills/cast-collider/SKILL.md",
+          "path_display": "~/workspace/cast-collider/skills/cast-collider/SKILL.md",
           "bytes": 7113,
-          "sha256": "f779c4862bf24096"
+          "sha256": "f779c4862bf24096",
+          "is_stub": false,
+          "stub_valid": null
         },
         "shadowed": [
           {
@@ -3392,9 +3105,40 @@
             "scope": "user_claude",
             "runtime": "claude",
             "raw_path": "~/.claude/skills/cast-collider/SKILL.md",
-            "path_display": "~/Documents/github/new-idea/Projects/cast-collider/skills/cast-collider/SKILL.md",
+            "path_display": "~/workspace/cast-collider/skills/cast-collider/SKILL.md",
             "bytes": 7113,
-            "sha256": "f779c4862bf24096"
+            "sha256": "f779c4862bf24096",
+            "is_stub": false,
+            "stub_valid": null
+          }
+        ],
+        "operator": "O1"
+      },
+      {
+        "skill_name": "critic_loop_research",
+        "drift_kind": "linked_shared",
+        "winner": {
+          "priority_rank": 2,
+          "scope": "user_shared",
+          "runtime": "shared",
+          "raw_path": "~/.agents/skills/critic_loop_research/SKILL.md",
+          "path_display": "~/.agents/skills/critic_loop_research/SKILL.md",
+          "bytes": 23107,
+          "sha256": "67c0b1d6418b080a",
+          "is_stub": false,
+          "stub_valid": null
+        },
+        "shadowed": [
+          {
+            "priority_rank": 3,
+            "scope": "user_claude",
+            "runtime": "claude",
+            "raw_path": "~/.claude/skills/critic_loop_research/SKILL.md",
+            "path_display": "~/.agents/skills/critic_loop_research/SKILL.md",
+            "bytes": 23107,
+            "sha256": "67c0b1d6418b080a",
+            "is_stub": false,
+            "stub_valid": null
           }
         ],
         "operator": "O1"
@@ -3409,7 +3153,9 @@
           "raw_path": "~/.agents/skills/divide-and-conquer/SKILL.md",
           "path_display": "~/.agents/skills/divide-and-conquer/SKILL.md",
           "bytes": 10457,
-          "sha256": "9b85cb54f923ef2c"
+          "sha256": "9b85cb54f923ef2c",
+          "is_stub": false,
+          "stub_valid": null
         },
         "shadowed": [
           {
@@ -3419,7 +3165,9 @@
             "raw_path": "~/.claude/skills/divide-and-conquer/SKILL.md",
             "path_display": "~/.agents/skills/divide-and-conquer/SKILL.md",
             "bytes": 10457,
-            "sha256": "9b85cb54f923ef2c"
+            "sha256": "9b85cb54f923ef2c",
+            "is_stub": false,
+            "stub_valid": null
           }
         ],
         "operator": "O1"
@@ -3432,9 +3180,11 @@
           "scope": "user_gemini",
           "runtime": "agy",
           "raw_path": "~/.gemini/skills/foundry-doctor/SKILL.md",
-          "path_display": "~/Documents/github/new-idea/Projects/foundry-doctor/skills/foundry-doctor/SKILL.md",
+          "path_display": "~/workspace/foundry-doctor/skills/foundry-doctor/SKILL.md",
           "bytes": 2853,
-          "sha256": "03d82b4dfc229faa"
+          "sha256": "03d82b4dfc229faa",
+          "is_stub": false,
+          "stub_valid": null
         },
         "shadowed": [
           {
@@ -3442,9 +3192,11 @@
             "scope": "plugin_gemini",
             "runtime": "agy",
             "raw_path": "~/.gemini/config/plugins/foundry-doctor/skills/foundry-doctor/SKILL.md",
-            "path_display": "~/Documents/github/new-idea/Projects/foundry-doctor/skills/foundry-doctor/SKILL.md",
+            "path_display": "~/workspace/foundry-doctor/skills/foundry-doctor/SKILL.md",
             "bytes": 2853,
-            "sha256": "03d82b4dfc229faa"
+            "sha256": "03d82b4dfc229faa",
+            "is_stub": false,
+            "stub_valid": null
           }
         ],
         "operator": "O1"
@@ -3459,7 +3211,9 @@
           "raw_path": "~/.agents/skills/hyper-goal/SKILL.md",
           "path_display": "~/.agents/skills/hyper-goal/SKILL.md",
           "bytes": 7279,
-          "sha256": "8a60eb8d3ae26277"
+          "sha256": "8a60eb8d3ae26277",
+          "is_stub": false,
+          "stub_valid": null
         },
         "shadowed": [
           {
@@ -3469,7 +3223,9 @@
             "raw_path": "~/.claude/skills/hyper-goal/SKILL.md",
             "path_display": "~/.agents/skills/hyper-goal/SKILL.md",
             "bytes": 7279,
-            "sha256": "8a60eb8d3ae26277"
+            "sha256": "8a60eb8d3ae26277",
+            "is_stub": false,
+            "stub_valid": null
           },
           {
             "priority_rank": 4,
@@ -3478,7 +3234,49 @@
             "raw_path": "~/.gemini/skills/hyper-goal/SKILL.md",
             "path_display": "~/.agents/skills/hyper-goal/SKILL.md",
             "bytes": 7279,
-            "sha256": "8a60eb8d3ae26277"
+            "sha256": "8a60eb8d3ae26277",
+            "is_stub": false,
+            "stub_valid": null
+          }
+        ],
+        "operator": "O1"
+      },
+      {
+        "skill_name": "llm-assemble",
+        "drift_kind": "linked_shared",
+        "winner": {
+          "priority_rank": 2,
+          "scope": "user_shared",
+          "runtime": "shared",
+          "raw_path": "~/.agents/skills/llm-assemble/SKILL.md",
+          "path_display": "~/.agents/skills/llm-assemble/SKILL.md",
+          "bytes": 11017,
+          "sha256": "f3b1976ed5627200",
+          "is_stub": false,
+          "stub_valid": null
+        },
+        "shadowed": [
+          {
+            "priority_rank": 3,
+            "scope": "user_claude",
+            "runtime": "claude",
+            "raw_path": "~/.claude/skills/llm-assemble/SKILL.md",
+            "path_display": "~/.agents/skills/llm-assemble/SKILL.md",
+            "bytes": 11017,
+            "sha256": "f3b1976ed5627200",
+            "is_stub": false,
+            "stub_valid": null
+          },
+          {
+            "priority_rank": 4,
+            "scope": "user_gemini",
+            "runtime": "agy",
+            "raw_path": "~/.gemini/skills/llm-assemble/SKILL.md",
+            "path_display": "~/.agents/skills/llm-assemble/SKILL.md",
+            "bytes": 11017,
+            "sha256": "f3b1976ed5627200",
+            "is_stub": false,
+            "stub_valid": null
           }
         ],
         "operator": "O1"
@@ -3491,9 +3289,11 @@
           "scope": "user_shared",
           "runtime": "shared",
           "raw_path": "~/.agents/skills/middle-out/SKILL.md",
-          "path_display": "~/Documents/github/new-idea/Projects/middle-out/skills/middle-out/SKILL.md",
+          "path_display": "~/workspace/middle-out/skills/middle-out/SKILL.md",
           "bytes": 7707,
-          "sha256": "29163f3aafe28950"
+          "sha256": "29163f3aafe28950",
+          "is_stub": false,
+          "stub_valid": null
         },
         "shadowed": [
           {
@@ -3501,9 +3301,11 @@
             "scope": "user_claude",
             "runtime": "claude",
             "raw_path": "~/.claude/skills/middle-out/SKILL.md",
-            "path_display": "~/Documents/github/new-idea/Projects/middle-out/skills/middle-out/SKILL.md",
+            "path_display": "~/workspace/middle-out/skills/middle-out/SKILL.md",
             "bytes": 7707,
-            "sha256": "29163f3aafe28950"
+            "sha256": "29163f3aafe28950",
+            "is_stub": false,
+            "stub_valid": null
           }
         ],
         "operator": "O1"
@@ -3516,9 +3318,11 @@
           "scope": "user_shared",
           "runtime": "shared",
           "raw_path": "~/.agents/skills/papercraft/SKILL.md",
-          "path_display": "~/Documents/github/new-idea/Projects/papercraft/skills/papercraft/SKILL.md",
+          "path_display": "~/workspace/papercraft/skills/papercraft/SKILL.md",
           "bytes": 29454,
-          "sha256": "4e1ed9e51d21dd83"
+          "sha256": "4e1ed9e51d21dd83",
+          "is_stub": false,
+          "stub_valid": null
         },
         "shadowed": [
           {
@@ -3526,9 +3330,40 @@
             "scope": "user_claude",
             "runtime": "claude",
             "raw_path": "~/.claude/skills/papercraft/SKILL.md",
-            "path_display": "~/Documents/github/new-idea/Projects/papercraft/skills/papercraft/SKILL.md",
+            "path_display": "~/workspace/papercraft/skills/papercraft/SKILL.md",
             "bytes": 29454,
-            "sha256": "4e1ed9e51d21dd83"
+            "sha256": "4e1ed9e51d21dd83",
+            "is_stub": false,
+            "stub_valid": null
+          }
+        ],
+        "operator": "O1"
+      },
+      {
+        "skill_name": "reference-bench",
+        "drift_kind": "linked_shared",
+        "winner": {
+          "priority_rank": 2,
+          "scope": "user_shared",
+          "runtime": "shared",
+          "raw_path": "~/.agents/skills/reference-bench/SKILL.md",
+          "path_display": "~/.agents/skills/reference-bench/SKILL.md",
+          "bytes": 12741,
+          "sha256": "5112f24a08f034f6",
+          "is_stub": false,
+          "stub_valid": null
+        },
+        "shadowed": [
+          {
+            "priority_rank": 3,
+            "scope": "user_claude",
+            "runtime": "claude",
+            "raw_path": "~/.claude/skills/reference-bench/SKILL.md",
+            "path_display": "~/.agents/skills/reference-bench/SKILL.md",
+            "bytes": 12741,
+            "sha256": "5112f24a08f034f6",
+            "is_stub": false,
+            "stub_valid": null
           }
         ],
         "operator": "O1"
@@ -3543,7 +3378,9 @@
           "raw_path": "~/.agents/skills/reference-research/SKILL.md",
           "path_display": "~/.agents/skills/reference-research/SKILL.md",
           "bytes": 10125,
-          "sha256": "a9279dd9608d4f1f"
+          "sha256": "a9279dd9608d4f1f",
+          "is_stub": false,
+          "stub_valid": null
         },
         "shadowed": [
           {
@@ -3553,7 +3390,9 @@
             "raw_path": "~/.claude/skills/reference-research/SKILL.md",
             "path_display": "~/.agents/skills/reference-research/SKILL.md",
             "bytes": 10125,
-            "sha256": "a9279dd9608d4f1f"
+            "sha256": "a9279dd9608d4f1f",
+            "is_stub": false,
+            "stub_valid": null
           }
         ],
         "operator": "O1"
@@ -3566,9 +3405,11 @@
           "scope": "user_shared",
           "runtime": "shared",
           "raw_path": "~/.agents/skills/year-in-review/SKILL.md",
-          "path_display": "~/Documents/github/new-idea/Projects/year-in-review/skills/year-in-review/SKILL.md",
+          "path_display": "~/workspace/year-in-review/skills/year-in-review/SKILL.md",
           "bytes": 9660,
-          "sha256": "9d1350faae6df2c4"
+          "sha256": "9d1350faae6df2c4",
+          "is_stub": false,
+          "stub_valid": null
         },
         "shadowed": [
           {
@@ -3576,70 +3417,20 @@
             "scope": "user_claude",
             "runtime": "claude",
             "raw_path": "~/.claude/skills/year-in-review/SKILL.md",
-            "path_display": "~/Documents/github/new-idea/Projects/year-in-review/skills/year-in-review/SKILL.md",
+            "path_display": "~/workspace/year-in-review/skills/year-in-review/SKILL.md",
             "bytes": 9660,
-            "sha256": "9d1350faae6df2c4"
+            "sha256": "9d1350faae6df2c4",
+            "is_stub": false,
+            "stub_valid": null
           }
         ],
         "operator": "O1"
       }
     ],
-    "duplicated_identical": [
-      {
-        "skill_name": "critic_loop_research",
-        "drift_kind": "duplicated_identical",
-        "winner": {
-          "priority_rank": 2,
-          "scope": "user_shared",
-          "runtime": "shared",
-          "raw_path": "~/.agents/skills/critic_loop_research/SKILL.md",
-          "path_display": "~/.agents/skills/critic_loop_research/SKILL.md",
-          "bytes": 23107,
-          "sha256": "67c0b1d6418b080a"
-        },
-        "shadowed": [
-          {
-            "priority_rank": 3,
-            "scope": "user_claude",
-            "runtime": "claude",
-            "raw_path": "~/.claude/skills/critic_loop_research/SKILL.md",
-            "path_display": "~/.claude/skills/critic_loop_research/SKILL.md",
-            "bytes": 23107,
-            "sha256": "67c0b1d6418b080a"
-          }
-        ],
-        "operator": "O1"
-      },
-      {
-        "skill_name": "reference-bench",
-        "drift_kind": "duplicated_identical",
-        "winner": {
-          "priority_rank": 2,
-          "scope": "user_shared",
-          "runtime": "shared",
-          "raw_path": "~/.agents/skills/reference-bench/SKILL.md",
-          "path_display": "~/.agents/skills/reference-bench/SKILL.md",
-          "bytes": 12741,
-          "sha256": "5112f24a08f034f6"
-        },
-        "shadowed": [
-          {
-            "priority_rank": 3,
-            "scope": "user_claude",
-            "runtime": "claude",
-            "raw_path": "~/.claude/skills/reference-bench/SKILL.md",
-            "path_display": "~/.claude/skills/reference-bench/SKILL.md",
-            "bytes": 12741,
-            "sha256": "5112f24a08f034f6"
-          }
-        ],
-        "operator": "O1"
-      }
-    ],
-    "drifted_copies": [
+    "stubbed_by_harnist": [
       {
         "skill_name": "astra-team",
-        "drift_kind": "drifted_copies",
+        "drift_kind": "stubbed_by_harnist",
         "winner": {
           "priority_rank": 2,
           "scope": "user_shared",
@@ -3647,7 +3438,9 @@
           "raw_path": "~/.agents/skills/astra-team/SKILL.md",
           "path_display": "~/.agents/skills/astra-team/SKILL.md",
           "bytes": 5287,
-          "sha256": "c54f39d1b7714b5e"
+          "sha256": "c54f39d1b7714b5e",
+          "is_stub": false,
+          "stub_valid": null
         },
         "shadowed": [
           {
@@ -3656,40 +3449,46 @@
             "runtime": "claude",
             "raw_path": "~/.claude/skills/astra-team/SKILL.md",
             "path_display": "~/.claude/skills/astra-team/SKILL.md",
-            "bytes": 1257,
-            "sha256": "465ad91a13611422"
+            "bytes": 1109,
+            "sha256": "c201e114f60211cb",
+            "is_stub": true,
+            "stub_valid": true
           }
         ],
-        "operator": "O1"
+        "operator": "O5"
       },
       {
-        "skill_name": "gongnyangi-ppt",
-        "drift_kind": "drifted_copies",
+        "skill_name": "skill-private-02",
+        "drift_kind": "stubbed_by_harnist",
         "winner": {
           "priority_rank": 2,
           "scope": "user_shared",
           "runtime": "shared",
-          "raw_path": "~/.agents/skills/gongnyangi-ppt/SKILL.md",
-          "path_display": "~/.agents/skills/gongnyangi-ppt/SKILL.md",
+          "raw_path": "~/.agents/skills/skill-private-02/SKILL.md",
+          "path_display": "~/.agents/skills/skill-private-02/SKILL.md",
           "bytes": 15732,
-          "sha256": "8d490075865c6635"
+          "sha256": "8d490075865c6635",
+          "is_stub": false,
+          "stub_valid": null
         },
         "shadowed": [
           {
             "priority_rank": 3,
             "scope": "user_claude",
             "runtime": "claude",
-            "raw_path": "~/.claude/skills/gongnyangi-ppt/SKILL.md",
-            "path_display": "~/.claude/skills/gongnyangi-ppt/SKILL.md",
-            "bytes": 1319,
-            "sha256": "eefd0f7ccad68a8a"
+            "raw_path": "~/.claude/skills/skill-private-02/SKILL.md",
+            "path_display": "~/.claude/skills/skill-private-02/SKILL.md",
+            "bytes": 1187,
+            "sha256": "451cb30d984e9974",
+            "is_stub": true,
+            "stub_valid": true
           }
         ],
-        "operator": "O1"
+        "operator": "O5"
       },
       {
         "skill_name": "image-gen",
-        "drift_kind": "drifted_copies",
+        "drift_kind": "stubbed_by_harnist",
         "winner": {
           "priority_rank": 2,
           "scope": "user_shared",
@@ -3697,7 +3496,9 @@
           "raw_path": "~/.agents/skills/image-gen/SKILL.md",
           "path_display": "~/.agents/skills/image-gen/SKILL.md",
           "bytes": 15728,
-          "sha256": "83f3f2221ea03d30"
+          "sha256": "83f3f2221ea03d30",
+          "is_stub": false,
+          "stub_valid": null
         },
         "shadowed": [
           {
@@ -3706,58 +3507,17 @@
             "runtime": "claude",
             "raw_path": "~/.claude/skills/image-gen/SKILL.md",
             "path_display": "~/.claude/skills/image-gen/SKILL.md",
-            "bytes": 1324,
-            "sha256": "1380845801e44bc7"
+            "bytes": 1184,
+            "sha256": "e1c6ca57f69629c3",
+            "is_stub": true,
+            "stub_valid": true
           }
         ],
-        "operator": "O1"
-      },
-      {
-        "skill_name": "llm-assemble",
-        "drift_kind": "drifted_copies",
-        "winner": {
-          "priority_rank": 2,
-          "scope": "user_shared",
-          "runtime": "shared",
-          "raw_path": "~/.agents/skills/llm-assemble/SKILL.md",
-          "path_display": "~/.agents/skills/llm-assemble/SKILL.md",
-          "bytes": 11017,
-          "sha256": "f3b1976ed5627200"
-        },
-        "shadowed": [
-          {
-            "priority_rank": 2,
-            "scope": "user_shared",
-            "runtime": "shared",
-            "raw_path": "~/.agents/skills/llm-assemble.v1.bak/SKILL.md",
-            "path_display": "~/.agents/skills/llm-assemble.v1.bak/SKILL.md",
-            "bytes": 10424,
-            "sha256": "3fa6e49a16ba2429"
-          },
-          {
-            "priority_rank": 3,
-            "scope": "user_claude",
-            "runtime": "claude",
-            "raw_path": "~/.claude/skills/llm-assemble/SKILL.md",
-            "path_display": "~/.agents/skills/llm-assemble/SKILL.md",
-            "bytes": 11017,
-            "sha256": "f3b1976ed5627200"
-          },
-          {
-            "priority_rank": 4,
-            "scope": "user_gemini",
-            "runtime": "agy",
-            "raw_path": "~/.gemini/skills/llm-assemble/SKILL.md",
-            "path_display": "~/.agents/skills/llm-assemble/SKILL.md",
-            "bytes": 11017,
-            "sha256": "f3b1976ed5627200"
-          }
-        ],
-        "operator": "O1"
+        "operator": "O5"
       },
       {
         "skill_name": "maestro",
-        "drift_kind": "drifted_copies",
+        "drift_kind": "stubbed_by_harnist",
         "winner": {
           "priority_rank": 2,
           "scope": "user_shared",
@@ -3765,7 +3525,9 @@
           "raw_path": "~/.agents/skills/maestro/SKILL.md",
           "path_display": "~/.agents/skills/maestro/SKILL.md",
           "bytes": 8276,
-          "sha256": "03026087be428ef3"
+          "sha256": "03026087be428ef3",
+          "is_stub": false,
+          "stub_valid": null
         },
         "shadowed": [
           {
@@ -3774,15 +3536,17 @@
             "runtime": "claude",
             "raw_path": "~/.claude/skills/maestro/SKILL.md",
             "path_display": "~/.claude/skills/maestro/SKILL.md",
-            "bytes": 1313,
-            "sha256": "38c5066d9f0b2655"
+            "bytes": 1165,
+            "sha256": "39dc55a118db4bf3",
+            "is_stub": true,
+            "stub_valid": true
           }
         ],
-        "operator": "O1"
+        "operator": "O5"
       },
       {
         "skill_name": "ontologize",
-        "drift_kind": "drifted_copies",
+        "drift_kind": "stubbed_by_harnist",
         "winner": {
           "priority_rank": 2,
           "scope": "user_shared",
@@ -3790,7 +3554,9 @@
           "raw_path": "~/.agents/skills/ontologize/SKILL.md",
           "path_display": "~/.agents/skills/ontologize/SKILL.md",
           "bytes": 155371,
-          "sha256": "7eaceabe0b5f8579"
+          "sha256": "7eaceabe0b5f8579",
+          "is_stub": false,
+          "stub_valid": null
         },
         "shadowed": [
           {
@@ -3799,15 +3565,17 @@
             "runtime": "claude",
             "raw_path": "~/.claude/skills/ontologize/SKILL.md",
             "path_display": "~/.claude/skills/ontologize/SKILL.md",
-            "bytes": 1237,
-            "sha256": "f87a5ef173c9324d"
+            "bytes": 1099,
+            "sha256": "5e2828d43f8c474f",
+            "is_stub": true,
+            "stub_valid": true
           }
         ],
-        "operator": "O1"
+        "operator": "O5"
       },
       {
         "skill_name": "ontologize-mind",
-        "drift_kind": "drifted_copies",
+        "drift_kind": "stubbed_by_harnist",
         "winner": {
           "priority_rank": 2,
           "scope": "user_shared",
@@ -3815,7 +3583,9 @@
           "raw_path": "~/.agents/skills/ontologize-mind/SKILL.md",
           "path_display": "~/.agents/skills/ontologize-mind/SKILL.md",
           "bytes": 18780,
-          "sha256": "57b95910b1eaee6d"
+          "sha256": "57b95910b1eaee6d",
+          "is_stub": false,
+          "stub_valid": null
         },
         "shadowed": [
           {
@@ -3824,115 +3594,133 @@
             "runtime": "claude",
             "raw_path": "~/.claude/skills/ontologize-mind/SKILL.md",
             "path_display": "~/.claude/skills/ontologize-mind/SKILL.md",
-            "bytes": 1276,
-            "sha256": "b0a7cf99f092503c"
+            "bytes": 1138,
+            "sha256": "d1c217c3c0b26787",
+            "is_stub": true,
+            "stub_valid": true
           }
         ],
-        "operator": "O1"
+        "operator": "O5"
       },
       {
-        "skill_name": "persona-country-analysis",
-        "drift_kind": "drifted_copies",
+        "skill_name": "skill-private-03",
+        "drift_kind": "stubbed_by_harnist",
         "winner": {
           "priority_rank": 2,
           "scope": "user_shared",
           "runtime": "shared",
-          "raw_path": "~/.agents/skills/persona-country-analysis/SKILL.md",
-          "path_display": "~/.agents/skills/persona-country-analysis/SKILL.md",
+          "raw_path": "~/.agents/skills/skill-private-03/SKILL.md",
+          "path_display": "~/.agents/skills/skill-private-03/SKILL.md",
           "bytes": 3974,
-          "sha256": "51821026352fb6d2"
+          "sha256": "51821026352fb6d2",
+          "is_stub": false,
+          "stub_valid": null
         },
         "shadowed": [
           {
             "priority_rank": 3,
             "scope": "user_claude",
             "runtime": "claude",
-            "raw_path": "~/.claude/skills/persona-country-analysis/SKILL.md",
-            "path_display": "~/.claude/skills/persona-country-analysis/SKILL.md",
+            "raw_path": "~/.claude/skills/skill-private-03/SKILL.md",
+            "path_display": "~/.claude/skills/skill-private-03/SKILL.md",
             "bytes": 1284,
-            "sha256": "df76f4f115977f42"
+            "sha256": "df76f4f115977f42",
+            "is_stub": true,
+            "stub_valid": true
           }
         ],
-        "operator": "O1"
+        "operator": "O5"
       },
       {
-        "skill_name": "persona-lightsim",
-        "drift_kind": "drifted_copies",
+        "skill_name": "skill-private-06",
+        "drift_kind": "stubbed_by_harnist",
         "winner": {
           "priority_rank": 2,
           "scope": "user_shared",
           "runtime": "shared",
-          "raw_path": "~/.agents/skills/persona-lightsim/SKILL.md",
-          "path_display": "~/.agents/skills/persona-lightsim/SKILL.md",
+          "raw_path": "~/.agents/skills/skill-private-06/SKILL.md",
+          "path_display": "~/.agents/skills/skill-private-06/SKILL.md",
           "bytes": 9324,
-          "sha256": "c6d0c8fadd2d6e9d"
+          "sha256": "c6d0c8fadd2d6e9d",
+          "is_stub": false,
+          "stub_valid": null
         },
         "shadowed": [
           {
             "priority_rank": 3,
             "scope": "user_claude",
             "runtime": "claude",
-            "raw_path": "~/.claude/skills/persona-lightsim/SKILL.md",
-            "path_display": "~/.claude/skills/persona-lightsim/SKILL.md",
+            "raw_path": "~/.claude/skills/skill-private-06/SKILL.md",
+            "path_display": "~/.claude/skills/skill-private-06/SKILL.md",
             "bytes": 1266,
-            "sha256": "34ed285a4b3efcbd"
+            "sha256": "34ed285a4b3efcbd",
+            "is_stub": true,
+            "stub_valid": true
           }
         ],
-        "operator": "O1"
+        "operator": "O5"
       },
       {
-        "skill_name": "persona-research",
-        "drift_kind": "drifted_copies",
+        "skill_name": "skill-private-07",
+        "drift_kind": "stubbed_by_harnist",
         "winner": {
           "priority_rank": 2,
           "scope": "user_shared",
           "runtime": "shared",
-          "raw_path": "~/.agents/skills/persona-research/SKILL.md",
-          "path_display": "~/.agents/skills/persona-research/SKILL.md",
+          "raw_path": "~/.agents/skills/skill-private-07/SKILL.md",
+          "path_display": "~/.agents/skills/skill-private-07/SKILL.md",
           "bytes": 7146,
-          "sha256": "7658c2fb5d936b02"
+          "sha256": "7658c2fb5d936b02",
+          "is_stub": false,
+          "stub_valid": null
         },
         "shadowed": [
           {
             "priority_rank": 3,
             "scope": "user_claude",
             "runtime": "claude",
-            "raw_path": "~/.claude/skills/persona-research/SKILL.md",
-            "path_display": "~/.claude/skills/persona-research/SKILL.md",
+            "raw_path": "~/.claude/skills/skill-private-07/SKILL.md",
+            "path_display": "~/.claude/skills/skill-private-07/SKILL.md",
             "bytes": 1213,
-            "sha256": "26f0e145bf9dd418"
+            "sha256": "26f0e145bf9dd418",
+            "is_stub": true,
+            "stub_valid": true
           }
         ],
-        "operator": "O1"
+        "operator": "O5"
       },
       {
-        "skill_name": "reelforge",
-        "drift_kind": "drifted_copies",
+        "skill_name": "skill-private-08",
+        "drift_kind": "stubbed_by_harnist",
         "winner": {
           "priority_rank": 2,
           "scope": "user_shared",
           "runtime": "shared",
-          "raw_path": "~/.agents/skills/reelforge/SKILL.md",
-          "path_display": "~/Documents/github/reelforge/skills/reelforge/SKILL.md",
+          "raw_path": "~/.agents/skills/skill-private-08/SKILL.md",
+          "path_display": "~/repos/reelforge/skills/skill-private-08/SKILL.md",
           "bytes": 9599,
-          "sha256": "80518345306b4510"
+          "sha256": "80518345306b4510",
+          "is_stub": false,
+          "stub_valid": null
         },
         "shadowed": [
           {
             "priority_rank": 3,
             "scope": "user_claude",
             "runtime": "claude",
-            "raw_path": "~/.claude/skills/reelforge/SKILL.md",
-            "path_display": "~/.claude/skills/reelforge/SKILL.md",
-            "bytes": 1218,
-            "sha256": "9cf6adcf5894fa39"
+            "raw_path": "~/.claude/skills/skill-private-08/SKILL.md",
+            "path_display": "~/.claude/skills/skill-private-08/SKILL.md",
+            "bytes": 1086,
+            "sha256": "2d4715ed074aaa7c",
+            "is_stub": true,
+            "stub_valid": true
           }
         ],
-        "operator": "O1"
+        "operator": "O5"
       },
       {
         "skill_name": "revenue-fit",
-        "drift_kind": "drifted_copies",
+        "drift_kind": "stubbed_by_harnist",
         "winner": {
           "priority_rank": 2,
           "scope": "user_shared",
@@ -3940,7 +3728,9 @@
           "raw_path": "~/.agents/skills/revenue-fit/SKILL.md",
           "path_display": "~/.agents/skills/revenue-fit/SKILL.md",
           "bytes": 9810,
-          "sha256": "e312d303cd091a1b"
+          "sha256": "e312d303cd091a1b",
+          "is_stub": false,
+          "stub_valid": null
         },
         "shadowed": [
           {
@@ -3950,14 +3740,20 @@
             "raw_path": "~/.claude/skills/revenue-fit/SKILL.md",
             "path_display": "~/.claude/skills/revenue-fit/SKILL.md",
             "bytes": 1204,
-            "sha256": "8f38800fa36c7c1c"
+            "sha256": "8f38800fa36c7c1c",
+            "is_stub": true,
+            "stub_valid": true
           }
         ],
-        "operator": "O1"
-      },
+        "operator": "O5"
+      }
+    ],
+    "duplicated_identical": [],
+    "drifted_copies": [],
+    "vendor_builtin_variants": [
       {
         "skill_name": "swarm",
-        "drift_kind": "drifted_copies",
+        "drift_kind": "vendor_builtin_variants",
         "winner": {
           "priority_rank": 6,
           "scope": "builtin_agy",
@@ -3965,7 +3761,9 @@
           "raw_path": "~/.gemini/antigravity-cli/builtin/skills/native_swarm/SKILL.md",
           "path_display": "~/.gemini/antigravity-cli/builtin/skills/native_swarm/SKILL.md",
           "bytes": 20946,
-          "sha256": "7d958ec8aea22282"
+          "sha256": "7d958ec8aea22282",
+          "is_stub": false,
+          "stub_valid": null
         },
         "shadowed": [
           {
@@ -3975,7 +3773,9 @@
             "raw_path": "~/.gemini/antigravity-cli/builtin/skills/native_swarm_coordination/SKILL.md",
             "path_display": "~/.gemini/antigravity-cli/builtin/skills/native_swarm_coordination/SKILL.md",
             "bytes": 21145,
-            "sha256": "6f9391fd6fbb04df"
+            "sha256": "6f9391fd6fbb04df",
+            "is_stub": false,
+            "stub_valid": null
           },
           {
             "priority_rank": 6,
@@ -3984,12 +3784,15 @@
             "raw_path": "~/.gemini/antigravity-cli/builtin/skills/native_swarm_sizing/SKILL.md",
             "path_display": "~/.gemini/antigravity-cli/builtin/skills/native_swarm_sizing/SKILL.md",
             "bytes": 21405,
-            "sha256": "ee665e3eeb4ae960"
+            "sha256": "ee665e3eeb4ae960",
+            "is_stub": false,
+            "stub_valid": null
           }
         ],
         "operator": "O1"
       }
-    ]
+    ],
+    "broken_stubs": []
   },
   "vessel_profiles": [
     {
@@ -4175,9 +3978,9 @@
       "name": "Interactive Sovereign CLI (Full)",
       "vessel": "V3",
       "description_ko": "기본 대화형 세션(P1 Carry). 모든 전역·워크스페이스 규칙, 스킬 메타, 플러그인, 훅, MCP가 활성화됨.",
-      "kept_count": 134,
+      "kept_count": 132,
       "amputated_count": 0,
-      "kept_inline_tokens": 32414,
+      "kept_inline_tokens": 31928,
       "amputated_inline_tokens": 0,
       "amputated_potential_tokens": 0,
       "kept_axes": [
@@ -4197,10 +4000,10 @@
       "vessel": "V5",
       "description_ko": "훅·LSP·플러그인·자동 메모리·CLAUDE.md 자동 탐색을 전부 절단(P4/O7)하고 명시적 프롬프트만 남김.",
       "kept_count": 1,
-      "amputated_count": 133,
+      "amputated_count": 131,
       "kept_inline_tokens": 6471,
-      "amputated_inline_tokens": 25943,
-      "amputated_potential_tokens": 31150301,
+      "amputated_inline_tokens": 25457,
+      "amputated_potential_tokens": 31146742,
       "kept_axes": [
         "C1"
       ],
@@ -4213,7 +4016,7 @@
         "C2:CLAUDE.md",
         "C2:CLAUDE.md",
         "C2:foundry-doctor/AGENTS.md",
-        "C3:aside-browser",
+        "C3:skill-private-01",
         "C3:astra-team",
         "C3:cast-collider",
         "C3:critic_loop_research"
@@ -4225,10 +4028,10 @@
       "vessel": "V5",
       "description_ko": "명령 실행 도구·WebFetch·user/project/local 설정을 제거하고 관리 정책과 작업 폴더 경계만 유지.",
       "kept_count": 4,
-      "amputated_count": 130,
+      "amputated_count": 128,
       "kept_inline_tokens": 6471,
-      "amputated_inline_tokens": 25943,
-      "amputated_potential_tokens": 31150124,
+      "amputated_inline_tokens": 25457,
+      "amputated_potential_tokens": 31146565,
       "kept_axes": [
         "C1",
         "C6"
@@ -4242,7 +4045,7 @@
         "C2:CLAUDE.md",
         "C2:CLAUDE.md",
         "C2:foundry-doctor/AGENTS.md",
-        "C3:aside-browser",
+        "C3:skill-private-01",
         "C3:astra-team",
         "C3:cast-collider",
         "C3:critic_loop_research"
@@ -4254,10 +4057,10 @@
       "vessel": "V5",
       "description_ko": "네트워크 없는 읽기 전용 샌드박스 서브에이전트. 코어 지시와 읽기 도구만 상속하고 쓰기·훅·데스크톱 MCP 절단.",
       "kept_count": 3,
-      "amputated_count": 131,
+      "amputated_count": 129,
       "kept_inline_tokens": 9461,
-      "amputated_inline_tokens": 22953,
-      "amputated_potential_tokens": 31147311,
+      "amputated_inline_tokens": 22467,
+      "amputated_potential_tokens": 31143752,
       "kept_axes": [
         "C1",
         "C2"
@@ -4269,12 +4072,12 @@
         "C2:AGENTS.md",
         "C2:CLAUDE.md",
         "C2:CLAUDE.md",
-        "C3:aside-browser",
+        "C3:skill-private-01",
         "C3:astra-team",
         "C3:cast-collider",
         "C3:critic_loop_research",
         "C3:divide-and-conquer",
-        "C3:gongnyangi-ppt"
+        "C3:skill-private-02"
       ]
     },
     {
@@ -4283,10 +4086,10 @@
       "vessel": "V5",
       "description_ko": "Git worktree + SHA-256 배타적 소유 경로 + 역할별 슬리밍. 불필요한 전역 플러그인·메모리 절단(P4).",
       "kept_count": 8,
-      "amputated_count": 126,
+      "amputated_count": 124,
       "kept_inline_tokens": 20510,
-      "amputated_inline_tokens": 11904,
-      "amputated_potential_tokens": 31136085,
+      "amputated_inline_tokens": 11418,
+      "amputated_potential_tokens": 31132526,
       "kept_axes": [
         "C1",
         "C2",
@@ -4297,12 +4100,12 @@
         "C2:GEMINI.md",
         "C2:AGENTS.md",
         "C2:foundry-doctor/AGENTS.md",
-        "C3:aside-browser",
+        "C3:skill-private-01",
         "C3:astra-team",
         "C3:cast-collider",
         "C3:critic_loop_research",
         "C3:divide-and-conquer",
-        "C3:gongnyangi-ppt",
+        "C3:skill-private-02",
         "C3:hyper-goal",
         "C3:image-gen"
       ]
@@ -4384,17 +4187,21 @@
   ],
   "diagnostics": [],
   "summary": {
-    "total_artifacts": 134,
-    "total_inline_tokens": 32414,
-    "total_potential_tokens": 31156772,
+    "total_artifacts": 132,
+    "total_inline_tokens": 31928,
+    "total_potential_tokens": 31153213,
     "c2_rules_budget_pct": 33.8,
-    "c3_progressive_savings_pct": 97.6,
-    "shadow_conflict_count": 15,
-    "linked_shared_count": 9,
-    "duplicated_identical_count": 2,
-    "drifted_copies_count": 13,
+    "c3_progressive_savings_pct": 97.8,
+    "shadow_conflict_count": 0,
+    "linked_shared_count": 12,
+    "stubbed_by_harnist_count": 11,
+    "duplicated_identical_count": 0,
+    "drifted_copies_count": 0,
+    "broken_stubs_count": 0,
+    "vendor_builtin_variants_count": 1,
     "suite_repos_detected": 6,
     "cli_installed_count": 3,
-    "zero_secret_verified": true
+    "zero_secret_verified": true,
+    "nda_safe": true
   }
 }

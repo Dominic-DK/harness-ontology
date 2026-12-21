@@ -306,15 +306,48 @@ def file_sha256(path: Path) -> str:
         return "unreadable"
 
 
-def extract_skill_meta(skill_md: Path) -> tuple[str, int, int, str]:
+PUBLIC_SKILL_ALLOWLIST = {
+    "agent-doctor",
+    "agent-foundry",
+    "agy-customizations",
+    "antigravity-guide",
+    "astra-team",
+    "cast-collider",
+    "conversations",
+    "critic_loop_research",
+    "divide-and-conquer",
+    "foundry-doctor",
+    "hyper-goal",
+    "image-gen",
+    "llm-assemble",
+    "maestro",
+    "middle-out",
+    "ontologize",
+    "ontologize-mind",
+    "papercraft",
+    "reference-bench",
+    "reference-research",
+    "revenue-fit",
+    "run-workflow",
+    "swarm",
+    "swarm_monitor",
+    "swarm_pane",
+    "year-in-review",
+}
+
+
+def extract_skill_meta(skill_md: Path, home: Path) -> tuple[str, int, int, str, bool, bool | None]:
+    """Return (name, bytes, inline_tokens, sha256, is_harnist_stub, stub_target_exists)."""
     try:
         raw = skill_md.read_bytes()
     except Exception:
-        return skill_md.parent.name, 0, 0, "unreadable"
+        return skill_md.parent.name, 0, 0, "unreadable", False, None
     digest = hashlib.sha256(raw).hexdigest()[:16]
     text = raw.decode("utf-8", errors="ignore")
     name = skill_md.parent.name
     desc = ""
+    is_stub = False
+    stub_valid: bool | None = None
     if text.startswith("---"):
         parts = text.split("---", 2)
         if len(parts) >= 3:
@@ -325,6 +358,16 @@ def extract_skill_meta(skill_md: Path) -> tuple[str, int, int, str]:
             m_desc = re.search(r"^description:\s*(.+)$", fm, re.MULTILINE)
             if m_desc:
                 desc = m_desc.group(1).strip().strip("\"'")
+            if re.search(r"^harnist-stub:", fm, re.MULTILINE):
+                is_stub = True
+    if is_stub:
+        m_tgt = re.search(r"`(~/[^`]+SKILL\.md)`", text)
+        if m_tgt:
+            tgt_p = Path(m_tgt.group(1).replace("~", str(home), 1))
+            stub_valid = tgt_p.is_file()
+        else:
+            stub_valid = False
+        return name, len(raw), 0, digest, True, stub_valid
     if not desc:
         for ln in text.splitlines():
             s = ln.strip()
@@ -332,7 +375,7 @@ def extract_skill_meta(skill_md: Path) -> tuple[str, int, int, str]:
                 desc = s[:140]
                 break
     meta_bytes = len(f"{name}: {desc}".encode("utf-8"))
-    return name, len(raw), max(12, est_tokens_from_bytes(meta_bytes)), digest
+    return name, len(raw), max(12, est_tokens_from_bytes(meta_bytes)), digest, False, None
 
 
 def probe_suite_repos(home: Path) -> list[dict[str, Any]]:
@@ -577,33 +620,51 @@ def collect_artifacts(workspace: Path, home: Path) -> tuple[list[dict[str, Any]]
         (6, "builtin_agy", "agy", home / ".gemini" / "antigravity-cli" / "builtin" / "skills"),
     ]
     by_skill_name: dict[str, list[dict[str, Any]]] = {}
+    broken_stubs: list[dict[str, Any]] = []
     for prio, scope, rt, root in skill_roots:
         if not root.is_dir():
             continue
         glob_pat = "*/skills/*/SKILL.md" if scope == "plugin_gemini" else "*/SKILL.md"
         for smd in sorted(root.glob(glob_pat)):
-            sname, sz, meta_tok, digest = extract_skill_meta(smd)
-            # Keep raw symlink path distinct from resolved canonical path for linked_shared detection
+            sname, sz, meta_tok, digest, is_stub, stub_valid = extract_skill_meta(smd, home)
             raw_disp = smd.as_posix().replace(str(home), "~", 1) if smd.as_posix().startswith(str(home)) else smd.as_posix()
             real_disp = safe_display_path(smd, home)
-            add_art("C3", rt, scope, "skill", sname, smd, sz, "progressive", inline_tokens=meta_tok, epistemic_state="S2", extra={"priority_rank": prio, "sha256": digest})
-            by_skill_name.setdefault(sname, []).append(
-                {
-                    "priority_rank": prio,
-                    "scope": scope,
-                    "runtime": rt,
-                    "raw_path": raw_disp,
-                    "path_display": real_disp,
-                    "bytes": sz,
-                    "sha256": digest,
-                }
+            add_art(
+                "C3",
+                rt,
+                scope,
+                "harnist_stub" if is_stub else "skill",
+                sname,
+                smd,
+                sz,
+                "progressive",
+                inline_tokens=meta_tok,
+                epistemic_state="S1" if is_stub else "S2",
+                extra={"priority_rank": prio, "sha256": digest, "is_stub": is_stub, "stub_valid": stub_valid},
             )
+            entry = {
+                "priority_rank": prio,
+                "scope": scope,
+                "runtime": rt,
+                "raw_path": raw_disp,
+                "path_display": real_disp,
+                "bytes": sz,
+                "sha256": digest,
+                "is_stub": is_stub,
+                "stub_valid": stub_valid,
+            }
+            by_skill_name.setdefault(sname, []).append(entry)
+            if is_stub and stub_valid is False:
+                broken_stubs.append({"skill_name": sname, "raw_path": raw_disp})
 
     shadow_conflicts: list[dict[str, Any]] = []
     skill_drift: dict[str, list[dict[str, Any]]] = {
         "linked_shared": [],
+        "stubbed_by_harnist": [],
         "duplicated_identical": [],
         "drifted_copies": [],
+        "vendor_builtin_variants": [],
+        "broken_stubs": broken_stubs,
     }
     for sname, entries in sorted(by_skill_name.items()):
         if len(entries) <= 1:
@@ -611,7 +672,14 @@ def collect_artifacts(workspace: Path, home: Path) -> tuple[list[dict[str, Any]]
         entries.sort(key=lambda e: e["priority_rank"])
         unique_real = {e["path_display"] for e in entries}
         unique_hashes = {e["sha256"] for e in entries}
-        if len(unique_real) == 1:
+        all_builtin = all(e["scope"] == "builtin_agy" for e in entries)
+        non_stubs = [e for e in entries if not e["is_stub"]]
+        has_stub = any(e["is_stub"] for e in entries)
+        if all_builtin:
+            drift_kind = "vendor_builtin_variants"
+        elif has_stub and len({e["path_display"] for e in non_stubs}) <= 1:
+            drift_kind = "stubbed_by_harnist"
+        elif len(unique_real) == 1:
             drift_kind = "linked_shared"
         elif len(unique_hashes) == 1:
             drift_kind = "duplicated_identical"
@@ -622,10 +690,10 @@ def collect_artifacts(workspace: Path, home: Path) -> tuple[list[dict[str, Any]]
             "drift_kind": drift_kind,
             "winner": entries[0],
             "shadowed": entries[1:],
-            "operator": "O1",
+            "operator": "O5" if drift_kind == "stubbed_by_harnist" else "O1",
         }
         skill_drift[drift_kind].append(rec)
-        if drift_kind != "linked_shared":
+        if drift_kind in ("duplicated_identical", "drifted_copies"):
             shadow_conflicts.append(rec)
 
     claude_settings, err = safe_read_json(home / ".claude" / "settings.json")
@@ -843,17 +911,90 @@ def build_scan(workspace: Path, home: Path) -> dict[str, Any]:
             "c3_progressive_savings_pct": pd_savings_pct,
             "shadow_conflict_count": len(shadow_conflicts),
             "linked_shared_count": len(skill_drift["linked_shared"]),
+            "stubbed_by_harnist_count": len(skill_drift["stubbed_by_harnist"]),
             "duplicated_identical_count": len(skill_drift["duplicated_identical"]),
             "drifted_copies_count": len(skill_drift["drifted_copies"]),
+            "broken_stubs_count": len(skill_drift["broken_stubs"]),
+            "vendor_builtin_variants_count": len(skill_drift["vendor_builtin_variants"]),
             "suite_repos_detected": sum(1 for s in suite_projects if s["exists"]),
             "cli_installed_count": sum(1 for k in ("claude", "agy", "codex") if runtimes[k]["installed"]),
             "zero_secret_verified": True,
+            "nda_safe": False,
         },
     }
 
     serialized = json.dumps(report, ensure_ascii=False)
     if SECRET_KEY_PATTERNS.search(serialized):
         raise RuntimeError("Zero-Secret invariant violated: secret-like token pattern detected in scan output")
+    return report
+
+
+def apply_nda_anonymization(report: dict[str, Any]) -> dict[str, Any]:
+    """Anonymize private local paths, private skills, and local MCP/plugin names for public Pages."""
+    report["workspace"] = "~/workspace"
+    report["summary"]["nda_safe"] = True
+
+    skill_alias: dict[str, str] = {}
+    mcp_alias: dict[str, str] = {}
+    plugin_alias: dict[str, str] = {}
+
+    def anon_skill(name: str) -> str:
+        if name in PUBLIC_SKILL_ALLOWLIST:
+            return name
+        if name not in skill_alias:
+            skill_alias[name] = f"skill-private-{len(skill_alias) + 1:02d}"
+        return skill_alias[name]
+
+    def anon_path(p: str, alias_name: str | None = None) -> str:
+        out = re.sub(r"~/Documents/github/[^/]+/Projects", "~/workspace", p)
+        out = re.sub(r"~/Documents/github", "~/repos", out)
+        if alias_name:
+            out = re.sub(r"/skills/[^/]+/", f"/skills/{alias_name}/", out)
+        return out
+
+    for p in report.get("suite_projects", []):
+        p["path_display"] = f"~/suite/{p['id']}"
+
+    for art in report.get("artifacts", []):
+        if art["kind"] in ("skill", "harnist_stub"):
+            an = anon_skill(art["name"])
+            art["name"] = an
+            art["path_display"] = anon_path(art["path_display"], an)
+        elif art["kind"] in ("mcp_server", "mcp_lazy_bundle"):
+            base = art["name"].split(" ", 1)[0]
+            if base not in {"pencil", "node_repl"}:
+                if base not in mcp_alias:
+                    mcp_alias[base] = f"mcp-local-{len(mcp_alias) + 1:02d}"
+                art["name"] = art["name"].replace(base, mcp_alias[base], 1)
+            art["path_display"] = anon_path(art["path_display"])
+        elif art["kind"] == "plugin":
+            if not any(k in art["name"] for k in ("harnist", "foundry-doctor", "openai-codex", "harness")):
+                if art["name"] not in plugin_alias:
+                    plugin_alias[art["name"]] = f"plugin-local-{len(plugin_alias) + 1:02d}"
+                art["name"] = plugin_alias[art["name"]]
+            art["path_display"] = anon_path(art["path_display"])
+        else:
+            art["path_display"] = anon_path(art["path_display"])
+
+    for bucket in ("linked_shared", "stubbed_by_harnist", "duplicated_identical", "drifted_copies"):
+        for rec in report.get("skill_drift", {}).get(bucket, []):
+            an = anon_skill(rec["skill_name"])
+            rec["skill_name"] = an
+            for e in [rec["winner"]] + rec["shadowed"]:
+                e["raw_path"] = anon_path(e.get("raw_path", ""), an)
+                e["path_display"] = anon_path(e.get("path_display", ""), an)
+
+    for sim in report.get("spawn_simulations", []):
+        cleaned = []
+        for s in sim.get("amputated_sample", []):
+            if ":" in s:
+                ax, nm = s.split(":", 1)
+                if ax == "C3":
+                    nm = anon_skill(nm) if "@" not in nm else nm
+                cleaned.append(f"{ax}:{nm}")
+            else:
+                cleaned.append(s)
+        sim["amputated_sample"] = cleaned
     return report
 
 
@@ -873,11 +1014,14 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--workspace", default=os.getcwd(), help="Workspace directory to probe")
     parser.add_argument("--json-out", help="Write full scan JSON to this path")
     parser.add_argument("--inject-html", help="Inject live scan JSON into offline Atlas HTML")
+    parser.add_argument("--nda-safe", action="store_true", help="Anonymize private local paths and skill/MCP names for public demos")
     args = parser.parse_args(argv)
 
     workspace = Path(args.workspace).expanduser().resolve()
     home = Path.home().resolve()
     report = build_scan(workspace, home)
+    if args.nda_safe:
+        report = apply_nda_anonymization(report)
 
     if args.json_out:
         out_p = Path(args.json_out)
@@ -889,9 +1033,9 @@ def main(argv: list[str] | None = None) -> int:
 
     s = report["summary"]
     print(
-        f"HSO v2.0 X-Ray 완료 | suite={s['suite_repos_detected']}/6 | artifacts={s['total_artifacts']} | "
+        f"HSO v2.0 X-Ray 완료 (nda={s['nda_safe']}) | suite={s['suite_repos_detected']}/6 | artifacts={s['total_artifacts']} | "
         f"inline={s['total_inline_tokens']:,} tok | C3_savings={s['c3_progressive_savings_pct']}% | "
-        f"drift(linked={s['linked_shared_count']}, dup={s['duplicated_identical_count']}, drifted={s['drifted_copies_count']})"
+        f"drift(linked={s['linked_shared_count']}, stub={s['stubbed_by_harnist_count']}, dup={s['duplicated_identical_count']}, drifted={s['drifted_copies_count']}, broken_stubs={s['broken_stubs_count']})"
     )
     return 0
 
