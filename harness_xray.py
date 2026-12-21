@@ -1304,6 +1304,16 @@ def collect_artifacts(
         sz = p.stat().st_size
         add_art("C2", rt, scope, "directive_rule", p.name if scope != "plugin" else f"{p.parent.parent.name}/{p.name}", p, sz, "always_on", epistemic_state="S3", extra={"exceeds_24kb_cap": sz > AGY_RULE_FILE_CAP_BYTES})
 
+    # Pre-load user diet config (Claude skillOverrides + AGY skills.json exclude)
+    _cl_cfg, _ = safe_read_json(home / ".claude" / "settings.json")
+    _cl_overrides = (_cl_cfg.get("skillOverrides") or {}) if isinstance(_cl_cfg, dict) and isinstance(_cl_cfg.get("skillOverrides"), dict) else {}
+    _agy_cfg, _ = safe_read_json(home / ".gemini" / "config" / "skills.json")
+    _agy_excludes: set[str] = set()
+    if isinstance(_agy_cfg, dict) and isinstance(_agy_cfg.get("entries"), list):
+        for _ent in _agy_cfg["entries"]:
+            if isinstance(_ent, dict) and isinstance(_ent.get("exclude"), list):
+                _agy_excludes.update(str(x) for x in _ent["exclude"])
+
     # C3: Progressive Skills & SHA-256 Drift Classification (harness-map v2.0 vocabulary)
     skill_roots: list[tuple[int, str, str, Path]] = [
         (1, "workspace", "shared", workspace / ".agents" / "skills"),
@@ -1328,9 +1338,16 @@ def collect_artifacts(
             uinfo = skill_idx.get(sname) or {"calls_total": 0, "runtimes_used": [], "projects_or_brains": 0}
             calls_tot = int(uinfo["calls_total"])
             p_cnt = int(uinfo["projects_or_brains"])
-            if is_stub:
+            is_cfg_slimmed = (
+                scope not in ("builtin_agy", "builtin_codex")
+                and _cl_overrides.get(sname) == "name-only"
+                and sname in _agy_excludes
+            )
+            if is_cfg_slimmed:
+                meta_tok = min(meta_tok, 12)
+            if is_stub or (is_cfg_slimmed and calls_tot == 0):
                 verdict = "stubbed"
-                ep_st = "S1"
+                ep_st = "S1" if is_stub else "S2"
             elif calls_tot > 0:
                 verdict = "common" if (p_cnt >= 3 or calls_tot >= 5) else "narrow"
                 ep_st = "S4"
@@ -1930,10 +1947,12 @@ def build_epistemic_funnel(artifacts: list[dict[str, Any]]) -> dict[str, Any]:
             for sid in ("S1", "S2", "S3", "S4")
         }
 
-    # Deduplicated cross-runtime diet table (skills + MCPs)
+    # Deduplicated cross-runtime diet table (skills + MCPs, excluding vendor builtins)
     diet_seen: dict[tuple[str, str], dict[str, Any]] = {}
     for a in artifacts:
         if a["axis"] not in ("C3", "C4") or a["kind"] not in ("skill", "harnist_stub", "mcp_server", "mcp_lazy_bundle"):
+            continue
+        if a.get("scope") in ("builtin_agy", "builtin_codex"):
             continue
         base_name = a["name"].split(" ", 1)[0] if a["kind"] == "mcp_lazy_bundle" else a["name"]
         cat = "skill" if a["axis"] == "C3" else "mcp"
