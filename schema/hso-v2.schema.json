@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://hso.dev/schema/hso-v2.schema.json",
-  "title": "Harness Standard Ontology (HSO v2.1) — Stage 2 Empirical Unified Scan",
+  "title": "Harness Standard Ontology (HSO v3.2) — Unified Empirical & Multi-Axis Fleet Scan",
   "type": "object",
   "required": [
     "schema_version",
@@ -23,10 +23,12 @@
     "vessel_profiles",
     "spawn_simulations",
     "cli_comparison",
+    "personal_integrity",
+    "fleet_health",
     "summary"
   ],
   "properties": {
-    "schema_version": { "type": "string", "enum": ["hso-v2.0", "hso-v2.1", "hso-v3.0"] },
+    "schema_version": { "type": "string", "enum": ["hso-v2.0", "hso-v2.1", "hso-v3.0", "hso-v3.2"] },
     "generated_at": { "type": "string" },
     "workspace": { "type": "string" },
     "ontology": {
@@ -59,6 +61,18 @@
     "skill_drift": {
       "type": "object",
       "required": ["linked_shared", "stubbed_by_harnist", "duplicated_identical", "drifted_copies", "vendor_builtin_variants", "broken_stubs"]
+    },
+    "control_plane": {
+      "type": "object",
+      "required": ["diet_plan", "role_profiles", "telemetry_bridge"]
+    },
+    "personal_integrity": {
+      "type": "object",
+      "required": ["overall_status", "total_checks", "passed", "warnings", "failures", "circuits", "issues"]
+    },
+    "fleet_health": {
+      "type": "object",
+      "required": ["spaces", "summary", "global_vs_local", "axis_space_matrix", "epistemic_heatmaps", "spawn_matrix", "pipelines", "repositories"]
     }
   }
 }

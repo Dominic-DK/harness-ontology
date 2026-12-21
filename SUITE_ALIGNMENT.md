@@ -1,8 +1,8 @@
-# Dominic Harness Suite — 5대 프로젝트 통합 계층 및 공통 어휘 정렬서 (HSO v2.0)
+# Dominic Harness Suite — 5대 프로젝트 통합 계층 및 공통 어휘 정렬서 (HSO v3.2)
 
-- **기준 버전**: `hso-v2.0` (2026-12-21)
+- **기준 버전**: `hso-v3.2` (2026-12-21)
 - **통합 대상 정본**:
-  - Stage 0: `harness-ontology` (`HSO v2.0` 공통 어휘·좌표계·로컬 멀티런타임 엑스레이)
+  - Stage 0: `harness-ontology` (`HSO v3.2` 공통 어휘·좌표계·로컬 X-Ray·6대 무결성 회로·다축 플릿 관측소·0-토큰 상시 경보기)
   - Stage 1: `harness-map` (`v2.0`, `Dominic-DK/harness-map`) + `codex-harness-research`
   - Stage 2: `harnist` (`Dominic-DK/harnist`, `lens@harnist`, `runtime@harnist`)
   - Stage 3: `harnel` (`Dominic-DK/harnel`, 사내 7계층 배치 구조)
@@ -16,7 +16,7 @@
 
 ```mermaid
 flowchart LR
-  S0["Stage 0 · harness-ontology (HSO v2.0)\n공통 어휘(V·C·S·P·O) · JSON-LD · 로컬 X-Ray"]
+  S0["Stage 0 · harness-ontology (HSO v3.2)\n공통 어휘 · X-Ray · 6회로 · 플릿 관측 · 0-토큰 경보"]
   S1["Stage 1 · harness-map + codex-research\n폴더·스폰별 조립도(S1-S3) · 드리프트 3분류"]
   S2["Stage 2 · harnist (+ lens · runtime)\n실사용(S4) 감량 · 모듈 조립 · roles 슬리밍"]
   S3["Stage 3 · harnel\n사내 7계층 배치 경계 (L1-L7)"]
@@ -77,3 +77,14 @@ flowchart LR
 | `S1 -> S2 -> S3 -> S4` | 정적 조립(`S1`-`S2`) + 프로브(`S3`) | 8천자 예산(`S3`) -> `Unused/Common`(`S4`) | `L2` 원장(`S2`) -> `L4` 관측(`S4`) | 설계 80점(`S1`-`S2`) + 성숙도 20점(`S4`) |
 | `P1`-`P4` (전달 4태) | `SPAWN_RULES` (`carry`/`reload`/`cond`/`cut`) | `roles:` 서브에이전트 절단(`P4`) | `L5 -> L6` 작업 전달 경계 | 격리 워크트리 + 6필드 패킷 |
 | `O1`-`O7` (결합 7연산자) | 5가지 겹침 규칙 (덮어쓰기·거부우선 등) | `deep_merge` · `name-only`(`O5`) · 스텁 | 계층별 책임·책임 밖 분리 | 불변식 사전 검문 · 서킷 브레이커 |
+
+---
+
+## 4. HSO v3.1-v3.2 스위트 상시 무결성 · 다축 플릿 텐서 · 0-토큰 경보 통합
+
+HSO v3.2에서는 5대 프로젝트와 개인 지식 원장(`learn_llm_wiki`)이 단발성 분석을 넘어 다음 닫힌 운영 루프로 맞물린다.
+
+1. **6대 물리 무결성 회로 (`harness_xray.py:probe_personal_integrity`)**: 훅·허브 실행 타겟, 플러그인·마켓플레이스, 개인·회사 위키 회로, MCP 바이너리·인자 경로, `harnist` 공유 레지스트리·레포 플릿, `launchd` 데몬을 매 스캔마다 결정론적으로 검증한다.
+2. **5공간 × 7축 × 4태 × 7스폰 다축 플릿 관측소 (`harness_fleet.py`)**: 로컬 저장소 전체와 6대 운영 파이프라인을 5개 공간(`S_GLOBAL`, `S_SUITE`, `S_ENTERPRISE`, `S_PRODUCT`, `S_RESEARCH_LAB`)과 7대 축(`C1`-`C7`)으로 집계한다. 미구성 축은 `N/A`로 분리하고, 전역(`~/`)과 프로젝트 로컬(`R/`)의 `O1` 섀도 부패를 분리 검출하며, Claude 메인(`50,237` tok)·기본 서브에이전트(`33,937` tok, `-32.4%`)·비대화형 파이프(`26,036` tok, `-48.2%`)는 디스크 첫 턴 실측 중앙값으로 보고한다.
+3. **선언형 플릿 잠금 & 스폰 마이너 정합 (`harnist` · `foundry-doctor`)**: `harnist`는 `CLAUDE.local.md` 블록과 프로젝트 모듈(`project/*`)을 포함해 전 관리 저장소를 `clean` 상태로 잠그고, `foundry-doctor`는 OpenCodex 프록시 쉼을 인프라로 분리하며 스케줄 데몬 상한 규칙을 인식해 오탐을 제거한다.
+4. **0-토큰 상시 부패 경보 (`harness_guard.py`)**: Claude Code(`~/.claude/settings.json`)와 Antigravity(`agy_hub.py`)의 `SessionStart` 훅에서 O(1) 캐시(`~/.agents/.state/hso-guard-state.json`)만 15ms 이내에 읽어 정상이면 0바이트를 출력하고, 실제 회귀가 발생할 때만 경보를 주입한다. 새벽 04:30 `learn_llm_wiki/tools/dream.py` 1단계 새로 고침과 백그라운드 TTL 갱신이 캐시를 유지한다.

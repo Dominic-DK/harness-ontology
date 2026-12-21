@@ -30,8 +30,11 @@ class TestHarnessOntologyV2(unittest.TestCase):
         cls.html = ATLAS_HTML.read_text(encoding="utf-8")
 
     def test_ontology_v2_completeness(self) -> None:
-        self.assertIn(self.scan["schema_version"], ("hso-v2.0", "hso-v2.1", "hso-v3.0", "hso-v3.2"))
+        schema = json.loads((ROOT / "schema" / "hso-v2.schema.json").read_text(encoding="utf-8"))
+        self.assertIn(self.scan["schema_version"], schema["properties"]["schema_version"]["enum"])
         self.assertEqual(self.scan["schema_version"], "hso-v3.2")
+        for req_key in schema["required"]:
+            self.assertIn(req_key, self.scan, f"Missing schema-required top-level key: {req_key}")
         ont = self.scan["ontology"]
         self.assertEqual([v["id"] for v in ont["vessels"]], ["V1", "V2", "V3", "V4", "V5"])
         self.assertEqual([c["id"] for c in ont["corpus_axes"]], ["C1", "C2", "C3", "C4", "C5", "C6", "C7"])
