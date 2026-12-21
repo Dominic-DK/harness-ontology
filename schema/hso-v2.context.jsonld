@@ -1,0 +1,20 @@
+{
+  "@context": {
+    "hso": "https://hso.dev/ns/v2#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "ExecutionVessel": "hso:ExecutionVessel",
+    "CorpusAxis": "hso:CorpusAxis",
+    "EpistemicState": "hso:EpistemicState",
+    "SpawnPropagation": "hso:SpawnPropagation",
+    "CompositionOperator": "hso:CompositionOperator",
+    "LifecyclePhase": "hso:LifecyclePhase",
+    "SuiteProject": "hso:SuiteProject",
+    "SkillDriftReport": "hso:SkillDriftReport",
+    "declaredIn": "hso:declaredIn",
+    "appliedTo": "hso:appliedTo",
+    "exposedTo": "hso:exposedTo",
+    "usedBy": "hso:usedBy",
+    "propagatesAs": "hso:propagatesAs",
+    "driftsFrom": "hso:driftsFrom"
+  }
+}

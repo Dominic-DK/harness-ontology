@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hso.dev/schema/hso-v2.schema.json",
+  "title": "Harness Standard Ontology (HSO v2.0) — Dominic Harness Suite Unified Scan",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "generated_at",
+    "workspace",
+    "ontology",
+    "suite_projects",
+    "rosetta_stone",
+    "spawn_rules_matrix",
+    "runtimes",
+    "corpus_axes",
+    "artifacts",
+    "shadow_conflicts",
+    "skill_drift",
+    "vessel_profiles",
+    "spawn_simulations",
+    "cli_comparison",
+    "summary"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "hso-v2.0" },
+    "generated_at": { "type": "string" },
+    "workspace": { "type": "string" },
+    "ontology": {
+      "type": "object",
+      "required": ["vessels", "corpus_axes", "epistemic_states", "spawn_propagations", "operators", "lifecycle_phases"],
+      "properties": {
+        "vessels": { "type": "array", "minItems": 5 },
+        "corpus_axes": { "type": "array", "minItems": 7 },
+        "epistemic_states": { "type": "array", "minItems": 4 },
+        "spawn_propagations": { "type": "array", "minItems": 4 },
+        "operators": { "type": "array", "minItems": 7 },
+        "lifecycle_phases": { "type": "array", "minItems": 8 }
+      }
+    },
+    "suite_projects": { "type": "array", "minItems": 6 },
+    "rosetta_stone": { "type": "array", "minItems": 10 },
+    "spawn_rules_matrix": { "type": "object" },
+    "skill_drift": {
+      "type": "object",
+      "required": ["linked_shared", "duplicated_identical", "drifted_copies"]
+    }
+  }
+}

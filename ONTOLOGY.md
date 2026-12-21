@@ -1,8 +1,9 @@
-# Harness Standard Ontology (HSO v1.0) — 공식 표준 명세서
+# Harness Standard Ontology (HSO v2.0) — 공식 표준 명세서
 
-- **표준 버전**: `hso-v1.0`
+- **표준 버전**: `hso-v2.0` (Dominic Harness Suite 5대 프로젝트 통합 정렬판)
 - **작성일**: 2026-12-21
-- **기계 가독 스키마**: `schema/hso-v1.schema.json`, `schema/hso-v1.context.jsonld`
+- **기계 가독 스키마**: `schema/hso-v2.schema.json`, `schema/hso-v2.context.jsonld` (v1 하위 호환 유지)
+- **스위트 통합 매핑**: `SUITE_ALIGNMENT.md` (`harness-ontology` · `harness-map` · `harnist` · `harnel` · `foundry-doctor`)
 - **실측 엔진**: `harness_xray.py` (Python 3.9+ 표준 라이브러리 전용, Zero-Secret)
 
 ---
@@ -15,7 +16,7 @@
 
 **Harness Standard Ontology (HSO v1.0)**는 이 보이지 않던 중력장을 추상화의 안개에서 지상으로 끌어내리기 위해, 세상의 모든 AI 실행 환경을 다음 **3차원 직교 좌표계 + 8단계 턴 생명주기**로 고정한다.
 
-> **HSO 정식 정의**: 하네스(Harness)란 특정 실행 그릇(`Vessel ∈ V1..V5`) 위에서, 7대 고정 코퍼스·제어 축(`Axis ∈ C1..C7`)을 6대 결합 연산자(`Operator ∈ O1..O6`)로 합성하여, 8단계 턴 생명주기(`Phase ∈ T0..T7`) 동안 언어 모델의 입력 컨텍스트와 외부 세계에 대한 실행 경계를 결정론적으로 조율하는 시스템 전체다.
+> **HSO v2.0 정식 정의**: 하네스(Harness)란 특정 실행 그릇(`Vessel ∈ V1..V5`) 위에서, 7대 고정 코퍼스·제어 축(`Axis ∈ C1..C7`)을 7대 결합·변이 연산자(`Operator ∈ O1..O7`)와 4대 스폰 전달 규칙(`Propagation ∈ P1..P4`)으로 합성하여, 4단계 실재성 상태(`S1 Declared -> S2 Applied -> S3 Exposed -> S4 Used`)와 8단계 턴 생명주기(`Phase ∈ T0..T7`) 동안 언어 모델의 입력 컨텍스트와 실행 경계를 결정론적으로 조율하는 시스템 전체다. 상세 스위트 5대 프로젝트 로제타 스톤 매핑은 `SUITE_ALIGNMENT.md`에 수록되어 있다.
 
 ---
 

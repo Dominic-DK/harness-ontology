@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
-"""Harness Standard Ontology (HSO v1.0) local X-Ray scanner.
+"""Harness Standard Ontology (HSO v2.0) — Dominic Harness Suite unified X-Ray scanner.
 
-Zero-dependency Python 3.9+ tool that probes locally installed first-party CLIs
-(Claude Code, Antigravity `agy`, OpenAI Codex), desktop apps, terminal substrates,
-and active workspace/home corpus files to build a deterministic, zero-secret
-HSO v1.0 fingerprint and inject live data into the offline interactive Atlas.
+Zero-dependency Python 3.9+ tool that unifies the vocabulary and live telemetry of:
+- Stage 0: harness-ontology (HSO v2.0 standard coordinates & live corpus X-Ray)
+- Stage 1: harness-map + codex-harness-research (cwd/spawn assembly & S1-S4 epistemic states)
+- Stage 2: harnist + lens + runtime (S4 usage audit, module packaging & role slimming)
+- Stage 3: harnel (7-layer enterprise deployment boundaries)
+- Stage 4: foundry-doctor (multi-model team forging & 5-axis 80/20 auditing)
 """
 
 from __future__ import annotations
 
 import argparse
 import datetime as dt
+import hashlib
 import json
 import os
 import re
@@ -20,7 +23,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-SCHEMA_VERSION = "hso-v1.0"
+SCHEMA_VERSION = "hso-v2.0"
 AGY_RULE_FILE_CAP_BYTES = 24_000
 AGY_RULES_BUDGET_TOKENS = 20_000
 
@@ -53,16 +56,16 @@ ONTOLOGY_DEF: dict[str, Any] = {
         },
         {
             "id": "V4",
-            "name_en": "Multiplexer & Daemon Substrate",
-            "name_ko": "멀티플렉서·데몬 기판",
-            "summary_ko": "모델 추론은 수행하지 않으나 PTY·비재사용 패인 ID·소켓 리스·원격 릴레이·워크트리로 에이전트 프로세스의 수명과 입출력을 지배하는 하부 기판.",
-            "examples": ["herdr", "tmux", "doriterm", "codex app-server", "agy --server"],
+            "name_en": "Multiplexer & Supervisor Substrate",
+            "name_ko": "멀티플렉서·감독 기판",
+            "summary_ko": "모델 추론은 직접 수행하지 않으나 PTY·비재사용 패인 ID·소켓 리스·원격 릴레이·장비 감독(Harnel L5)으로 에이전트 수명과 입출력을 지배하는 기판.",
+            "examples": ["herdr", "tmux", "doriterm", "codex app-server", "Harnel L5 Supervisor"],
         },
         {
             "id": "V5",
             "name_en": "Ephemeral Spawned Subagent",
             "name_ko": "파생·격리 단명 서브에이전트",
-            "summary_ko": "부모 에이전트나 오케스트레이터가 태스크 패킷·제한된 도구·소유 경로·워크스페이스 격리만 부여해 띄운 단명 워커.",
+            "summary_ko": "부모 에이전트나 오케스트레이터가 태스크 패킷·제한된 도구·소유 경로·워크스페이스 격리만 부여해 띄운 단명 워커(Harnel L6).",
             "examples": ["claude -p --bare", "codex exec", "agy invoke_subagent", "llm-assemble worker"],
         },
     ],
@@ -72,107 +75,196 @@ ONTOLOGY_DEF: dict[str, Any] = {
             "name_en": "Constitutional & Vendor Core",
             "name_ko": "헌법·벤더 기저 코퍼스",
             "layer_kind": "text_corpus",
-            "summary_ko": "바이너리·서버가 최상단에 박아 넣는 기본 시스템 프롬프트, 안전핀, 도구 문법, 추론 강도, 프리픽스 스냅샷 고정 정책.",
-            "operators": ["O4", "O5"],
+            "summary_ko": "바이너리·서버가 최상단에 박아 넣는 기본 시스템 프롬프트, 안전핀, 모델·출력 스타일, 프리픽스 스냅샷 고정 정책.",
+            "operators": ["O6", "O7"],
         },
         {
             "id": "C2",
             "name_en": "Hierarchical Directive Corpus",
             "name_ko": "계층형 지시 코퍼스",
             "layer_kind": "text_corpus",
-            "summary_ko": "관리 정책 -> 전역(CLAUDE.md/GEMINI.md/AGENTS.md) -> 레포 루트 -> 하위 디렉터리 상향 탐색으로 합쳐지는 상시 규칙과 예산 강등.",
-            "operators": ["O1", "O2", "O3", "O5"],
+            "summary_ko": "관리 정책 -> 전역(CLAUDE.md/GEMINI.md/AGENTS.md) -> 레포 루트 -> 하위 디렉터리 상향 탐색 규칙과 예산 강등(harness-map: instruction).",
+            "operators": ["O1", "O2", "O5", "O7"],
         },
         {
             "id": "C3",
             "name_en": "Progressive Capability Corpus",
             "name_ko": "점진 노출 능력·절차 코퍼스",
             "layer_kind": "text_corpus",
-            "summary_ko": "평소에는 이름과 1줄 설명만 노출하다 트리거 시 본문(SKILL.md)이 펼쳐지는 지연 로딩 스킬·커맨드·워크플로우·플러그인 번들.",
-            "operators": ["O1", "O3", "O5"],
+            "summary_ko": "이름·1줄 설명만 상주하다 활성화 시 본문이 펼쳐지는 스킬·플러그인·모듈(harnist: base/domain/project, name-only 감량).",
+            "operators": ["O1", "O5", "O7"],
         },
         {
             "id": "C4",
             "name_en": "Tool & External Perception Surface",
             "name_ko": "도구·외부 감각 스키마 코퍼스",
             "layer_kind": "schema_corpus",
-            "summary_ko": "내장 도구, Eager/Lazy MCP 스키마, 브라우저·LSP·컴퓨터 유즈 감각 표면과 허용/차단 도구 필터.",
-            "operators": ["O1", "O3", "O5"],
+            "summary_ko": "내장 도구, Eager/Lazy MCP 스키마, 브라우저·LSP·컴퓨터 유즈 감각 표면과 허용/차단 도구 필터(harness-map: tools).",
+            "operators": ["O1", "O5", "O7"],
         },
         {
             "id": "C5",
             "name_en": "State, Memory & Artifact Ledger",
             "name_ko": "기억·상태·아티팩트 원장",
             "layer_kind": "state_corpus",
-            "summary_ko": "트랜스크립트, 컨텍스트 압축 요약, 아티팩트 브레인, 로컬 SQLite·JSONL 영속 메모리에서 회수·주입되는 상태 코퍼스.",
-            "operators": ["O2", "O4", "O5"],
+            "summary_ko": "트랜스크립트, 컨텍스트 압축 요약, 아티팩트 브레인, 로컬 SQLite 메모리·지식 위키(harness-map: memory, harnel: L7 knowledge).",
+            "operators": ["O2", "O6", "O7"],
         },
         {
             "id": "C6",
             "name_en": "Execution Boundary & Permission Envelope",
             "name_ko": "실행 경계·권한 외피",
             "layer_kind": "control_envelope",
-            "summary_ko": "OS 샌드박스, 승인 모드, 폴더 신뢰 게이트, 워크트리 격리, 배타적 소유 경로 등 물리적으로 행동을 제약하는 철창.",
-            "operators": ["O1", "O5", "O6"],
+            "summary_ko": "OS 샌드박스, 승인 모드, 거부 우선 권한 규칙, 워크트리 격리, 배타적 소유 경로(harness-map: pre, foundry-doctor: control_safety).",
+            "operators": ["O1", "O3", "O7"],
         },
         {
             "id": "C7",
             "name_en": "Lifecycle Interceptors & Multi-Model Loop",
             "name_ko": "생명주기 가로채기·루프 제어",
             "layer_kind": "control_envelope",
-            "summary_ko": "모델 호출·도구 실행 전후에 개입하는 훅, Plan/Execute 이원 모델 교대, 교차 패밀리 크리틱과 완료 감사 영수증.",
-            "operators": ["O5", "O6"],
+            "summary_ko": "PRE/POST/CONTEXT 훅 전부 실행, Plan/Execute 교대, 교차 패밀리 크리틱과 완료 감사 영수증(harness-map: post/delegation, foundry-doctor: contract & observability).",
+            "operators": ["O4", "O7"],
+        },
+    ],
+    "epistemic_states": [
+        {
+            "id": "S1",
+            "name_en": "Declared",
+            "name_ko": "선언됨 (디스크 존재)",
+            "summary_ko": "규칙 파일, 스킬, 플러그인, MCP 설정이 로컬 디스크나 매니페스트에 선언되어 있는 정적 상태.",
+            "owner_tools": ["harness-ontology", "harness-map"],
+        },
+        {
+            "id": "S2",
+            "name_en": "Applied",
+            "name_ko": "적용됨 (세션 조립 통과)",
+            "summary_ko": "현재 시작 폴더(--cwd), 스폰 방식(SPAWN_RULES), 우선순위(O1-O3)를 통과해 해당 세션 조립 계획에 편입된 상태.",
+            "owner_tools": ["harness-map", "harnist"],
+        },
+        {
+            "id": "S3",
+            "name_en": "Exposed",
+            "name_ko": "노출됨 (모델 컨텍스트 실제 진입)",
+            "summary_ko": "토큰 예산(AGY 20k 룰 / Claude 200k 8천자 스킬 / Codex 2% 예산)과 name-only 강등(O5)을 거쳐 실제 모델 프롬프트에 실린 상태.",
+            "owner_tools": ["harness-ontology", "harnist", "codex-harness-research"],
+        },
+        {
+            "id": "S4",
+            "name_en": "Used",
+            "name_ko": "사용됨 (실전 호출·소비 검증)",
+            "summary_ko": "세션 로그·lens 트레이스에서 실제 호출·소비가 확인된 상태. harnist의 Unused/Narrow/Common 판정과 foundry-doctor 성숙도 20점의 근거.",
+            "owner_tools": ["harnist (lens)", "harnel (L4)", "foundry-doctor (maturity_usage)"],
+        },
+    ],
+    "spawn_propagations": [
+        {
+            "id": "P1",
+            "code": "carry",
+            "name_en": "Carry",
+            "name_ko": "부모 세션 승계",
+            "summary_ko": "부모 세션의 메모리·프롬프트·권한·훅 컨텍스트를 그대로 이어받음 (main, fork).",
+        },
+        {
+            "id": "P2",
+            "code": "reload",
+            "name_en": "Reload",
+            "name_ko": "디스크 파일 재독",
+            "summary_ko": "새 컨텍스트로 시작하되 작업 디렉터리 기준 CLAUDE.md/rules/MCP 설정을 파일에서 새로 읽음.",
+        },
+        {
+            "id": "P3",
+            "code": "cond",
+            "name_en": "Conditional",
+            "name_ko": "조건부 전달",
+            "summary_ko": "역할(Explore/Plan), omitClaudeMd, 부모 권한 모드(bypassPermissions/acceptEdits/auto)에 따라 선별 전달.",
+        },
+        {
+            "id": "P4",
+            "code": "cut",
+            "name_en": "Cut / Amputate",
+            "name_ko": "전달 절단",
+            "summary_ko": "대화 히스토리·자동 기억·전역 훅 등을 의도적으로 차단해 컨텍스트 오염을 방지 (--bare, subagent).",
         },
     ],
     "operators": [
         {
             "id": "O1",
-            "name_en": "Override & Shadow",
-            "name_ko": "우선순위 덮어쓰기·섀도잉",
-            "summary_ko": "상위 범위(워크스페이스·CLI 플래그·관리 정책)가 동명의 전역 스킬·설정을 가리고 대체하는 현상.",
+            "name_en": "Override / Pick-One",
+            "name_ko": "덮어쓰기·단일 선택",
+            "summary_ko": "상위 범위(CLI 플래그·워크스페이스·관리 정책)가 동명 설정·스킬을 가리고 하나만 채택 (harness-map: 덮어쓰기/하나만 선택).",
         },
         {
             "id": "O2",
-            "name_en": "Cascade & Dedupe",
-            "name_ko": "계층 누적·실경로 중복 제거",
-            "summary_ko": "현재 작업 디렉터리에서 레포 루트와 홈으로 올라가며 지시 코퍼스를 누적하되 동일 실경로 파일은 1회만 주입.",
+            "name_en": "Cascade & Concat (Dedupe)",
+            "name_ko": "계층 이어붙이기·중복 제거",
+            "summary_ko": "CWD에서 루트·홈으로 올라가며 지시 파일을 누적 결합하되 실경로 동일 파일은 1회만 주입 (harness-map: 이어 붙이기).",
         },
         {
             "id": "O3",
-            "name_en": "Demote & Lazy-Load",
-            "name_ko": "예산 강등·점진 지연 로딩",
-            "summary_ko": "토큰 예산(예: AGY 20,000토큰) 초과 규칙을 파일 포인터로 강등하고 스킬·Lazy MCP 본문은 호출 순간에만 로드.",
+            "name_en": "Merge (Deny-Wins)",
+            "name_ko": "권한 합치기 (거부 우선)",
+            "summary_ko": "여러 범위의 allow/deny 권한 규칙을 합치되 거부(deny) 규칙이 항상 허용(allow)을 이김 (harness-map: 합치기 거부 우선).",
         },
         {
             "id": "O4",
-            "name_en": "Snapshot & Freeze",
-            "name_ko": "프리픽스 박제·캐시 고정",
-            "summary_ko": "첫 턴 렌더링된 시스템 프롬프트를 대화 중 그대로 박제해 중간 파일 편집을 무시하고 프롬프트 캐시 적중을 유지.",
+            "name_en": "Run-All (Hook Stack)",
+            "name_ko": "훅 스택 전부 실행",
+            "summary_ko": "동일 생명주기 이벤트에 등록된 전역·플러그인·프로젝트 훅 핸들러를 순차적으로 전부 실행 (harness-map: 전부 실행).",
         },
         {
             "id": "O5",
-            "name_en": "Amputate & Scrub",
-            "name_ko": "코퍼스 절단·환경 세척",
-            "summary_ko": "--bare, --restricted 또는 서브에이전트 스폰 시 부모의 훅·메모리·규칙·환경변수를 의도적으로 절단.",
+            "name_en": "Demote & Lazy-Load",
+            "name_ko": "예산 강등·점진 지연 로딩",
+            "summary_ko": "예산 초과 규칙을 파일 포인터로 강등하고, 스킬은 name-only·스텁(harnist)·Progressive Disclosure로 본문을 지연 로드.",
         },
         {
             "id": "O6",
-            "name_en": "Intercept & Gate",
-            "name_ko": "실행 가로채기·결정론 게이트",
-            "summary_ko": "PreToolUse·PreInvocation·Stop 훅과 완료 영수증·린트 래칫이 모델의 도구 호출과 종료 선언을 거부하거나 재주입.",
+            "name_en": "Snapshot & Freeze",
+            "name_ko": "프리픽스 박제·캐시 고정",
+            "summary_ko": "첫 턴 렌더링된 시스템 프롬프트를 대화 중 박제해 프롬프트 캐시 적중률을 유지 (--system-prompt-snapshot).",
+        },
+        {
+            "id": "O7",
+            "name_en": "Scrub & Amputate",
+            "name_ko": "환경 세척·스폰 절단",
+            "summary_ko": "--bare, --restricted, harnist roles:, 서브에이전트 스폰 시 불필요한 부모 코퍼스와 위험 환경변수를 절단.",
         },
     ],
     "lifecycle_phases": [
-        {"id": "T0", "name_en": "Boot & Discovery", "name_ko": "부트·코퍼스 탐색", "axes": ["C1", "C2", "C3", "C4", "C6"]},
+        {"id": "T0", "name_en": "Boot & Discovery", "name_ko": "부트·코퍼스 탐색 (S1->S2)", "axes": ["C1", "C2", "C3", "C4", "C6"]},
         {"id": "T1", "name_en": "SessionStart & Auth", "name_ko": "세션 시작·권한 봉인", "axes": ["C6", "C7"]},
-        {"id": "T2", "name_en": "Prompt Assembly & Snapshot", "name_ko": "프롬프트 조립·프리픽스 박제", "axes": ["C1", "C2", "C3", "C4", "C5"]},
+        {"id": "T2", "name_en": "Prompt Assembly & Budget Gate", "name_ko": "프롬프트 조립·예산 강등 (S2->S3)", "axes": ["C1", "C2", "C3", "C4", "C5"]},
         {"id": "T3", "name_en": "PreInvocation & Model Call", "name_ko": "모델 호출 직전 개입·추론", "axes": ["C1", "C7"]},
-        {"id": "T4", "name_en": "PreToolUse & Permission Gate", "name_ko": "도구 실행 전 검문·승인", "axes": ["C4", "C6", "C7"]},
-        {"id": "T5", "name_en": "Tool Execution & Subagent Spawn", "name_ko": "도구 실행·서브에이전트 스폰", "axes": ["C4", "C6", "C7"]},
-        {"id": "T6", "name_en": "PostToolUse & Compaction", "name_ko": "실행 후 훅·기억 압축", "axes": ["C5", "C7"]},
+        {"id": "T4", "name_en": "PreToolUse & Permission Gate", "name_ko": "도구 실행 전 검문·거부우선(O3)", "axes": ["C4", "C6", "C7"]},
+        {"id": "T5", "name_en": "Tool Exec & Subagent Spawn", "name_ko": "도구 실행·스폰 전달(P1-P4)", "axes": ["C4", "C6", "C7"]},
+        {"id": "T6", "name_en": "PostToolUse & Usage Trace", "name_ko": "실행 후 훅·실사용 기록 (S3->S4)", "axes": ["C5", "C7"]},
         {"id": "T7", "name_en": "Stop Gate & SessionEnd", "name_ko": "완료 감사 게이트·세션 종료", "axes": ["C5", "C7"]},
     ],
 }
+
+SPAWN_RULES_MATRIX: dict[str, dict[str, str]] = {
+    "main":     {"history": "carry", "claude_md": "carry",  "rules": "carry",  "auto_memory": "carry",  "output_style": "carry",  "skills": "carry",  "mcp": "carry",  "hooks": "carry", "perm_rules": "carry", "perm_mode": "carry", "model": "carry"},
+    "fork":     {"history": "carry", "claude_md": "carry",  "rules": "carry",  "auto_memory": "carry",  "output_style": "carry",  "skills": "carry",  "mcp": "carry",  "hooks": "carry", "perm_rules": "carry", "perm_mode": "carry", "model": "carry"},
+    "subagent": {"history": "cut",   "claude_md": "reload", "rules": "reload", "auto_memory": "cut",    "output_style": "cut",    "skills": "cond",   "mcp": "carry",  "hooks": "carry", "perm_rules": "carry", "perm_mode": "cond",  "model": "cond"},
+    "teammate": {"history": "cut",   "claude_md": "reload", "rules": "reload", "auto_memory": "reload", "output_style": "cut",    "skills": "reload", "mcp": "reload", "hooks": "carry", "perm_rules": "carry", "perm_mode": "cond",  "model": "cond"},
+    "headless": {"history": "cut",   "claude_md": "reload", "rules": "reload", "auto_memory": "reload", "output_style": "reload", "skills": "reload", "mcp": "reload", "hooks": "carry", "perm_rules": "carry", "perm_mode": "cond",  "model": "cond"},
+}
+
+ROSETTA_STONE: list[dict[str, str]] = [
+    {"hso": "V1-V3 (GUI / IDE / CLI)", "harness_map": "시작 폴더(--cwd) · 메인 세션", "harnist": "프로젝트·전역 스코프", "harnel": "L1 사용자 접점 (01-entry)", "foundry_doctor": "플러그인 호스트 (4 런타임)"},
+    {"hso": "V4 (멀티플렉서·감독 기판)", "harness_map": "실행 표면 / 데몬", "harnist": "runtime@harnist 모드", "harnel": "L5 감독 프로세스 (05-supervisor)", "foundry_doctor": "LaunchAgents 데몬 탐지"},
+    {"hso": "V5 (파생 서브에이전트)", "harness_map": "subagent / teammate / headless", "harnist": "roles: 역할별 슬리밍 (Explore 등)", "harnel": "L6 에이전트 호스트 (06-agent-host)", "foundry_doctor": "격리 워커 · 교차 패밀리 크리틱"},
+    {"hso": "C2 (계층형 지시 코퍼스)", "harness_map": "instruction 분야 (claude_md, rules)", "harnist": "base -> domain -> project 모듈", "harnel": "L7 지식 위키 (07-knowledge)", "foundry_doctor": "harness_modularity (설계 20)"},
+    {"hso": "C3 (점진 노출 능력)", "harness_map": "skills / plugins · 드리프트 3분류", "harnist": "레지스트리 · 스텁 · name-only 감량", "harnel": "호스트 허용 워크플로우", "foundry_doctor": "재사용 스킬 스캐폴딩 (How)"},
+    {"hso": "C4 (도구·MCP 감각 표면)", "harness_map": "tools 분야 (mcp, tools_restricted)", "harnist": "모듈별 MCP 연결·전역 분리", "harnel": "L2/L3 게이트웨이 도구 경계", "foundry_doctor": "contract_determinism (설계 20)"},
+    {"hso": "C5 (기억·상태·원장)", "harness_map": "memory 분야 (auto_memory, history)", "harnist": "projects/*.jsonl 실사용 집계", "harnel": "L7 지식 위키 + L4 관측 로그", "foundry_doctor": "maturity_usage (성숙도 20)"},
+    {"hso": "C6 (실행 경계·권한 외피)", "harness_map": "pre 분야 (perm_mode, deny_total)", "harnist": "hash 장부 수동 수정 보호", "harnel": "L6 컨테이너 격리·쓰기 전 중단", "foundry_doctor": "control_safety (설계 20) · --owned-path"},
+    {"hso": "C7 (생명주기 훅·루프)", "harness_map": "post / delegation (PRE/POST/CONTEXT 훅)", "harnist": "SessionStart 훅 · lens 트레이스", "harnel": "L4 관측 + L2 승인 수집", "foundry_doctor": "observability_recovery (설계 20) · 교차 비평"},
+    {"hso": "S1 -> S2 -> S3 -> S4", "harness_map": "정적 조립(S1-S2) + 프로브(S3)", "harnist": "8천자 예산(S3) -> Unused/Common(S4)", "harnel": "L2 원장(S2) -> L4 관측(S4)", "foundry_doctor": "설계 80점(S1-S2) + 성숙도 20점(S4)"},
+    {"hso": "P1-P4 (Carry/Reload/Cond/Cut)", "harness_map": "SPAWN_RULES (carry/reload/cond/cut)", "harnist": "roles: 서브에이전트 절단 (P4)", "harnel": "L5->L6 작업 전달 경계", "foundry_doctor": "격리 워크트리 + 6필드 패킷"},
+    {"hso": "O1-O7 (결합·변이 7연산자)", "harness_map": "5가지 겹침 규칙 (덮어쓰기·거부우선 등)", "harnist": "deep_merge · name-only(O5) · 스텁", "harnel": "계층별 책임·책임 밖 분리", "foundry_doctor": "불변식 사전 검문 · 서킷 브레이커"},
+]
 
 
 def est_tokens_from_bytes(nbytes: int) -> int:
@@ -207,12 +299,19 @@ def safe_read_json(path: Path) -> tuple[Any, str | None]:
         return None, f"unreadable_or_malformed: {exc}"
 
 
-def extract_skill_meta(skill_md: Path) -> tuple[str, int, int]:
-    """Return (name, total_bytes, inline_meta_tokens) without leaking full body."""
+def file_sha256(path: Path) -> str:
+    try:
+        return hashlib.sha256(path.read_bytes()).hexdigest()[:16]
+    except Exception:
+        return "unreadable"
+
+
+def extract_skill_meta(skill_md: Path) -> tuple[str, int, int, str]:
     try:
         raw = skill_md.read_bytes()
     except Exception:
-        return skill_md.parent.name, 0, 0
+        return skill_md.parent.name, 0, 0, "unreadable"
+    digest = hashlib.sha256(raw).hexdigest()[:16]
     text = raw.decode("utf-8", errors="ignore")
     name = skill_md.parent.name
     desc = ""
@@ -233,12 +332,101 @@ def extract_skill_meta(skill_md: Path) -> tuple[str, int, int]:
                 desc = s[:140]
                 break
     meta_bytes = len(f"{name}: {desc}".encode("utf-8"))
-    return name, len(raw), max(12, est_tokens_from_bytes(meta_bytes))
+    return name, len(raw), max(12, est_tokens_from_bytes(meta_bytes)), digest
+
+
+def probe_suite_repos(home: Path) -> list[dict[str, Any]]:
+    gh = home / "Documents" / "github"
+    specs = [
+        {
+            "id": "harness-ontology",
+            "stage": "Stage 0 · 표준 어휘·엑스레이",
+            "name": "harness-ontology (HSO v2.0)",
+            "path": gh / "new-idea" / "Projects" / "harness-ontology",
+            "role_ko": "5대 실행 그릇(V1-V5), 7대 코퍼스 축(C1-C7), 4단계 실재성(S1-S4), 7연산자(O1-O7) 공통 표준과 실시간 엑스레이 스캐너.",
+            "owns": ["V1-V5", "C1-C7", "S1-S3", "O1-O7"],
+            "key_symbols": ["ONTOLOGY_DEF", "harness_xray.py", "hso-v2.schema.json"],
+        },
+        {
+            "id": "harness-map",
+            "stage": "Stage 1 · 관측·조립 지도",
+            "name": "harness-map v2.0",
+            "path": gh / "harness-map-public",
+            "role_ko": "시작 폴더(--cwd)와 스폰 방식(SPAWN_RULES)별 코퍼스 전달 지도, 멀티런타임 스킬 드리프트, 6분야 성숙도 자가진단.",
+            "owns": ["V3", "V5", "S1-S3", "P1-P4", "O1-O4"],
+            "key_symbols": ["SPAWN_RULES", "SCORECARD", "harness-map.py"],
+        },
+        {
+            "id": "codex-harness-research",
+            "stage": "Stage 1b · 크로스런타임 실증",
+            "name": "codex-harness-research",
+            "path": gh / "codex-harness-research",
+            "role_ko": "선언·적용·노출·사용(S1-S4) 4단계 구분을 정립하고 Codex의 AGENTS.md 32KiB·스킬 2% 예산 규칙을 1차 문서로 실증.",
+            "owns": ["V3", "C2-C4", "S1-S4"],
+            "key_symbols": ["01-reference-design.md", "07-context-and-hierarchy.md"],
+        },
+        {
+            "id": "harnist",
+            "stage": "Stage 2 · 감량·모듈 패키지 매니저",
+            "name": "harnist (+ lens · runtime)",
+            "path": gh / "harnist",
+            "role_ko": "실사용 로그(S4) 기반 전역 스킬 다이어트(Unused/Narrow/Common), base-domain-project 모듈 조립, roles: 서브에이전트 슬리밍.",
+            "owns": ["V3", "V5", "C2-C4", "S3-S4", "O5", "O7"],
+            "key_symbols": ["harness.yaml", "harnist.py:resolve", "skillOverrides: name-only", "lens"],
+        },
+        {
+            "id": "harnel",
+            "stage": "Stage 3 · 사내 멀티머신 배치",
+            "name": "harnel (7-Layer Architecture)",
+            "path": gh / "new-idea" / "Projects" / "harnel",
+            "role_ko": "사용자 PC·중앙 게이트웨이·모델 게이트웨이·관측·감독 프로세스(V4)·격리 호스트(V5)·지식 위키(C5) 7계층 책임 경계.",
+            "owns": ["V1-V5", "C5-C7", "S4"],
+            "key_symbols": ["layers/01-entry.md..07-knowledge.md"],
+        },
+        {
+            "id": "foundry-doctor",
+            "stage": "Stage 4 · 주조·5축 품질 감리",
+            "name": "foundry-doctor (forge + audit + cure)",
+            "path": gh / "new-idea" / "Projects" / "foundry-doctor",
+            "role_ko": "배타적 소유 경로(C6)와 이종 모델 교차 비평(C7)으로 에이전트 팀을 주조하고 설계 80 + 성숙도 20 5축으로 상시 감리·수리.",
+            "owns": ["V3-V5", "C6-C7", "S1-S4", "O7"],
+            "key_symbols": ["agent_foundry", "agent_doctor (5 axes 80/20)", "foundry-doctor merge"],
+        },
+    ]
+    out: list[dict[str, Any]] = []
+    for sp in specs:
+        p: Path = sp["path"]
+        exists = p.is_dir()
+        head_sha = "-"
+        head_date = "-"
+        branch = "-"
+        if exists and (p / ".git").exists():
+            ok, log_out = run_cmd_text(["git", "-C", str(p), "log", "-1", "--format=%h|%cs"])
+            if ok and "|" in log_out:
+                head_sha, head_date = log_out.split("|", 1)
+            bok, bout = run_cmd_text(["git", "-C", str(p), "rev-parse", "--abbrev-ref", "HEAD"])
+            if bok and bout:
+                branch = bout
+        out.append(
+            {
+                "id": sp["id"],
+                "stage": sp["stage"],
+                "name": sp["name"],
+                "exists": exists,
+                "path_display": safe_display_path(p, home),
+                "git_branch": branch,
+                "git_head": head_sha,
+                "git_date": head_date,
+                "role_ko": sp["role_ko"],
+                "owns": sp["owns"],
+                "key_symbols": sp["key_symbols"],
+            }
+        )
+    return out
 
 
 def probe_runtimes(home: Path) -> dict[str, Any]:
     runtimes: dict[str, Any] = {}
-
     for cli in ("claude", "agy", "codex"):
         bin_path = shutil.which(cli)
         ver_ok, ver_out = run_cmd_text([cli, "--version"]) if bin_path else (False, "")
@@ -285,10 +473,8 @@ def probe_runtimes(home: Path) -> dict[str, Any]:
         if cli == "codex" and bin_path:
             f_ok, f_out = run_cmd_text(["codex", "features", "list"])
             if f_ok:
-                stable = sum(1 for ln in f_out.splitlines() if " stable " in ln and ln.strip().endswith("true"))
-                exp = sum(1 for ln in f_out.splitlines() if "experimental" in ln or "under development" in ln)
-                info["feature_flags_stable_on"] = stable
-                info["feature_flags_experimental"] = exp
+                info["feature_flags_stable_on"] = sum(1 for ln in f_out.splitlines() if " stable " in ln and ln.strip().endswith("true"))
+                info["feature_flags_experimental"] = sum(1 for ln in f_out.splitlines() if "experimental" in ln or "under development" in ln)
         runtimes[cli] = info
 
     apps_support = home / "Library" / "Application Support"
@@ -305,7 +491,7 @@ def probe_runtimes(home: Path) -> dict[str, Any]:
     return runtimes
 
 
-def collect_artifacts(workspace: Path, home: Path) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[str]]:
+def collect_artifacts(workspace: Path, home: Path) -> tuple[list[dict[str, Any]], list[dict[str, Any]], dict[str, list[dict[str, Any]]], list[str]]:
     artifacts: list[dict[str, Any]] = []
     diagnostics: list[str] = []
     idx = 0
@@ -320,6 +506,7 @@ def collect_artifacts(workspace: Path, home: Path) -> tuple[list[dict[str, Any]]
         nbytes: int,
         loading_mode: str,
         inline_tokens: int | None = None,
+        epistemic_state: str = "S2",
         extra: dict[str, Any] | None = None,
     ) -> None:
         nonlocal idx
@@ -337,17 +524,18 @@ def collect_artifacts(workspace: Path, home: Path) -> tuple[list[dict[str, Any]]
             "est_tokens": est,
             "inline_tokens": est if inline_tokens is None else int(inline_tokens),
             "loading_mode": loading_mode,
+            "epistemic_state": epistemic_state,
         }
         if extra:
             item["meta"] = extra
         artifacts.append(item)
 
-    # C1: Vendor Core anchors (measured structural baselines)
-    add_art("C1", "claude", "vendor", "vendor_core", "Claude Code Base Prompt + Snapshot Policy", None, 22_000, "always_on", extra={"snapshot_default": "on", "bare_flag": "--bare"})
-    add_art("C1", "agy", "vendor", "vendor_core", "Antigravity Core + Plan/Execute Protocol", None, 26_000, "always_on", extra={"rules_budget_tokens": AGY_RULES_BUDGET_TOKENS, "rule_file_cap_bytes": AGY_RULE_FILE_CAP_BYTES})
-    add_art("C1", "codex", "vendor", "vendor_core", "Codex CLI Core + Feature Flag Matrix", None, 18_000, "always_on", extra={"config_file": "~/.codex/config.toml"})
+    # C1: Vendor Core
+    add_art("C1", "claude", "vendor", "vendor_core", "Claude Code Base Prompt + Snapshot Policy", None, 22_000, "always_on", epistemic_state="S3")
+    add_art("C1", "agy", "vendor", "vendor_core", "Antigravity Core + Plan/Execute Protocol", None, 26_000, "always_on", epistemic_state="S3")
+    add_art("C1", "codex", "vendor", "vendor_core", "Codex CLI Core + Feature Flag Matrix", None, 18_000, "always_on", epistemic_state="S3")
 
-    # C2: Hierarchical Directives (Global + Workspace walk-up)
+    # C2: Directives
     c2_candidates: list[tuple[str, str, Path]] = [
         ("claude", "global", home / ".claude" / "CLAUDE.md"),
         ("agy", "global", home / ".gemini" / "config" / "GEMINI.md"),
@@ -364,7 +552,6 @@ def collect_artifacts(workspace: Path, home: Path) -> tuple[list[dict[str, Any]]
             break
         cur = cur.parent
 
-    # Plugin rules under ~/.gemini/config/plugins/*/rules/*.md
     gplugins = home / ".gemini" / "config" / "plugins"
     if gplugins.is_dir():
         for rule_md in sorted(gplugins.glob("*/rules/*.md")):
@@ -378,19 +565,9 @@ def collect_artifacts(workspace: Path, home: Path) -> tuple[list[dict[str, Any]]
             continue
         seen_real.add(rp)
         sz = p.stat().st_size
-        add_art(
-            "C2",
-            rt,
-            scope,
-            "directive_rule",
-            p.name if scope != "plugin" else f"{p.parent.parent.name}/{p.name}",
-            p,
-            sz,
-            "always_on",
-            extra={"exceeds_24kb_cap": sz > AGY_RULE_FILE_CAP_BYTES},
-        )
+        add_art("C2", rt, scope, "directive_rule", p.name if scope != "plugin" else f"{p.parent.parent.name}/{p.name}", p, sz, "always_on", epistemic_state="S3", extra={"exceeds_24kb_cap": sz > AGY_RULE_FILE_CAP_BYTES})
 
-    # C3: Progressive Skills & Plugins + Shadow Conflict Detection
+    # C3: Progressive Skills & SHA-256 Drift Classification (harness-map v2.0 vocabulary)
     skill_roots: list[tuple[int, str, str, Path]] = [
         (1, "workspace", "shared", workspace / ".agents" / "skills"),
         (2, "user_shared", "shared", home / ".agents" / "skills"),
@@ -405,44 +582,52 @@ def collect_artifacts(workspace: Path, home: Path) -> tuple[list[dict[str, Any]]
             continue
         glob_pat = "*/skills/*/SKILL.md" if scope == "plugin_gemini" else "*/SKILL.md"
         for smd in sorted(root.glob(glob_pat)):
-            sname, sz, meta_tok = extract_skill_meta(smd)
-            add_art(
-                "C3",
-                rt,
-                scope,
-                "skill",
-                sname,
-                smd,
-                sz,
-                "progressive",
-                inline_tokens=meta_tok,
-                extra={"priority_rank": prio, "saved_tokens": max(0, est_tokens_from_bytes(sz) - meta_tok)},
-            )
+            sname, sz, meta_tok, digest = extract_skill_meta(smd)
+            # Keep raw symlink path distinct from resolved canonical path for linked_shared detection
+            raw_disp = smd.as_posix().replace(str(home), "~", 1) if smd.as_posix().startswith(str(home)) else smd.as_posix()
+            real_disp = safe_display_path(smd, home)
+            add_art("C3", rt, scope, "skill", sname, smd, sz, "progressive", inline_tokens=meta_tok, epistemic_state="S2", extra={"priority_rank": prio, "sha256": digest})
             by_skill_name.setdefault(sname, []).append(
                 {
                     "priority_rank": prio,
                     "scope": scope,
                     "runtime": rt,
-                    "path_display": safe_display_path(smd, home),
+                    "raw_path": raw_disp,
+                    "path_display": real_disp,
                     "bytes": sz,
+                    "sha256": digest,
                 }
             )
 
     shadow_conflicts: list[dict[str, Any]] = []
+    skill_drift: dict[str, list[dict[str, Any]]] = {
+        "linked_shared": [],
+        "duplicated_identical": [],
+        "drifted_copies": [],
+    }
     for sname, entries in sorted(by_skill_name.items()):
+        if len(entries) <= 1:
+            continue
+        entries.sort(key=lambda e: e["priority_rank"])
         unique_real = {e["path_display"] for e in entries}
-        if len(unique_real) > 1:
-            entries.sort(key=lambda e: e["priority_rank"])
-            shadow_conflicts.append(
-                {
-                    "skill_name": sname,
-                    "winner": entries[0],
-                    "shadowed": entries[1:],
-                    "operator": "O1",
-                }
-            )
+        unique_hashes = {e["sha256"] for e in entries}
+        if len(unique_real) == 1:
+            drift_kind = "linked_shared"
+        elif len(unique_hashes) == 1:
+            drift_kind = "duplicated_identical"
+        else:
+            drift_kind = "drifted_copies"
+        rec = {
+            "skill_name": sname,
+            "drift_kind": drift_kind,
+            "winner": entries[0],
+            "shadowed": entries[1:],
+            "operator": "O1",
+        }
+        skill_drift[drift_kind].append(rec)
+        if drift_kind != "linked_shared":
+            shadow_conflicts.append(rec)
 
-    # Claude enabledPlugins & commands
     claude_settings, err = safe_read_json(home / ".claude" / "settings.json")
     if err and err != "missing":
         diagnostics.append(f"~/.claude/settings.json: {err}")
@@ -451,56 +636,42 @@ def collect_artifacts(workspace: Path, home: Path) -> tuple[list[dict[str, Any]]
         if isinstance(enabled_plugins, dict):
             for pname, enabled in sorted(enabled_plugins.items()):
                 if enabled:
-                    add_art("C3", "claude", "user_claude", "plugin", pname, home / ".claude" / "settings.json", 640, "progressive", inline_tokens=45)
+                    add_art("C3", "claude", "user_claude", "plugin", pname, home / ".claude" / "settings.json", 640, "progressive", inline_tokens=45, epistemic_state="S2")
 
-    # C4: Tool & MCP Surface (names & schema counts only — zero secrets)
-    mcp_sources: list[tuple[str, str, Path, str]] = [
+    # C4: MCP & Tools
+    for rt, scope, mp, key in (
         ("agy", "global", home / ".gemini" / "config" / "mcp_config.json", "mcpServers"),
         ("shared", "workspace", workspace / ".mcp.json", "mcpServers"),
         ("claude_desktop", "desktop", home / "Library" / "Application Support" / "Claude" / "claude_desktop_config.json", "mcpServers"),
-    ]
-    for rt, scope, mp, key in mcp_sources:
+    ):
         data, merr = safe_read_json(mp)
         if merr and merr != "missing":
             diagnostics.append(f"{safe_display_path(mp, home)}: {merr}")
         if isinstance(data, dict) and isinstance(data.get(key), dict):
             for srv_name in sorted(data[key].keys()):
-                add_art("C4", rt, scope, "mcp_server", srv_name, mp, 1800, "lazy_schema", inline_tokens=40)
+                add_art("C4", rt, scope, "mcp_server", srv_name, mp, 1800, "lazy_schema", inline_tokens=40, epistemic_state="S2")
 
-    # Codex config.toml [mcp_servers.<name>] section names only
     codex_toml = home / ".codex" / "config.toml"
     if codex_toml.is_file():
         try:
             txt = codex_toml.read_text(encoding="utf-8", errors="ignore")
-            codex_mcps = sorted(set(re.findall(r"^\[mcp_servers\.([A-Za-z0-9_.-]+)\]", txt, re.MULTILINE)))
-            for srv in codex_mcps:
+            for srv in sorted(set(re.findall(r"^\[mcp_servers\.([A-Za-z0-9_.-]+)\]", txt, re.MULTILINE))):
                 if ".env" in srv or ".tools" in srv:
                     continue
-                add_art("C4", "codex", "global", "mcp_server", srv, codex_toml, 1800, "lazy_schema", inline_tokens=40)
+                add_art("C4", "codex", "global", "mcp_server", srv, codex_toml, 1800, "lazy_schema", inline_tokens=40, epistemic_state="S2")
         except Exception as exc:
             diagnostics.append(f"~/.codex/config.toml: unreadable_or_malformed: {exc}")
 
-    # AGY lazy MCP schema files
     agy_mcp_dir = home / ".gemini" / "antigravity-cli" / "mcp"
     if agy_mcp_dir.is_dir():
         for srv_dir in sorted(agy_mcp_dir.iterdir()):
             if srv_dir.is_dir():
                 schemas = list(srv_dir.glob("*.json"))
                 total_b = sum(s.stat().st_size for s in schemas if s.is_file())
-                add_art(
-                    "C4",
-                    "agy",
-                    "lazy_mcp",
-                    "mcp_lazy_bundle",
-                    f"{srv_dir.name} ({len(schemas)} tools)",
-                    srv_dir,
-                    total_b,
-                    "lazy_schema",
-                    inline_tokens=max(20, len(schemas) * 8),
-                )
+                add_art("C4", "agy", "lazy_mcp", "mcp_lazy_bundle", f"{srv_dir.name} ({len(schemas)} tools)", srv_dir, total_b, "lazy_schema", inline_tokens=max(20, len(schemas) * 8), epistemic_state="S3")
 
-    # C5: State, Memory & Artifact Ledgers (file sizes only, never content)
-    c5_ledgers: list[tuple[str, str, str, Path]] = [
+    # C5: State & Memory Ledgers (S4 evidence stores)
+    for rt, scope, kind, lp in (
         ("claude", "global", "session_history", home / ".claude" / "history.jsonl"),
         ("codex", "global", "sqlite_logs", home / ".codex" / "logs_2.sqlite"),
         ("codex", "global", "sqlite_memories", home / ".codex" / "memories_1.sqlite"),
@@ -508,38 +679,29 @@ def collect_artifacts(workspace: Path, home: Path) -> tuple[list[dict[str, Any]]
         ("codex", "global", "sqlite_state", home / ".codex" / ".codex-global-state.sqlite"),
         ("agy", "global", "sqlite_summaries", home / ".gemini" / "antigravity-cli" / "conversation_summaries.db"),
         ("agy", "global", "history_jsonl", home / ".gemini" / "antigravity-cli" / "history.jsonl"),
-    ]
-    for rt, scope, kind, lp in c5_ledgers:
+    ):
         if lp.is_file():
-            sz = lp.stat().st_size
-            add_art("C5", rt, scope, kind, lp.name, lp, sz, "external_ledger", inline_tokens=0)
+            add_art("C5", rt, scope, kind, lp.name, lp, lp.stat().st_size, "external_ledger", inline_tokens=0, epistemic_state="S4")
 
-    # C6: Execution Boundary & Permission Envelope
+    # C6: Execution Boundaries
     if isinstance(claude_settings, dict):
         perms = claude_settings.get("permissions") or {}
         if isinstance(perms, dict):
             allow_cnt = len(perms.get("allow") or []) if isinstance(perms.get("allow"), list) else 0
             def_mode = str(perms.get("defaultMode") or "default")
-            add_art(
-                "C6",
-                "claude",
-                "global",
-                "permission_envelope",
-                f"Claude Permissions (mode={def_mode}, allow={allow_cnt})",
-                home / ".claude" / "settings.json",
-                allow_cnt * 48 + 120,
-                "runtime_gate",
-                inline_tokens=0,
-            )
+            add_art("C6", "claude", "global", "permission_envelope", f"Claude Permissions (mode={def_mode}, allow={allow_cnt})", home / ".claude" / "settings.json", allow_cnt * 48 + 120, "runtime_gate", inline_tokens=0, epistemic_state="S2")
     harness_yaml = workspace / "harness.yaml"
     if harness_yaml.is_file():
-        add_art("C6", "shared", "workspace", "harness_manifest", "harness.yaml", harness_yaml, harness_yaml.stat().st_size, "runtime_gate", inline_tokens=0)
+        add_art("C6", "harnist", "workspace", "harness_manifest", "harness.yaml", harness_yaml, harness_yaml.stat().st_size, "runtime_gate", inline_tokens=0, epistemic_state="S1")
+    harnist_rt = home / ".claude" / "harnist-runtime.json"
+    if harnist_rt.is_file():
+        add_art("C6", "harnist", "global", "role_slimming_manifest", "harnist-runtime.json", harnist_rt, harnist_rt.stat().st_size, "runtime_gate", inline_tokens=0, epistemic_state="S2")
 
-    # C7: Lifecycle Interceptors (Hooks)
+    # C7: Hooks
     if isinstance(claude_settings, dict) and isinstance(claude_settings.get("hooks"), dict):
         for ev, handlers in sorted(claude_settings["hooks"].items()):
             cnt = len(handlers) if isinstance(handlers, list) else 1
-            add_art("C7", "claude", "global", "lifecycle_hook", f"claude:{ev} ({cnt})", home / ".claude" / "settings.json", cnt * 180, "event_hook", inline_tokens=0)
+            add_art("C7", "claude", "global", "lifecycle_hook", f"claude:{ev} ({cnt})", home / ".claude" / "settings.json", cnt * 180, "event_hook", inline_tokens=0, epistemic_state="S2")
 
     agy_hooks, herr = safe_read_json(home / ".gemini" / "config" / "hooks.json")
     if herr and herr != "missing":
@@ -547,7 +709,7 @@ def collect_artifacts(workspace: Path, home: Path) -> tuple[list[dict[str, Any]]
     if isinstance(agy_hooks, dict):
         for hname, cfg in sorted(agy_hooks.items()):
             evs = [k for k in (cfg.keys() if isinstance(cfg, dict) else []) if k != "enabled"]
-            add_art("C7", "agy", "global", "lifecycle_hook", f"agy:{hname} ({','.join(evs) or 'empty'})", home / ".gemini" / "config" / "hooks.json", 240, "event_hook", inline_tokens=0)
+            add_art("C7", "agy", "global", "lifecycle_hook", f"agy:{hname} ({','.join(evs) or 'empty'})", home / ".gemini" / "config" / "hooks.json", 240, "event_hook", inline_tokens=0, epistemic_state="S2")
 
     codex_hooks, cerr = safe_read_json(home / ".codex" / "hooks.json")
     if cerr and cerr != "missing":
@@ -555,78 +717,21 @@ def collect_artifacts(workspace: Path, home: Path) -> tuple[list[dict[str, Any]]
     if isinstance(codex_hooks, dict) and isinstance(codex_hooks.get("hooks"), dict):
         for ev, handlers in sorted(codex_hooks["hooks"].items()):
             cnt = len(handlers) if isinstance(handlers, list) else 1
-            add_art("C7", "codex", "global", "lifecycle_hook", f"codex:{ev} ({cnt})", home / ".codex" / "hooks.json", cnt * 160, "event_hook", inline_tokens=0)
+            add_art("C7", "codex", "global", "lifecycle_hook", f"codex:{ev} ({cnt})", home / ".codex" / "hooks.json", cnt * 160, "event_hook", inline_tokens=0, epistemic_state="S2")
 
-    return artifacts, shadow_conflicts, diagnostics
+    return artifacts, shadow_conflicts, skill_drift, diagnostics
 
 
 def build_vessel_profiles() -> list[dict[str, Any]]:
-    # Control levels: locked | semi_open | progressive | sovereign | substrate | amputated
     return [
-        {
-            "id": "chatgpt-app",
-            "name": "ChatGPT App / Web",
-            "vessel": "V1",
-            "summary_ko": "벤더가 시스템 프롬프트·메모리·샌드박스를 완전 통제하며 사용자는 커스텀 지침과 커넥터만 제한적으로 만지는 닫힌 GUI 그릇.",
-            "axes": {"C1": "locked", "C2": "semi_open", "C3": "locked", "C4": "semi_open", "C5": "locked", "C6": "locked", "C7": "locked"},
-            "scores": {"openness": 20, "observability": 15, "isolation": 85, "corpus_control": 20, "automation": 25},
-        },
-        {
-            "id": "claude-desktop",
-            "name": "Claude Desktop / Cowork",
-            "vessel": "V1",
-            "summary_ko": "GUI 앱이지만 claude_desktop_config.json을 통해 로컬 MCP와 신뢰 폴더(Cowork)를 부분 개방한 하이브리드 소비자 그릇.",
-            "axes": {"C1": "locked", "C2": "semi_open", "C3": "progressive", "C4": "sovereign", "C5": "semi_open", "C6": "semi_open", "C7": "locked"},
-            "scores": {"openness": 45, "observability": 35, "isolation": 75, "corpus_control": 40, "automation": 45},
-        },
-        {
-            "id": "antigravity-app",
-            "name": "Antigravity App (IDE)",
-            "vessel": "V2",
-            "summary_ko": "Plan/Execute 이원 모델 교대, 아티팩트 브레인, 브라우저, 20k 룰 예산 강등, Lazy MCP, 네이티브 서브에이전트가 통합된 워크스페이스 그릇.",
-            "axes": {"C1": "locked", "C2": "sovereign", "C3": "progressive", "C4": "progressive", "C5": "sovereign", "C6": "sovereign", "C7": "sovereign"},
-            "scores": {"openness": 82, "observability": 88, "isolation": 82, "corpus_control": 88, "automation": 92},
-        },
-        {
-            "id": "claude-cli",
-            "name": "Claude Code CLI (2.1)",
-            "vessel": "V3",
-            "summary_ko": "10종 라이프사이클 훅, 프리픽스 스냅샷 고정, --bare/--safe-mode/--restricted 레이어 탈착을 제공하는 주권형 터미널 하네스.",
-            "axes": {"C1": "semi_open", "C2": "sovereign", "C3": "progressive", "C4": "sovereign", "C5": "sovereign", "C6": "sovereign", "C7": "sovereign"},
-            "scores": {"openness": 94, "observability": 90, "isolation": 84, "corpus_control": 95, "automation": 92},
-        },
-        {
-            "id": "agy-cli",
-            "name": "Antigravity CLI (agy 1.6)",
-            "vessel": "V3",
-            "summary_ko": "5단계 우선순위 탐색, 24KB/20k 토큰 강등 법칙, ACP stdio 서버, --process-per-session 격리를 갖춘 멀티런타임 CLI 하네스.",
-            "axes": {"C1": "semi_open", "C2": "sovereign", "C3": "progressive", "C4": "progressive", "C5": "sovereign", "C6": "sovereign", "C7": "sovereign"},
-            "scores": {"openness": 92, "observability": 94, "isolation": 88, "corpus_control": 94, "automation": 94},
-        },
-        {
-            "id": "codex-cli",
-            "name": "OpenAI Codex CLI (0.172)",
-            "vessel": "V3",
-            "summary_ko": "config.toml, 40+ 피처 플래그, SQLite 상태·기억·목표 원장, app-server 데몬 및 샌드박스 실행을 결합한 터미널 하네스.",
-            "axes": {"C1": "semi_open", "C2": "sovereign", "C3": "progressive", "C4": "sovereign", "C5": "sovereign", "C6": "sovereign", "C7": "semi_open"},
-            "scores": {"openness": 88, "observability": 85, "isolation": 90, "corpus_control": 86, "automation": 88},
-        },
-        {
-            "id": "herdr-substrate",
-            "name": "herdr / Mux Substrate",
-            "vessel": "V4",
-            "summary_ko": "모델을 직접 호출하지 않고 Ghostty VT·비재사용 패인 ID(wN:pM)·PTY·워크트리로 다수 CLI 에이전트를 관제하는 하부 기판.",
-            "axes": {"C1": "amputated", "C2": "amputated", "C3": "amputated", "C4": "substrate", "C5": "substrate", "C6": "substrate", "C7": "substrate"},
-            "scores": {"openness": 90, "observability": 92, "isolation": 92, "corpus_control": 10, "automation": 95},
-        },
-        {
-            "id": "spawned-subagent",
-            "name": "Spawned Subagent (--bare / Worktree)",
-            "vessel": "V5",
-            "summary_ko": "부모의 훅·자동 메모리·전역 규칙을 절단(O5)하고 명시적 태스크 패킷과 배타적 소유 경로만 남긴 초경량 격리 워커.",
-            "axes": {"C1": "semi_open", "C2": "amputated", "C3": "amputated", "C4": "semi_open", "C5": "amputated", "C6": "sovereign", "C7": "amputated"},
-            "scores": {"openness": 75, "observability": 86, "isolation": 98, "corpus_control": 98, "automation": 90},
-        },
+        {"id": "chatgpt-app", "name": "ChatGPT App / Web", "vessel": "V1", "summary_ko": "벤더가 시스템 프롬프트·메모리·샌드박스를 완전 통제하며 사용자는 커스텀 지침과 커넥터만 제한적으로 만지는 닫힌 GUI 그릇.", "axes": {"C1": "locked", "C2": "semi_open", "C3": "locked", "C4": "semi_open", "C5": "locked", "C6": "locked", "C7": "locked"}, "scores": {"openness": 20, "observability": 15, "isolation": 85, "corpus_control": 20, "automation": 25}},
+        {"id": "claude-desktop", "name": "Claude Desktop / Cowork", "vessel": "V1", "summary_ko": "GUI 앱이지만 claude_desktop_config.json을 통해 로컬 MCP와 신뢰 폴더(Cowork)를 부분 개방한 하이브리드 소비자 그릇.", "axes": {"C1": "locked", "C2": "semi_open", "C3": "progressive", "C4": "sovereign", "C5": "semi_open", "C6": "semi_open", "C7": "locked"}, "scores": {"openness": 45, "observability": 35, "isolation": 75, "corpus_control": 40, "automation": 45}},
+        {"id": "antigravity-app", "name": "Antigravity App (IDE)", "vessel": "V2", "summary_ko": "Plan/Execute 이원 모델 교대, 아티팩트 브레인, 20k 룰 예산 강등(O5), Lazy MCP, 네이티브 서브에이전트가 통합된 워크스페이스 그릇.", "axes": {"C1": "locked", "C2": "sovereign", "C3": "progressive", "C4": "progressive", "C5": "sovereign", "C6": "sovereign", "C7": "sovereign"}, "scores": {"openness": 82, "observability": 88, "isolation": 82, "corpus_control": 88, "automation": 92}},
+        {"id": "claude-cli", "name": "Claude Code CLI (2.1)", "vessel": "V3", "summary_ko": "10종 라이프사이클 훅(O4), 프리픽스 스냅샷(O6), --bare/--safe-mode/--restricted 절단(O7)을 제공하는 주권형 터미널 하네스.", "axes": {"C1": "semi_open", "C2": "sovereign", "C3": "progressive", "C4": "sovereign", "C5": "sovereign", "C6": "sovereign", "C7": "sovereign"}, "scores": {"openness": 94, "observability": 90, "isolation": 84, "corpus_control": 95, "automation": 92}},
+        {"id": "agy-cli", "name": "Antigravity CLI (agy 1.6)", "vessel": "V3", "summary_ko": "5단계 우선순위 탐색, 24KB/20k 토큰 강등(O5), ACP stdio 서버, --process-per-session 격리를 갖춘 멀티런타임 CLI 하네스.", "axes": {"C1": "semi_open", "C2": "sovereign", "C3": "progressive", "C4": "progressive", "C5": "sovereign", "C6": "sovereign", "C7": "sovereign"}, "scores": {"openness": 92, "observability": 94, "isolation": 88, "corpus_control": 94, "automation": 94}},
+        {"id": "codex-cli", "name": "OpenAI Codex CLI (0.172)", "vessel": "V3", "summary_ko": "config.toml, 167 피처 플래그, SQLite 상태·기억·목표 원장, app-server 데몬 및 샌드박스 실행을 결합한 터미널 하네스.", "axes": {"C1": "semi_open", "C2": "sovereign", "C3": "progressive", "C4": "sovereign", "C5": "sovereign", "C6": "sovereign", "C7": "semi_open"}, "scores": {"openness": 88, "observability": 85, "isolation": 90, "corpus_control": 86, "automation": 88}},
+        {"id": "herdr-substrate", "name": "herdr / Harnel L5 Substrate", "vessel": "V4", "summary_ko": "모델을 직접 호출하지 않고 Ghostty VT·비재사용 패인 ID(wN:pM)·PTY·장비 감독으로 다수 CLI 에이전트를 관제하는 하부 기판.", "axes": {"C1": "amputated", "C2": "amputated", "C3": "amputated", "C4": "substrate", "C5": "substrate", "C6": "substrate", "C7": "substrate"}, "scores": {"openness": 90, "observability": 92, "isolation": 92, "corpus_control": 10, "automation": 95}},
+        {"id": "spawned-subagent", "name": "Spawned Subagent (P4 / harnist roles)", "vessel": "V5", "summary_ko": "부모의 훅·자동 메모리·전역 규칙을 절단(P4/O7)하고 명시적 태스크 패킷과 배타적 소유 경로만 남긴 초경량 격리 워커.", "axes": {"C1": "semi_open", "C2": "amputated", "C3": "amputated", "C4": "semi_open", "C5": "amputated", "C6": "sovereign", "C7": "amputated"}, "scores": {"openness": 75, "observability": 86, "isolation": 98, "corpus_control": 98, "automation": 90}},
     ]
 
 
@@ -636,7 +741,7 @@ def build_cli_comparison(runtimes: dict[str, Any]) -> list[dict[str, Any]]:
             "cli": "Claude Code CLI",
             "version": runtimes.get("claude", {}).get("version", "unknown"),
             "directive_files": "~/.claude/CLAUDE.md -> Repo CLAUDE.md -> Subdir CLAUDE.md",
-            "budget_and_demotion": "--autocompact (auto / >=100k), --system-prompt-snapshot (on), --exclude-dynamic-system-prompt-sections",
+            "budget_and_demotion": "--autocompact (auto / >=100k), 200k 서브에이전트 약 8,000자 스킬 예산(harnist name-only 감량), --system-prompt-snapshot (O6)",
             "hooks_events": ["SessionStart", "UserPromptSubmit", "PreToolUse", "PermissionRequest", "PostToolUse", "Notification", "SubagentStop", "Stop", "StopFailure", "SessionEnd"],
             "amputation_flags": ["--bare", "--safe-mode", "--restricted", "--disable-slash-commands", "--strict-mcp-config", "--setting-sources"],
             "spawn_and_topology": "--bg/--background, --worktree, --tmux, --agents <json>, --desktop, --cloud, --remote-control",
@@ -646,7 +751,7 @@ def build_cli_comparison(runtimes: dict[str, Any]) -> list[dict[str, Any]]:
             "cli": "Antigravity CLI (agy)",
             "version": runtimes.get("agy", {}).get("version", "unknown"),
             "directive_files": "CWD->Root (GEMINI.md/AGENTS.md/.agents) > Workspace JSON > ~/.gemini/config > Builtin > Global JSON",
-            "budget_and_demotion": "파일당 24,000B 상한 + 상시 규칙 전용 20,000토큰 예산 초과 시 경로 포인터로 강등(O3); 스킬/Lazy MCP 점진 노출",
+            "budget_and_demotion": "파일당 24,000B 상한 + 상시 규칙 전용 20,000토큰 초과 시 경로 포인터 강등(O5); 스킬/Lazy MCP 점진 노출",
             "hooks_events": ["SessionStart", "PreInvocation", "PreToolUse", "PostToolUse", "PostInvocation", "Stop"],
             "amputation_flags": ["--disable-slash-commands", "--no-server", "--sandbox", "--settings <inline-json>", "acp --include-default-customizations=false"],
             "spawn_and_topology": "Plan/Execute 이원 모델, invoke_subagent(inherit/branch/share), /swarm, run_workflow, agy acp --process-per-session, --hub",
@@ -655,8 +760,8 @@ def build_cli_comparison(runtimes: dict[str, Any]) -> list[dict[str, Any]]:
         {
             "cli": "OpenAI Codex CLI",
             "version": runtimes.get("codex", {}).get("version", "unknown"),
-            "directive_files": "~/.codex/AGENTS.md -> Repo AGENTS.md + ~/.codex/config.toml (-c dotted override)",
-            "budget_and_demotion": "async_compaction, compaction_image_budget, code_mode_host_output_truncation",
+            "directive_files": "디렉터리당 1파일 root->CWD 결합 (기본 32 KiB AGENTS.md) + ~/.codex/config.toml",
+            "budget_and_demotion": "스킬 목록 기본 컨텍스트 2%(미상 시 8,000자, 명시 상한 10,000토큰), 동명 스킬 비오버라이드, async_compaction",
             "hooks_events": ["SessionStart", "UserPromptSubmit", "PostToolUse", "Stop"],
             "amputation_flags": ["codex exec", "--disable <FEATURE>", "--strict-config", "-c sandbox_permissions=...", "codex sandbox"],
             "spawn_and_topology": "codex exec / review / fork, app-server daemon, remote-control, cloud, exec-server",
@@ -666,20 +771,9 @@ def build_cli_comparison(runtimes: dict[str, Any]) -> list[dict[str, Any]]:
 
 
 def build_spawn_simulations(artifacts: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    def eval_mode(
-        mode_id: str,
-        name: str,
-        vessel: str,
-        description_ko: str,
-        keep_fn,
-    ) -> dict[str, Any]:
-        kept = []
-        cut = []
-        for a in artifacts:
-            if keep_fn(a):
-                kept.append(a)
-            else:
-                cut.append(a)
+    def eval_mode(mode_id: str, name: str, vessel: str, description_ko: str, keep_fn) -> dict[str, Any]:
+        kept = [a for a in artifacts if keep_fn(a)]
+        cut = [a for a in artifacts if not keep_fn(a)]
         return {
             "id": mode_id,
             "name": name,
@@ -695,47 +789,18 @@ def build_spawn_simulations(artifacts: list[dict[str, Any]]) -> list[dict[str, A
         }
 
     return [
-        eval_mode(
-            "interactive-full",
-            "Interactive Sovereign CLI (Full)",
-            "V3",
-            "기본 대화형 세션. 모든 전역·워크스페이스 규칙, 스킬 메타, 플러그인, 훅, MCP가 활성화됨.",
-            lambda a: True,
-        ),
-        eval_mode(
-            "claude-bare",
-            "claude -p --bare (Zero-Pollution Worker)",
-            "V5",
-            "훅·LSP·플러그인·자동 메모리·CLAUDE.md 자동 탐색을 전부 절단(O5)하고 명시적 프롬프트만 남김.",
-            lambda a: a["axis"] == "C1" and a["runtime"] == "claude",
-        ),
-        eval_mode(
-            "claude-restricted",
-            "claude --restricted (Locked Read/File Sandbox)",
-            "V5",
-            "명령 실행 도구·WebFetch·user/project/local 설정을 제거하고 관리 정책과 작업 폴더 경계만 유지.",
-            lambda a: a["axis"] in ("C1", "C6") and a["runtime"] in ("claude", "shared"),
-        ),
-        eval_mode(
-            "agy-research-subagent",
-            "agy invoke_subagent (research read-only)",
-            "V5",
-            "네트워크 없는 읽기 전용 샌드박스 서브에이전트. 코어 지시와 읽기 도구만 상속하고 쓰기·훅·데스크톱 MCP 절단.",
-            lambda a: a["axis"] in ("C1", "C2") and a["runtime"] in ("agy", "shared"),
-        ),
-        eval_mode(
-            "llm-assemble-worktree",
-            "llm-assemble Isolated Worktree + Owned Paths",
-            "V5",
-            "Git worktree + SHA-256 배타적 소유 경로 + 명시적 6필드 태스크 패킷. 불필요한 전역 플러그인·메모리 절단.",
-            lambda a: a["axis"] in ("C1", "C6") or (a["axis"] == "C2" and a["scope"] == "workspace"),
-        ),
+        eval_mode("interactive-full", "Interactive Sovereign CLI (Full)", "V3", "기본 대화형 세션(P1 Carry). 모든 전역·워크스페이스 규칙, 스킬 메타, 플러그인, 훅, MCP가 활성화됨.", lambda a: True),
+        eval_mode("claude-bare", "claude -p --bare (Zero-Pollution Worker)", "V5", "훅·LSP·플러그인·자동 메모리·CLAUDE.md 자동 탐색을 전부 절단(P4/O7)하고 명시적 프롬프트만 남김.", lambda a: a["axis"] == "C1" and a["runtime"] == "claude"),
+        eval_mode("claude-restricted", "claude --restricted (Locked Read/File Sandbox)", "V5", "명령 실행 도구·WebFetch·user/project/local 설정을 제거하고 관리 정책과 작업 폴더 경계만 유지.", lambda a: a["axis"] in ("C1", "C6") and a["runtime"] in ("claude", "shared", "harnist")),
+        eval_mode("agy-research-subagent", "agy invoke_subagent (research read-only)", "V5", "네트워크 없는 읽기 전용 샌드박스 서브에이전트. 코어 지시와 읽기 도구만 상속하고 쓰기·훅·데스크톱 MCP 절단.", lambda a: a["axis"] in ("C1", "C2") and a["runtime"] in ("agy", "shared")),
+        eval_mode("llm-assemble-worktree", "llm-assemble + harnist roles (Isolated Worktree)", "V5", "Git worktree + SHA-256 배타적 소유 경로 + 역할별 슬리밍. 불필요한 전역 플러그인·메모리 절단(P4).", lambda a: a["axis"] in ("C1", "C6") or (a["axis"] == "C2" and a["scope"] == "workspace")),
     ]
 
 
 def build_scan(workspace: Path, home: Path) -> dict[str, Any]:
     runtimes = probe_runtimes(home)
-    artifacts, shadow_conflicts, diagnostics = collect_artifacts(workspace, home)
+    suite_projects = probe_suite_repos(home)
+    artifacts, shadow_conflicts, skill_drift, diagnostics = collect_artifacts(workspace, home)
 
     axis_rollups: dict[str, Any] = {}
     for ax in ONTOLOGY_DEF["corpus_axes"]:
@@ -758,10 +823,14 @@ def build_scan(workspace: Path, home: Path) -> dict[str, Any]:
         "generated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         "workspace": safe_display_path(workspace, home),
         "ontology": ONTOLOGY_DEF,
+        "suite_projects": suite_projects,
+        "rosetta_stone": ROSETTA_STONE,
+        "spawn_rules_matrix": SPAWN_RULES_MATRIX,
         "runtimes": runtimes,
         "corpus_axes": axis_rollups,
         "artifacts": artifacts,
         "shadow_conflicts": shadow_conflicts,
+        "skill_drift": skill_drift,
         "vessel_profiles": build_vessel_profiles(),
         "spawn_simulations": build_spawn_simulations(artifacts),
         "cli_comparison": build_cli_comparison(runtimes),
@@ -773,6 +842,10 @@ def build_scan(workspace: Path, home: Path) -> dict[str, Any]:
             "c2_rules_budget_pct": round((c2_inline / AGY_RULES_BUDGET_TOKENS) * 100.0, 1),
             "c3_progressive_savings_pct": pd_savings_pct,
             "shadow_conflict_count": len(shadow_conflicts),
+            "linked_shared_count": len(skill_drift["linked_shared"]),
+            "duplicated_identical_count": len(skill_drift["duplicated_identical"]),
+            "drifted_copies_count": len(skill_drift["drifted_copies"]),
+            "suite_repos_detected": sum(1 for s in suite_projects if s["exists"]),
             "cli_installed_count": sum(1 for k in ("claude", "agy", "codex") if runtimes[k]["installed"]),
             "zero_secret_verified": True,
         },
@@ -796,7 +869,7 @@ def inject_html(html_path: Path, report: dict[str, Any]) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="HSO v1.0 Harness X-Ray local corpus scanner")
+    parser = argparse.ArgumentParser(description="HSO v2.0 Dominic Harness Suite unified X-Ray scanner")
     parser.add_argument("--workspace", default=os.getcwd(), help="Workspace directory to probe")
     parser.add_argument("--json-out", help="Write full scan JSON to this path")
     parser.add_argument("--inject-html", help="Inject live scan JSON into offline Atlas HTML")
@@ -816,10 +889,9 @@ def main(argv: list[str] | None = None) -> int:
 
     s = report["summary"]
     print(
-        f"HSO v1.0 X-Ray 완료 | artifacts={s['total_artifacts']} | "
-        f"inline_tokens={s['total_inline_tokens']:,} | potential_tokens={s['total_potential_tokens']:,} | "
-        f"C2_budget={s['c2_rules_budget_pct']}% | C3_progressive_savings={s['c3_progressive_savings_pct']}% | "
-        f"shadows={s['shadow_conflict_count']}"
+        f"HSO v2.0 X-Ray 완료 | suite={s['suite_repos_detected']}/6 | artifacts={s['total_artifacts']} | "
+        f"inline={s['total_inline_tokens']:,} tok | C3_savings={s['c3_progressive_savings_pct']}% | "
+        f"drift(linked={s['linked_shared_count']}, dup={s['duplicated_identical_count']}, drifted={s['drifted_copies_count']})"
     )
     return 0
 
