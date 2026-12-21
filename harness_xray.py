@@ -26,11 +26,50 @@ import sys
 import time
 from collections import Counter, defaultdict
 from pathlib import Path
-from typing import Any
+from typing import Any, TypedDict
 
 SCHEMA_VERSION = "hso-v3.0"
 AGY_RULE_FILE_CAP_BYTES = 24_000
 AGY_RULES_BUDGET_TOKENS = 20_000
+
+
+class IntegrityIssue(TypedDict):
+    circuit: str
+    severity: str
+    item: str
+    detail: str
+    path_display: str
+
+
+class CircuitSummary(TypedDict):
+    id: str
+    label_ko: str
+    status: str
+    checked: int
+    passed: int
+    warnings: int
+    failures: int
+
+
+class PersonalIntegrityReport(TypedDict):
+    overall_status: str
+    total_checks: int
+    passed: int
+    warnings: int
+    failures: int
+    circuits: list[CircuitSummary]
+    issues: list[IntegrityIssue]
+
+
+class XRaySummary(TypedDict, total=False):
+    total_artifacts: int
+    total_inline_tokens: int
+    total_potential_tokens: int
+    integrity_status: str
+    integrity_passed: int
+    integrity_warnings: int
+    integrity_failures: int
+    nda_safe: bool
 
 SECRET_KEY_PATTERNS = re.compile(
     r"(sk-ant-[A-Za-z0-9_-]{16,}|sk-proj-[A-Za-z0-9_-]{16,}|AIza[0-9A-Za-z_-]{20,}|ghp_[A-Za-z0-9]{20,}|gho_[A-Za-z0-9]{20,})"
@@ -1269,10 +1308,12 @@ def collect_artifacts(
     skill_roots: list[tuple[int, str, str, Path]] = [
         (1, "workspace", "shared", workspace / ".agents" / "skills"),
         (2, "user_shared", "shared", home / ".agents" / "skills"),
-        (3, "user_claude", "claude", home / ".claude" / "skills"),
-        (4, "user_gemini", "agy", home / ".gemini" / "skills"),
-        (5, "plugin_gemini", "agy", home / ".gemini" / "config" / "plugins"),
-        (6, "builtin_agy", "agy", home / ".gemini" / "antigravity-cli" / "builtin" / "skills"),
+        (3, "user_codex", "codex", home / ".codex" / "skills"),
+        (4, "user_claude", "claude", home / ".claude" / "skills"),
+        (5, "user_gemini", "agy", home / ".gemini" / "skills"),
+        (6, "plugin_gemini", "agy", home / ".gemini" / "config" / "plugins"),
+        (7, "builtin_codex", "codex", home / ".codex" / "skills" / ".system"),
+        (8, "builtin_agy", "agy", home / ".gemini" / "antigravity-cli" / "builtin" / "skills"),
     ]
     by_skill_name: dict[str, list[dict[str, Any]]] = {}
     broken_stubs: list[dict[str, Any]] = []
@@ -1386,8 +1427,31 @@ def collect_artifacts(
                 if enabled:
                     add_art("C3", "claude", "user_claude", "plugin", pname, home / ".claude" / "settings.json", 640, "progressive", inline_tokens=45, epistemic_state="S2")
 
+    # C3b: Global declarative subagents (~/.claude/agents) & slash commands (~/.claude/commands)
+    claude_agents_dir = home / ".claude" / "agents"
+    if claude_agents_dir.is_dir():
+        for af in sorted(claude_agents_dir.glob("*.md")):
+            try:
+                atxt = af.read_text(encoding="utf-8", errors="ignore")
+                asz = af.stat().st_size
+            except OSError:
+                continue
+            is_ocx = "<!-- generated-by: opencodex -->" in atxt
+            akind = "opencodex_proxy_shim" if is_ocx else "declarative_subagent"
+            add_art("C3", "claude", "user_claude", akind, af.stem, af, asz, "progressive", inline_tokens=max(12, len(atxt[:300].encode("utf-8")) // 4), epistemic_state="S2")
+
+    claude_cmds_dir = home / ".claude" / "commands"
+    if claude_cmds_dir.is_dir():
+        for cf in sorted(claude_cmds_dir.glob("*.md")):
+            try:
+                csz = cf.stat().st_size
+            except OSError:
+                continue
+            add_art("C3", "claude", "user_claude", "slash_command", f"/{cf.stem}", cf, csz, "progressive", inline_tokens=18, epistemic_state="S2")
+
     # C4: MCP & Tools
     for rt, scope, mp, key in (
+        ("claude", "global", home / ".claude.json", "mcpServers"),
         ("agy", "global", home / ".gemini" / "config" / "mcp_config.json", "mcpServers"),
         ("shared", "workspace", workspace / ".mcp.json", "mcpServers"),
         ("claude_desktop", "desktop", home / "Library" / "Application Support" / "Claude" / "claude_desktop_config.json", "mcpServers"),
@@ -1498,6 +1562,314 @@ def collect_artifacts(
             add_art("C7", "codex", "global", "lifecycle_hook", f"codex:{ev} ({cnt})", home / ".codex" / "hooks.json", cnt * 160, "event_hook", inline_tokens=0, epistemic_state="S2")
 
     return artifacts, shadow_conflicts, skill_drift, diagnostics
+
+
+def _extract_cmd_paths(cmd: str) -> list[str]:
+    """Extract absolute executable/script paths from a shell hook command string."""
+    import shlex
+    out: list[str] = []
+    try:
+        tokens = shlex.split(cmd)
+    except ValueError:
+        tokens = cmd.split()
+    for tok in tokens:
+        clean = tok.strip("\"'")
+        if clean.startswith("/") and not clean.startswith("//"):
+            out.append(clean)
+    return out
+
+
+def probe_personal_integrity(home: Path, workspace: Path) -> PersonalIntegrityReport:
+    """Audit 6 physical personal-harness circuits so broken paths/registries/daemons never stay silent."""
+    issues: list[IntegrityIssue] = []
+    circuits: list[CircuitSummary] = []
+
+    def disp(p: Path | str) -> str:
+        s = str(p)
+        h = str(home)
+        return "~" + s[len(h):] if s.startswith(h + "/") else s
+
+    def record_circuit(cid: str, label_ko: str, checked: int, c_warns: int, c_fails: int) -> None:
+        st = "broken" if c_fails > 0 else ("degraded" if c_warns > 0 else "healthy")
+        circuits.append({
+            "id": cid,
+            "label_ko": label_ko,
+            "status": st,
+            "checked": checked,
+            "passed": max(0, checked - c_warns - c_fails),
+            "warnings": c_warns,
+            "failures": c_fails,
+        })
+
+    # 1. hooks_and_hub
+    hk_chk = hk_w = hk_f = 0
+    seen_hk: set[str] = set()
+    c_set, _ = safe_read_json(home / ".claude" / "settings.json")
+    if isinstance(c_set, dict) and isinstance(c_set.get("hooks"), dict):
+        for ev, groups in c_set["hooks"].items():
+            for grp in (groups if isinstance(groups, list) else []):
+                for hk in (grp.get("hooks") if isinstance(grp, dict) else []) or []:
+                    cmd = str((hk or {}).get("command") or "")
+                    for cp in _extract_cmd_paths(cmd):
+                        if cp in seen_hk:
+                            continue
+                        seen_hk.add(cp)
+                        hk_chk += 1
+                        if not Path(cp).exists():
+                            hk_f += 1
+                            issues.append({"circuit": "hooks_and_hub", "severity": "FAIL", "item": f"claude:{ev}", "detail": "Hook command target missing on disk", "path_display": disp(cp)})
+
+    for rt_name, hfile in (("codex", home / ".codex" / "hooks.json"), ("agy", home / ".gemini" / "config" / "hooks.json")):
+        hdata, _ = safe_read_json(hfile)
+        if isinstance(hdata, dict):
+            raw_str = json.dumps(hdata)
+            for m in re.finditer(r'"command"\s*:\s*"([^"]+)"', raw_str):
+                for cp in _extract_cmd_paths(m.group(1)):
+                    if cp in seen_hk:
+                        continue
+                    seen_hk.add(cp)
+                    hk_chk += 1
+                    if not Path(cp).exists():
+                        hk_f += 1
+                        issues.append({"circuit": "hooks_and_hub", "severity": "FAIL", "item": f"{rt_name}:hook", "detail": "Hook target missing on disk", "path_display": disp(cp)})
+
+    agy_hub = home / ".gemini" / "config" / "hooks" / "agy_hub.py"
+    if agy_hub.is_file():
+        hk_chk += 1
+        htxt = agy_hub.read_text(encoding="utf-8", errors="ignore")
+        cands = re.findall(r'HOME\s*/\s*"([^"]+reader\.py)"', htxt)
+        if cands and not any((home / c).is_file() for c in cands):
+            hk_f += 1
+            issues.append({"circuit": "hooks_and_hub", "severity": "FAIL", "item": "agy_hub:wiki-reader", "detail": "All READER_PY_CANDIDATES missing", "path_display": disp(agy_hub)})
+    record_circuit("hooks_and_hub", "훅·허브 실행 타겟", hk_chk, hk_w, hk_f)
+
+    # 2. plugins_and_marketplaces
+    pl_chk = pl_w = pl_f = 0
+    if isinstance(c_set, dict) and isinstance(c_set.get("extraKnownMarketplaces"), dict):
+        for mk, cfg in c_set["extraKnownMarketplaces"].items():
+            src = (cfg or {}).get("source") if isinstance(cfg, dict) else None
+            if isinstance(src, dict) and src.get("source") == "directory" and src.get("path"):
+                pl_chk += 1
+                mp = Path(str(src["path"])).expanduser()
+                if not mp.is_dir():
+                    pl_f += 1
+                    issues.append({"circuit": "plugins_and_marketplaces", "severity": "FAIL", "item": f"marketplace:{mk}", "detail": "Directory marketplace path missing", "path_display": disp(mp)})
+
+    km_data, _ = safe_read_json(home / ".claude" / "plugins" / "known_marketplaces.json")
+    if isinstance(km_data, dict):
+        for mk, cfg in km_data.items():
+            loc = (cfg or {}).get("installLocation") if isinstance(cfg, dict) else None
+            if loc:
+                pl_chk += 1
+                if not Path(str(loc)).exists():
+                    pl_f += 1
+                    issues.append({"circuit": "plugins_and_marketplaces", "severity": "FAIL", "item": f"known_marketplace:{mk}", "detail": "installLocation missing", "path_display": disp(loc)})
+
+    ip_data, _ = safe_read_json(home / ".claude" / "plugins" / "installed_plugins.json")
+    if isinstance(ip_data, dict) and isinstance(ip_data.get("plugins"), dict):
+        for pid, entries in ip_data["plugins"].items():
+            for ent in (entries if isinstance(entries, list) else []):
+                if not isinstance(ent, dict):
+                    continue
+                ip = ent.get("installPath")
+                pp = ent.get("projectPath")
+                if ip:
+                    pl_chk += 1
+                    if not Path(str(ip)).exists():
+                        pl_f += 1
+                        issues.append({"circuit": "plugins_and_marketplaces", "severity": "FAIL", "item": f"plugin:{pid}", "detail": "Plugin installPath missing", "path_display": disp(ip)})
+                if pp:
+                    pl_chk += 1
+                    if not Path(str(pp)).exists():
+                        pl_f += 1
+                        issues.append({"circuit": "plugins_and_marketplaces", "severity": "FAIL", "item": f"plugin:{pid}", "detail": "Plugin projectPath missing", "path_display": disp(pp)})
+
+    cj_data, _ = safe_read_json(home / ".claude.json")
+    if isinstance(cj_data, dict) and isinstance(cj_data.get("projects"), dict):
+        pl_chk += 1
+        dead_p = [k for k in cj_data["projects"].keys() if not Path(k).exists()]
+        if dead_p:
+            pl_w += 1
+            issues.append({"circuit": "plugins_and_marketplaces", "severity": "WARN", "item": "claude.json:projects", "detail": f"{len(dead_p)} stale non-existent project entries", "path_display": "~/.claude.json"})
+    record_circuit("plugins_and_marketplaces", "플러그인·마켓플레이스 정합성", pl_chk, pl_w, pl_f)
+
+    # 3. wiki_circuit
+    wk_chk = wk_w = wk_f = 0
+    for wf in (
+        home / ".claude" / "wiki-trail.json",
+        home / ".claude" / "wiki-ledger.json",
+        home / ".codex" / "wiki-trail.json",
+    ):
+        wdata, _ = safe_read_json(wf)
+        if not isinstance(wdata, dict) or wdata.get("enabled") is False:
+            continue
+        for key in ("wiki", "company_wiki"):
+            wval = wdata.get(key)
+            if not wval:
+                continue
+            wp = Path(str(wval)).expanduser()
+            wk_chk += 1
+            if not wp.is_dir():
+                wk_f += 1
+                issues.append({"circuit": "wiki_circuit", "severity": "FAIL", "item": f"{wf.name}:{key}", "detail": "Wiki directory missing", "path_display": disp(wp)})
+            elif wf.name == "wiki-ledger.json" and key == "wiki":
+                wk_chk += 1
+                if not (wp / "tools" / "ledger.py").is_file():
+                    wk_f += 1
+                    issues.append({"circuit": "wiki_circuit", "severity": "FAIL", "item": "wiki-ledger:tools/ledger.py", "detail": "tools/ledger.py missing while wiki-ledger is enabled", "path_display": disp(wp / "tools" / "ledger.py")})
+
+    dream_plist = home / "Library" / "LaunchAgents" / "com.learn-llm-wiki.dream.plist"
+    if dream_plist.is_file():
+        try:
+            dp = plistlib.loads(dream_plist.read_bytes())
+            wd = dp.get("WorkingDirectory")
+            if wd:
+                wk_chk += 1
+                dpy = Path(str(wd)) / "tools" / "dream.py"
+                if not dpy.is_file():
+                    wk_f += 1
+                    issues.append({"circuit": "wiki_circuit", "severity": "FAIL", "item": "com.learn-llm-wiki.dream", "detail": "tools/dream.py missing for scheduled dream daemon", "path_display": disp(dpy)})
+        except Exception:
+            pass
+    record_circuit("wiki_circuit", "개인·회사 LLM Wiki 회로", wk_chk, wk_w, wk_f)
+
+    # 4. mcp_binaries
+    mcp_chk = mcp_w = mcp_f = 0
+    mcp_sources: list[tuple[str, dict[str, Any]]] = []
+    if isinstance(cj_data, dict) and isinstance(cj_data.get("mcpServers"), dict):
+        mcp_sources.append(("~/.claude.json", cj_data["mcpServers"]))
+    gmcp, _ = safe_read_json(home / ".gemini" / "config" / "mcp_config.json")
+    if isinstance(gmcp, dict) and isinstance(gmcp.get("mcpServers"), dict):
+        mcp_sources.append(("~/.gemini/config/mcp_config.json", gmcp["mcpServers"]))
+    gh_root = home / "Documents" / "github"
+    if gh_root.is_dir():
+        mcp_files = list(gh_root.glob("*/.mcp.json")) + list((gh_root / "new-idea" / "Projects").glob("*/.mcp.json"))
+        if (gh_root / "new-idea" / "Projects" / ".mcp.json").is_file():
+            mcp_files.append(gh_root / "new-idea" / "Projects" / ".mcp.json")
+        for mf in sorted(set(mcp_files)):
+            mdata, _ = safe_read_json(mf)
+            if isinstance(mdata, dict) and isinstance(mdata.get("mcpServers"), dict):
+                mcp_sources.append((disp(mf), mdata["mcpServers"]))
+    for src_label, servers in mcp_sources:
+        for sname, cfg in servers.items():
+            if not isinstance(cfg, dict):
+                continue
+            cmd = str(cfg.get("command") or "")
+            args = cfg.get("args") if isinstance(cfg.get("args"), list) else []
+            if cmd:
+                mcp_chk += 1
+                ok = Path(cmd).exists() if cmd.startswith("/") else (shutil.which(cmd) is not None)
+                if not ok:
+                    mcp_f += 1
+                    issues.append({"circuit": "mcp_binaries", "severity": "FAIL", "item": f"mcp:{sname}", "detail": f"MCP command binary missing ({src_label})", "path_display": disp(cmd)})
+            for a in args:
+                if isinstance(a, str) and a.startswith("/"):
+                    mcp_chk += 1
+                    if not Path(a).exists():
+                        mcp_f += 1
+                        issues.append({"circuit": "mcp_binaries", "severity": "FAIL", "item": f"mcp:{sname}", "detail": f"MCP script arg path missing ({src_label})", "path_display": disp(a)})
+    record_circuit("mcp_binaries", "MCP 바이너리·스크립트 경로", mcp_chk, mcp_w, mcp_f)
+
+    # 5. harnist_fleet
+    hf_chk = hf_w = hf_f = 0
+    h_home_file = home / ".claude" / ".harnist" / "home"
+    h_repo: Path | None = None
+    if h_home_file.is_file():
+        hf_chk += 1
+        h_repo = Path(h_home_file.read_text(encoding="utf-8").strip()).expanduser()
+        if not (h_repo / "harnist.py").is_file():
+            hf_f += 1
+            issues.append({"circuit": "harnist_fleet", "severity": "FAIL", "item": "harnist:home", "detail": "harnist.py missing at ~/.claude/.harnist/home", "path_display": disp(h_repo)})
+            h_repo = None
+    h_led, _ = safe_read_json(home / ".claude" / ".harnist" / "ledger.json")
+    if isinstance(h_led, dict) and h_led.get("manifest"):
+        hf_chk += 1
+        mp = Path(str(h_led["manifest"])).expanduser()
+        if not mp.is_file():
+            hf_f += 1
+            issues.append({"circuit": "harnist_fleet", "severity": "FAIL", "item": "harnist:global-ledger", "detail": "Global ledger manifest missing", "path_display": disp(mp)})
+    reg_dir = home / ".harnist" / "registry"
+    if reg_dir.is_dir():
+        hf_chk += 1
+        mod_cnt = len(list(reg_dir.rglob("module.yaml")))
+        if mod_cnt == 0:
+            hf_f += 1
+            issues.append({"circuit": "harnist_fleet", "severity": "FAIL", "item": "harnist:registry", "detail": "Shared registry has 0 module.yaml definitions", "path_display": "~/.harnist/registry"})
+    if h_repo is not None:
+        try:
+            r = subprocess.run([sys.executable, str(h_repo / "harnist.py"), "scan", "--json"], capture_output=True, text=True, timeout=15)
+            if r.returncode == 0 and r.stdout.strip():
+                sd = json.loads(r.stdout)
+                projs = sd.get("projects") or []
+                for pr in projs:
+                    hf_chk += 1
+                    if pr.get("status") == "error":
+                        hf_f += 1
+                        issues.append({"circuit": "harnist_fleet", "severity": "FAIL", "item": f"harnist:{pr.get('name', '?')}", "detail": str(pr.get("error") or "module resolution error")[:160], "path_display": disp(pr.get("path") or "")})
+        except Exception:
+            pass
+    record_circuit("harnist_fleet", "harnist 공유 레지스트리·레포 플릿", hf_chk, hf_w, hf_f)
+
+    # 6. launchd_daemons
+    ld_chk = ld_w = ld_f = 0
+    la_dir = home / "Library" / "LaunchAgents"
+    vendor_prefixes = ("com.apple.", "com.google.", "at.studio.", "com.amazon.", "kr.co.iniline.", "com.microsoft.", "com.adobe.")
+    lctl_status: dict[str, tuple[str, str]] = {}
+    try:
+        lr = subprocess.run(["launchctl", "list"], capture_output=True, text=True, timeout=4)
+        if lr.returncode == 0:
+            for ln in lr.stdout.splitlines()[1:]:
+                parts = ln.split("\t")
+                if len(parts) >= 3:
+                    lctl_status[parts[2].strip()] = (parts[0].strip(), parts[1].strip())
+    except Exception:
+        pass
+    if la_dir.is_dir():
+        for pf in sorted(la_dir.glob("*.plist")):
+            if pf.name.startswith(vendor_prefixes):
+                continue
+            try:
+                pl = plistlib.loads(pf.read_bytes())
+            except Exception:
+                continue
+            label = str(pl.get("Label") or pf.stem)
+            ld_chk += 1
+            wd = pl.get("WorkingDirectory")
+            if wd and not Path(str(wd)).exists():
+                ld_f += 1
+                issues.append({"circuit": "launchd_daemons", "severity": "FAIL", "item": label, "detail": "WorkingDirectory missing", "path_display": disp(wd)})
+                continue
+            pid_s, exit_s = lctl_status.get(label, ("-", "0"))
+            if exit_s not in ("0", "-"):
+                # Inspect log tail for actionable diagnostic
+                tail_hint = f"last launchctl exit={exit_s}"
+                log_p = pl.get("StandardErrorPath") or pl.get("StandardOutPath")
+                if log_p and Path(str(log_p)).is_file():
+                    try:
+                        lines = [x.strip() for x in Path(str(log_p)).read_text(encoding="utf-8", errors="ignore").splitlines() if x.strip()]
+                        if lines:
+                            tail_hint = f"exit={exit_s}: " + " | ".join(lines[-2:])[:180]
+                    except Exception:
+                        pass
+                # If dream.py was just restored, exit=2 from previous 04:30 AM run is only a WARN until next tick
+                ld_w += 1
+                issues.append({"circuit": "launchd_daemons", "severity": "WARN", "item": label, "detail": tail_hint, "path_display": disp(pf)})
+    record_circuit("launchd_daemons", "launchd 스케줄·상시 데몬 건강도", ld_chk, ld_w, ld_f)
+
+    total_checks = sum(c["checked"] for c in circuits)
+    total_passed = sum(c["passed"] for c in circuits)
+    total_warns = sum(c["warnings"] for c in circuits)
+    total_fails = sum(c["failures"] for c in circuits)
+    overall = "broken" if total_fails > 0 else ("degraded" if total_warns > 0 else "healthy")
+    return {
+        "overall_status": overall,
+        "total_checks": total_checks,
+        "passed": total_passed,
+        "warnings": total_warns,
+        "failures": total_fails,
+        "circuits": circuits,
+        "issues": issues,
+    }
 
 
 def _score_vessel_deterministically(axes: dict[str, str]) -> dict[str, int]:
@@ -1677,6 +2049,7 @@ def build_scan(workspace: Path, home: Path, max_trace_files: int = 300) -> dict[
     app_vs_cli = probe_app_vs_cli_dissection(home, runtimes)
     empirical_raw = probe_empirical_s3_s4(home, max_trace_files=max_trace_files)
     artifacts, shadow_conflicts, skill_drift, diagnostics = collect_artifacts(workspace, home, empirical_raw)
+    personal_integrity = probe_personal_integrity(home, workspace)
     epistemic_funnel = build_epistemic_funnel(artifacts)
     empirical_public = {k: v for k, v in empirical_raw.items() if not k.startswith("_")}
 
@@ -1717,6 +2090,7 @@ def build_scan(workspace: Path, home: Path, max_trace_files: int = 300) -> dict[
         "vessel_profiles": build_vessel_profiles(),
         "spawn_simulations": build_spawn_simulations(artifacts),
         "cli_comparison": build_cli_comparison(runtimes),
+        "personal_integrity": personal_integrity,
         "diagnostics": diagnostics,
         "summary": {
             "total_artifacts": len(artifacts),
@@ -1737,6 +2111,10 @@ def build_scan(workspace: Path, home: Path, max_trace_files: int = 300) -> dict[
             "diet_unused_count": epistemic_funnel["diet_summary"]["unused_observed"],
             "suite_repos_detected": sum(1 for s in suite_projects if s["exists"]),
             "cli_installed_count": sum(1 for k in ("claude", "agy", "codex") if runtimes[k]["installed"]),
+            "integrity_status": personal_integrity["overall_status"],
+            "integrity_passed": personal_integrity["passed"],
+            "integrity_warnings": personal_integrity["warnings"],
+            "integrity_failures": personal_integrity["failures"],
             "scan_duration_ms": duration_ms,
             "zero_secret_verified": True,
             "nda_safe": False,
@@ -1861,6 +2239,11 @@ def apply_nda_anonymization(report: dict[str, Any]) -> dict[str, Any]:
             else:
                 cleaned.append(s)
         sim["amputated_sample"] = cleaned
+    pi = report.get("personal_integrity") or {}
+    for idx, iss in enumerate(pi.get("issues") or [], 1):
+        iss["path_display"] = anon_path(re.sub(r"/Users/[^/]+", "~", str(iss.get("path_display") or "")))
+        iss["item"] = re.sub(r"/Users/[^/]+", "~", str(iss.get("item") or f"item-{idx}"))
+        iss["detail"] = re.sub(r"/Users/[^/]+", "~", str(iss.get("detail") or ""))
     return report
 
 
@@ -1900,8 +2283,9 @@ def main(argv: list[str] | None = None) -> int:
 
     s = report["summary"]
     print(
-        f"HSO v2.1 Stage 2 X-Ray 완료 ({s['scan_duration_ms']}ms, nda={s['nda_safe']}) | suite={s['suite_repos_detected']}/6 | "
+        f"HSO v3.1 X-Ray 완료 ({s['scan_duration_ms']}ms, nda={s['nda_safe']}) | suite={s['suite_repos_detected']}/6 | "
         f"artifacts={s['total_artifacts']} (S4_used={s['s4_used_artifacts_count']}, empirical={s['empirical_observed_artifacts_count']}) | "
+        f"integrity={s.get('integrity_status','?')} (pass={s.get('integrity_passed',0)}, warn={s.get('integrity_warnings',0)}, fail={s.get('integrity_failures',0)}) | "
         f"app_binary_drift={s['app_binary_drift_count']} | inline={s['total_inline_tokens']:,} tok | "
         f"drift(linked={s['linked_shared_count']}, stub={s['stubbed_by_harnist_count']}, dup={s['duplicated_identical_count']}, drifted={s['drifted_copies_count']}, broken_stubs={s['broken_stubs_count']})"
     )

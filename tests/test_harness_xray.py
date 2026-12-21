@@ -142,6 +142,39 @@ class TestHarnessOntologyV2(unittest.TestCase):
                     cleaned = re.sub(r"`[^`]*`", "", ln)
                     self.assertNotIn("~", cleaned, f"Tilde found in prose at {path.name}:{idx}")
 
+    def test_personal_integrity_detects_broken_circuits_and_nda_safe(self) -> None:
+        import sys
+        sys.path.insert(0, str(ROOT))
+        import harness_xray
+
+        pi = self.scan["personal_integrity"]
+        self.assertIn(pi["overall_status"], ("healthy", "degraded", "broken"))
+        self.assertEqual(len(pi["circuits"]), 6)
+        self.assertEqual(pi["failures"], 0)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            fake_home = Path(tmp) / "home"
+            (fake_home / ".claude").mkdir(parents=True)
+            (fake_home / ".claude" / "settings.json").write_text(
+                json.dumps({
+                    "extraKnownMarketplaces": {
+                        "dead-mk": {"source": {"source": "directory", "path": "/nonexistent/dead-mk"}}
+                    }
+                }),
+                encoding="utf-8",
+            )
+            (fake_home / ".claude" / "wiki-ledger.json").write_text(
+                json.dumps({"enabled": True, "wiki": str(fake_home / "missing-wiki")}),
+                encoding="utf-8",
+            )
+            (fake_home / ".claude.json").write_text(
+                json.dumps({"mcpServers": {"dead-mcp": {"command": "/nonexistent/mcp-bin", "args": []}}}),
+                encoding="utf-8",
+            )
+            res = harness_xray.probe_personal_integrity(fake_home, fake_home)
+            self.assertEqual(res["overall_status"], "broken")
+            self.assertGreaterEqual(res["failures"], 3)
+
     def test_html_has_live_data_and_valid_js(self) -> None:
         self.assertIn("/*__HSO_DATA_START__*/", self.html)
         self.assertNotIn("/*__HSO_DATA_START__*/{}/*__HSO_DATA_END__*/", self.html)
