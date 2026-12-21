@@ -42,8 +42,8 @@ HSO v2.0은 5개의 하네스 프로젝트를 하나의 닫힌 메타 엔지니�
 - `ONTOLOGY.md`: HSO v2.0 공식 명세서 및 3대 퍼스트파티 CLI(`claude`, `agy`, `codex`) 실물 딥다이브.
 - `SUITE_ALIGNMENT.md`: 5단계 통합 수직 파이프라인과 프로젝트별 코드 심볼 1:1 로제타 스톤.
 - `schema/hso-v2.schema.json` & `schema/hso-v2.context.jsonld`: 기계 가독형 JSON Schema 및 JSON-LD 컨텍스트.
-- `harness_xray.py`: 외부 의존성 없는 Python 3.9+ 로컬 스캐너 (Zero-Secret 불변식, 공개 발행용 `--nda-safe` 익명화, `harnist-stub` 인식 및 깨진 스텁 탐지, 스폰 절단 시뮬레이터).
-- `docs/index.html`: 외부 CDN 없이 로컬 및 GitHub Pages에서 즉시 동작하는 4개 국어(`KO · EN · JA · ZH`) 5대 뷰 인터랙티브 아틀라스.
+- `harness_xray.py`: 외부 의존성 없는 Python 3.9+ Stage 2 동적 실측 스캐너 (`hso-v2.1`). macOS 앱 번들 대 호스트 CLI 바이너리 드리프트 해부(`Claude.app` 3분할·`ChatGPT.app` 내장 `codex-cli`·`Antigravity.app`), 3대 런타임 `S1`-`S4` 실측 채굴(`lens` JSONL, Codex `state_5.sqlite` 및 `thread_spawn_edges`, Antigravity 트랜스크립트), 크로스런타임 Harnist 감량 판정, Zero-Secret 불변식, 공개 발행용 `--nda-safe` 익명화를 지원합니다.
+- `docs/index.html`: 외부 CDN 없이 로컬 및 GitHub Pages에서 즉시 동작하는 4개 국어(`KO · EN · JA · ZH`) 6대 뷰 인터랙티브 아틀라스.
 - `tests/test_harness_xray.py`: 온톨로지 완전성, 드리프트 0건 불변식, NDA 익명화, Zero-Secret, 인라인 JS 문법(`node --check`) 자동 검증 단위 테스트.
 
 ## 빠른 실행

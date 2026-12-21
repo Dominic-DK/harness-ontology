@@ -13,9 +13,9 @@
   <a href="schema/hso-v2.schema.json">JSON Schema</a>
 </p>
 
-# Harness Standard Ontology (HSO v2.0)
+# Harness Standard Ontology (HSO v2.1)
 
-**Harness Standard Ontology (HSO v2.0)** は、曖昧で捉えにくかった **「AIエージェント・ハーネス (Harness)」** という概念を抽象論から引き下ろし、決定論的な直交オントロジーとローカル実測 X-Ray スキャナーとして標準化したプロジェクトです。
+**Harness Standard Ontology (HSO v2.1)** は、曖昧で捉えにくかった **「AIエージェント・ハーネス (Harness)」** という概念を抽象論から引き下ろし、決定論的な直交オントロジーと Stage 2 動的実測 X-Ray スキャナー（macOS アプリバンドル対ホスト CLI バイナリドリフト解剖・Claude `lens` / Codex `state_5.sqlite` / Antigravity ログによる `S1`-`S4` 実測）として標準化したプロジェクトです。
 
 同じモデルであっても、コンシューマー向けデスクトップアプリ（ChatGPT / Claude Desktop）、エージェンティック IDE（Antigravity / Cursor）、ファーストパーティ主権型 CLI（`claude`、`agy`、`codex`）、マルチプレクサ・監督基板（`herdr`、`tmux`、Harnel L5）、派生サブエージェントのどれで実行されるかによって、影響を与えるコーパスと制御境界は大きく変わります。HSO v2.0 はこれらを単一の座標系に固定します。
 

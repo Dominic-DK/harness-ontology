@@ -1,6 +1,6 @@
 {
-  "schema_version": "hso-v2.0",
-  "generated_at": "2026-12-21T01:49:42+00:00",
+  "schema_version": "hso-v2.1",
+  "generated_at": "2026-12-21T02:56:09+00:00",
   "workspace": "~/workspace",
   "ontology": {
     "vessels": [
@@ -357,7 +357,7 @@
       "exists": true,
       "path_display": "~/suite/harness-ontology",
       "git_branch": "main",
-      "git_head": "ded6a77",
+      "git_head": "4ff2bec",
       "git_date": "2026-12-21",
       "role_ko": "5대 실행 그릇(V1-V5), 7대 코퍼스 축(C1-C7), 4단계 실재성(S1-S4), 7연산자(O1-O7) 공통 표준과 실시간 엑스레이 스캐너.",
       "owns": [
@@ -379,8 +379,8 @@
       "exists": true,
       "path_display": "~/suite/harness-map",
       "git_branch": "main",
-      "git_head": "8887509",
-      "git_date": "2026-12-15",
+      "git_head": "bc88dd7",
+      "git_date": "2026-12-21",
       "role_ko": "시작 폴더(--cwd)와 스폰 방식(SPAWN_RULES)별 코퍼스 전달 지도, 멀티런타임 스킬 드리프트, 6분야 성숙도 자가진단.",
       "owns": [
         "V3",
@@ -422,8 +422,8 @@
       "exists": true,
       "path_display": "~/suite/harnist",
       "git_branch": "main",
-      "git_head": "f030a31",
-      "git_date": "2026-12-15",
+      "git_head": "1d3780b",
+      "git_date": "2026-12-21",
       "role_ko": "실사용 로그(S4) 기반 전역 스킬 다이어트(Unused/Narrow/Common), base-domain-project 모듈 조립, roles: 서브에이전트 슬리밍.",
       "owns": [
         "V3",
@@ -447,8 +447,8 @@
       "exists": true,
       "path_display": "~/suite/harnel",
       "git_branch": "main",
-      "git_head": "aee165b",
-      "git_date": "2026-11-12",
+      "git_head": "6e1d583",
+      "git_date": "2026-12-21",
       "role_ko": "사용자 PC·중앙 게이트웨이·모델 게이트웨이·관측·감독 프로세스(V4)·격리 호스트(V5)·지식 위키(C5) 7계층 책임 경계.",
       "owns": [
         "V1-V5",
@@ -466,8 +466,8 @@
       "exists": true,
       "path_display": "~/suite/foundry-doctor",
       "git_branch": "main",
-      "git_head": "dbca998",
-      "git_date": "2026-12-16",
+      "git_head": "46775e4",
+      "git_date": "2026-12-21",
       "role_ko": "배타적 소유 경로(C6)와 이종 모델 교차 비평(C7)으로 에이전트 팀을 주조하고 설계 80 + 성숙도 20 5축으로 상시 감리·수리.",
       "owns": [
         "V3-V5",
@@ -703,12 +703,1741 @@
       "launch_agents_dir": true
     }
   },
+  "app_vs_cli": {
+    "vendors": [
+      {
+        "vendor": "anthropic",
+        "app_name": "Claude.app",
+        "app_installed": true,
+        "bundle_id": "com.anthropic.claudefordesktop",
+        "app_version": "19.39161.4",
+        "bundled_cli_version": "2.1.353",
+        "bundled_vm_version": "2.1.353",
+        "host_cli_name": "claude",
+        "host_cli_version": "2.1.348",
+        "binary_drift": "drifted",
+        "sub_vessels": [
+          {
+            "id": "claude-desktop-chat",
+            "label": "Claude Desktop Chat",
+            "vessel": "V1",
+            "isolation": "cloud_webview + single-scope claude_desktop_config.json",
+            "observed": {
+              "desktop_mcp_servers": 1,
+              "artifact_apps_registry": true,
+              "local_claude_md": false,
+              "lifecycle_hooks": false
+            }
+          },
+          {
+            "id": "claude-cowork-vm",
+            "label": "Claude Cowork (Local VM)",
+            "vessel": "V1",
+            "isolation": "claude-code-vm (2.1.353) + explicit trusted folder grants",
+            "observed": {
+              "vm_engine_version": "2.1.353",
+              "trusted_folders_count": 2,
+              "remote_folder_grants_count": 8,
+              "browser_tools_enabled": true,
+              "scheduled_tasks_enabled": true
+            }
+          },
+          {
+            "id": "claude-desktop-code-tab",
+            "label": "Claude Desktop Code Tab",
+            "vessel": "V2",
+            "isolation": "embedded claude-code (2.1.353) + managed git-worktrees",
+            "observed": {
+              "embedded_cli_version": "2.1.353",
+              "managed_worktrees_count": 2,
+              "ccd_scheduled_tasks": true
+            }
+          }
+        ]
+      },
+      {
+        "vendor": "openai",
+        "app_name": "ChatGPT.app",
+        "app_installed": true,
+        "bundle_id": "com.openai.codex",
+        "app_version": "26.1120.50957",
+        "bundled_cli_version": "0.171.0-alpha.13.2",
+        "bundled_vm_version": "-",
+        "host_cli_name": "codex",
+        "host_cli_version": "0.172.0",
+        "binary_drift": "drifted",
+        "sub_vessels": [
+          {
+            "id": "chatgpt-desktop-codex",
+            "label": "ChatGPT / Codex Desktop App",
+            "vessel": "V2",
+            "isolation": "bundle=com.openai.codex + bundled codex-cli (0.171.0-alpha.13.2) + app-server",
+            "observed": {
+              "bundled_codex_version": "0.171.0-alpha.13.2",
+              "bundled_target": "aarch64-apple-darwin",
+              "cua_node_bundled": true,
+              "codex_browser_app": true,
+              "computer_use_helper": true,
+              "executor_plugins": true
+            }
+          }
+        ]
+      },
+      {
+        "vendor": "google",
+        "app_name": "Antigravity.app",
+        "app_installed": true,
+        "bundle_id": "com.google.antigravity",
+        "app_version": "2.5.0",
+        "bundled_cli_version": "-",
+        "bundled_vm_version": "-",
+        "host_cli_name": "agy",
+        "host_cli_version": "1.6.1",
+        "binary_drift": "shared_config_dual_surface",
+        "sub_vessels": [
+          {
+            "id": "antigravity-ide-app",
+            "label": "Antigravity IDE App",
+            "vessel": "V2",
+            "isolation": "IDE GUI + shared ~/.gemini/config + brain artifact ledger",
+            "observed": {
+              "app_version": "2.5.0",
+              "shared_brain_conversations": 724,
+              "shared_rules_and_hooks": true
+            }
+          }
+        ]
+      }
+    ],
+    "binary_drift_count": 2,
+    "dimension_matrix": [
+      {
+        "axis": "C1 · 프롬프트·절단 통제",
+        "desktop_app": "벤더 기본 시스템 프롬프트·계정 메모리 잠금. --bare / --safe-mode 절단 불가.",
+        "sovereign_cli": "claude --system-prompt, --system-prompt-snapshot, --bare, --safe-mode / codex -c 오버라이드.",
+        "local_proof": "claude host=2.1.348 (72 flags) vs Claude.app embedded=2.1.353"
+      },
+      {
+        "axis": "C2 · CWD 지시 파일 조립",
+        "desktop_app": "일반 채팅은 로컬 규칙 미탐색; Cowork/워크스페이스는 승인 폴더 단위로 고정.",
+        "sovereign_cli": "시작 CWD 기준 상향·하향 조립 (Codex 32KiB AGENTS.md, Claude --setting-sources, AGY 20k 예산 강등).",
+        "local_proof": "Claude Cowork trusted_folders=2, remote_grants=8"
+      },
+      {
+        "axis": "C3/C4 · MCP·감각 표면",
+        "desktop_app": "단일 사용자 claude_desktop_config.json MCP + 앱 전용 Computer Use(cua_node)·브라우저·아티팩트 UI.",
+        "sovereign_cli": "레포별 .mcp.json 커밋 공유 + --strict-mcp-config / --allowedTools 세션별 도구 잠금.",
+        "local_proof": "Claude Desktop MCP=1, ChatGPT cua_node=True, browser_app=True"
+      },
+      {
+        "axis": "C6 · 실행 격리·샌드박스",
+        "desktop_app": "Cowork 격리 VM(claude-code-vm) 또는 관리 워크트리(git-worktrees.json) + 시각적 diff 승인.",
+        "sovereign_cli": "호스트 셸 환경 승계 + macOS Seatbelt(codex sandbox) / prefix_rule / claude --restricted.",
+        "local_proof": "claude-code-vm=2.1.353, managed_worktrees=2, codex bundled=0.171.0-alpha.13.2 vs host=0.172.0"
+      },
+      {
+        "axis": "C7 · 훅·헤드리스 파이프",
+        "desktop_app": "일반 채팅·Cowork에 사용자 라이프사이클 훅·stream-json 무인 파이프 미노출.",
+        "sovereign_cli": "Claude 10종 / AGY 6종 / Codex 4종 훅 + claude -p stream-json/--json-schema, codex exec.",
+        "local_proof": "Host CLIs installed=3/3"
+      }
+    ]
+  },
+  "empirical_s3_s4": {
+    "max_trace_files_per_runtime": 300,
+    "claude": {
+      "lens_files_total": 1550,
+      "lens_files_sampled": 300,
+      "project_sessions_total": 218,
+      "project_sessions_sampled": 218,
+      "interactive_sessions": 12,
+      "headless_or_subagent_sessions": 289,
+      "first_turn_tokens_median": 48947,
+      "first_turn_tokens_p90": 53959,
+      "cache_hit_pct_median": 52.3,
+      "ttft_ms_median": 1204,
+      "sampled_cost_usd": 6375.89,
+      "attachment_chars_median": {
+        "agent_listing_delta": 6790,
+        "auto_mode": 493,
+        "compact_file_reference": 217,
+        "date": 27,
+        "deferred_tools_delta": 657,
+        "edited_text_file": 389,
+        "environment": 778,
+        "hook_additional_context": 210,
+        "hook_blocking_error": 289,
+        "hook_success": 353,
+        "instructions": 10492,
+        "invoked_skills": 10978,
+        "mcp_instructions_delta": 7836,
+        "model": 128,
+        "queued_command": 321,
+        "remote_session_change": 544,
+        "session_context": 611,
+        "silent_turn_reminder": 96,
+        "skill_listing": 16581,
+        "task_status": 354,
+        "total_tokens_reminder": 49
+      },
+      "distinct_api_shapes": 127,
+      "top_tools": [
+        {
+          "name": "Bash",
+          "calls": 12465
+        },
+        {
+          "name": "Read",
+          "calls": 2085
+        },
+        {
+          "name": "Write",
+          "calls": 820
+        },
+        {
+          "name": "Edit",
+          "calls": 792
+        },
+        {
+          "name": "WebSearch",
+          "calls": 493
+        },
+        {
+          "name": "Agent",
+          "calls": 326
+        },
+        {
+          "name": "Glob",
+          "calls": 176
+        },
+        {
+          "name": "ToolSearch",
+          "calls": 172
+        },
+        {
+          "name": "Grep",
+          "calls": 152
+        },
+        {
+          "name": "WebFetch",
+          "calls": 146
+        }
+      ],
+      "top_models": [
+        {
+          "model": "claude-sonnet-5-5",
+          "sessions": 206
+        },
+        {
+          "model": "claude-haiku-5-5",
+          "sessions": 91
+        },
+        {
+          "model": "claude-opus-5-5",
+          "sessions": 3
+        },
+        {
+          "model": "claude-fable-5-2",
+          "sessions": 1
+        }
+      ]
+    },
+    "codex": {
+      "sqlite_threads_total": 2441,
+      "threads_by_source": [
+        {
+          "source": "exec",
+          "threads": 1372
+        },
+        {
+          "source": "vscode",
+          "threads": 776
+        },
+        {
+          "source": "subagent_spawn",
+          "threads": 256
+        },
+        {
+          "source": "cli",
+          "threads": 37
+        }
+      ],
+      "surface_sandbox_matrix": [
+        {
+          "source": "exec",
+          "sandbox": "managed_readonly",
+          "approval": "never",
+          "threads": 737
+        },
+        {
+          "source": "exec",
+          "sandbox": "managed_workspace_write",
+          "approval": "never",
+          "threads": 455
+        },
+        {
+          "source": "vscode",
+          "sandbox": "managed_home_write",
+          "approval": "never",
+          "threads": 378
+        },
+        {
+          "source": "vscode",
+          "sandbox": "managed_workspace_write",
+          "approval": "never",
+          "threads": 191
+        },
+        {
+          "source": "subagent_spawn",
+          "sandbox": "disabled",
+          "approval": "never",
+          "threads": 191
+        },
+        {
+          "source": "exec",
+          "sandbox": "disabled",
+          "approval": "never",
+          "threads": 178
+        },
+        {
+          "source": "vscode",
+          "sandbox": "managed_readonly",
+          "approval": "never",
+          "threads": 106
+        },
+        {
+          "source": "vscode",
+          "sandbox": "disabled",
+          "approval": "never",
+          "threads": 91
+        },
+        {
+          "source": "subagent_spawn",
+          "sandbox": "managed_workspace_write",
+          "approval": "never",
+          "threads": 65
+        },
+        {
+          "source": "cli",
+          "sandbox": "disabled",
+          "approval": "never",
+          "threads": 36
+        },
+        {
+          "source": "vscode",
+          "sandbox": "managed_workspace_write",
+          "approval": "on-request",
+          "threads": 9
+        },
+        {
+          "source": "exec",
+          "sandbox": "managed_readonly",
+          "approval": "on-request",
+          "threads": 2
+        }
+      ],
+      "protected_dot_dirs": {
+        ".agents": 1100,
+        ".codex": 1100,
+        ".git": 1100,
+        ".aws": 370
+      },
+      "spawn_edges_total": 256,
+      "spawn_edges_by_status": {
+        "closed": 4,
+        "open": 252
+      },
+      "goals_count": 6,
+      "goals_tokens_used": 8379246,
+      "session_rollouts_total": 47,
+      "session_rollouts_sampled": 47,
+      "originators": [
+        {
+          "originator": "codex_exec",
+          "sessions": 27
+        },
+        {
+          "originator": "codex-tui",
+          "sessions": 13
+        },
+        {
+          "originator": "Codex Desktop",
+          "sessions": 7
+        }
+      ],
+      "cli_versions_seen": [
+        {
+          "version": "0.172.0",
+          "sessions": 23
+        },
+        {
+          "version": "0.170.0",
+          "sessions": 14
+        },
+        {
+          "version": "0.169.0-alpha.11.1",
+          "sessions": 6
+        },
+        {
+          "version": "0.171.0",
+          "sessions": 2
+        },
+        {
+          "version": "0.173.0",
+          "sessions": 1
+        }
+      ],
+      "context_window_median": 996147,
+      "skill_budget_2pct_tokens": 19923,
+      "exposed_tools_median": 4
+    },
+    "agy": {
+      "transcripts_total": 716,
+      "transcripts_sampled": 300,
+      "planner_steps": 17359,
+      "non_planner_steps": 30200,
+      "subagent_spawns_observed": 187,
+      "workflow_runs_observed": 10,
+      "swarm_steps_observed": 0
+    },
+    "top_skills": [
+      {
+        "name": "skill-private-21",
+        "calls_total": 128,
+        "by_runtime": {
+          "codex": 128
+        },
+        "runtimes_used": [
+          "codex"
+        ],
+        "projects_or_brains": 44
+      },
+      {
+        "name": "skill-private-22",
+        "calls_total": 128,
+        "by_runtime": {
+          "codex": 128
+        },
+        "runtimes_used": [
+          "codex"
+        ],
+        "projects_or_brains": 44
+      },
+      {
+        "name": "skill-private-23",
+        "calls_total": 128,
+        "by_runtime": {
+          "codex": 128
+        },
+        "runtimes_used": [
+          "codex"
+        ],
+        "projects_or_brains": 44
+      },
+      {
+        "name": "skill-private-24",
+        "calls_total": 128,
+        "by_runtime": {
+          "codex": 128
+        },
+        "runtimes_used": [
+          "codex"
+        ],
+        "projects_or_brains": 44
+      },
+      {
+        "name": "skill-private-25",
+        "calls_total": 126,
+        "by_runtime": {
+          "codex": 126
+        },
+        "runtimes_used": [
+          "codex"
+        ],
+        "projects_or_brains": 44
+      },
+      {
+        "name": "skill-private-01",
+        "calls_total": 125,
+        "by_runtime": {
+          "claude": 11,
+          "codex": 69,
+          "agy": 45
+        },
+        "runtimes_used": [
+          "agy",
+          "claude",
+          "codex"
+        ],
+        "projects_or_brains": 50
+      },
+      {
+        "name": "skill-private-26",
+        "calls_total": 100,
+        "by_runtime": {
+          "codex": 100
+        },
+        "runtimes_used": [
+          "codex"
+        ],
+        "projects_or_brains": 37
+      },
+      {
+        "name": "reference-research",
+        "calls_total": 60,
+        "by_runtime": {
+          "claude": 5,
+          "codex": 11,
+          "agy": 44
+        },
+        "runtimes_used": [
+          "agy",
+          "claude",
+          "codex"
+        ],
+        "projects_or_brains": 34
+      },
+      {
+        "name": "image-gen",
+        "calls_total": 56,
+        "by_runtime": {
+          "claude": 2,
+          "codex": 12,
+          "agy": 42
+        },
+        "runtimes_used": [
+          "agy",
+          "claude",
+          "codex"
+        ],
+        "projects_or_brains": 19
+      },
+      {
+        "name": "skill-private-06",
+        "calls_total": 56,
+        "by_runtime": {
+          "codex": 8,
+          "agy": 48
+        },
+        "runtimes_used": [
+          "agy",
+          "codex"
+        ],
+        "projects_or_brains": 16
+      },
+      {
+        "name": "reference-bench",
+        "calls_total": 36,
+        "by_runtime": {
+          "codex": 8,
+          "agy": 28
+        },
+        "runtimes_used": [
+          "agy",
+          "codex"
+        ],
+        "projects_or_brains": 18
+      },
+      {
+        "name": "cast-collider",
+        "calls_total": 35,
+        "by_runtime": {
+          "codex": 6,
+          "agy": 29
+        },
+        "runtimes_used": [
+          "agy",
+          "codex"
+        ],
+        "projects_or_brains": 11
+      },
+      {
+        "name": "skill-private-03",
+        "calls_total": 34,
+        "by_runtime": {
+          "codex": 8,
+          "agy": 26
+        },
+        "runtimes_used": [
+          "agy",
+          "codex"
+        ],
+        "projects_or_brains": 11
+      },
+      {
+        "name": "skill-private-07",
+        "calls_total": 34,
+        "by_runtime": {
+          "codex": 8,
+          "agy": 26
+        },
+        "runtimes_used": [
+          "agy",
+          "codex"
+        ],
+        "projects_or_brains": 12
+      },
+      {
+        "name": "year-in-review",
+        "calls_total": 33,
+        "by_runtime": {
+          "agy": 33
+        },
+        "runtimes_used": [
+          "agy"
+        ],
+        "projects_or_brains": 10
+      },
+      {
+        "name": "llm-assemble",
+        "calls_total": 30,
+        "by_runtime": {
+          "codex": 1,
+          "agy": 29
+        },
+        "runtimes_used": [
+          "agy",
+          "codex"
+        ],
+        "projects_or_brains": 10
+      },
+      {
+        "name": "divide-and-conquer",
+        "calls_total": 23,
+        "by_runtime": {
+          "claude": 5,
+          "agy": 18
+        },
+        "runtimes_used": [
+          "agy",
+          "claude"
+        ],
+        "projects_or_brains": 13
+      },
+      {
+        "name": "ontologize",
+        "calls_total": 23,
+        "by_runtime": {
+          "codex": 8,
+          "agy": 15
+        },
+        "runtimes_used": [
+          "agy",
+          "codex"
+        ],
+        "projects_or_brains": 10
+      },
+      {
+        "name": "skill-private-02",
+        "calls_total": 21,
+        "by_runtime": {
+          "codex": 8,
+          "agy": 13
+        },
+        "runtimes_used": [
+          "agy",
+          "codex"
+        ],
+        "projects_or_brains": 14
+      },
+      {
+        "name": "skill-private-05",
+        "calls_total": 21,
+        "by_runtime": {
+          "agy": 21
+        },
+        "runtimes_used": [
+          "agy"
+        ],
+        "projects_or_brains": 4
+      },
+      {
+        "name": "astra-team",
+        "calls_total": 20,
+        "by_runtime": {
+          "codex": 8,
+          "agy": 12
+        },
+        "runtimes_used": [
+          "agy",
+          "codex"
+        ],
+        "projects_or_brains": 12
+      },
+      {
+        "name": "skill-private-04",
+        "calls_total": 20,
+        "by_runtime": {
+          "agy": 20
+        },
+        "runtimes_used": [
+          "agy"
+        ],
+        "projects_or_brains": 4
+      },
+      {
+        "name": "skill-private-27",
+        "calls_total": 18,
+        "by_runtime": {
+          "codex": 18
+        },
+        "runtimes_used": [
+          "codex"
+        ],
+        "projects_or_brains": 8
+      },
+      {
+        "name": "hyper-goal",
+        "calls_total": 18,
+        "by_runtime": {
+          "agy": 18
+        },
+        "runtimes_used": [
+          "agy"
+        ],
+        "projects_or_brains": 2
+      },
+      {
+        "name": "skill-private-28",
+        "calls_total": 18,
+        "by_runtime": {
+          "codex": 18
+        },
+        "runtimes_used": [
+          "codex"
+        ],
+        "projects_or_brains": 8
+      }
+    ],
+    "top_mcps": [
+      {
+        "name": "pencil",
+        "calls_total": 85,
+        "by_runtime": {
+          "claude": 85
+        },
+        "runtimes_used": [
+          "claude"
+        ],
+        "projects_or_brains": 1
+      },
+      {
+        "name": "mcp-local-08",
+        "calls_total": 62,
+        "by_runtime": {
+          "claude": 62
+        },
+        "runtimes_used": [
+          "claude"
+        ],
+        "projects_or_brains": 3
+      },
+      {
+        "name": "mcp-local-09",
+        "calls_total": 57,
+        "by_runtime": {
+          "claude": 57
+        },
+        "runtimes_used": [
+          "claude"
+        ],
+        "projects_or_brains": 2
+      },
+      {
+        "name": "mcp-local-10",
+        "calls_total": 50,
+        "by_runtime": {
+          "claude": 50
+        },
+        "runtimes_used": [
+          "claude"
+        ],
+        "projects_or_brains": 13
+      },
+      {
+        "name": "mcp-local-11",
+        "calls_total": 33,
+        "by_runtime": {
+          "claude": 33
+        },
+        "runtimes_used": [
+          "claude"
+        ],
+        "projects_or_brains": 2
+      },
+      {
+        "name": "mcp-local-12",
+        "calls_total": 20,
+        "by_runtime": {
+          "claude": 20
+        },
+        "runtimes_used": [
+          "claude"
+        ],
+        "projects_or_brains": 9
+      },
+      {
+        "name": "mcp-local-13",
+        "calls_total": 16,
+        "by_runtime": {
+          "claude": 16
+        },
+        "runtimes_used": [
+          "claude"
+        ],
+        "projects_or_brains": 2
+      },
+      {
+        "name": "mcp-local-14",
+        "calls_total": 12,
+        "by_runtime": {
+          "claude": 12
+        },
+        "runtimes_used": [
+          "claude"
+        ],
+        "projects_or_brains": 4
+      },
+      {
+        "name": "mcp-local-15",
+        "calls_total": 12,
+        "by_runtime": {
+          "claude": 12
+        },
+        "runtimes_used": [
+          "claude"
+        ],
+        "projects_or_brains": 1
+      },
+      {
+        "name": "mcp-local-16",
+        "calls_total": 2,
+        "by_runtime": {
+          "claude": 2
+        },
+        "runtimes_used": [
+          "claude"
+        ],
+        "projects_or_brains": 1
+      },
+      {
+        "name": "mcp-local-17",
+        "calls_total": 2,
+        "by_runtime": {
+          "claude": 2
+        },
+        "runtimes_used": [
+          "claude"
+        ],
+        "projects_or_brains": 1
+      }
+    ]
+  },
+  "epistemic_funnel": {
+    "stages": [
+      {
+        "id": "S1",
+        "label": "Declared (디스크 선언)",
+        "count": 132,
+        "pct_of_declared": 100.0,
+        "inline_tokens": 61430
+      },
+      {
+        "id": "S2",
+        "label": "Applied (세션 조립)",
+        "count": 120,
+        "pct_of_declared": 90.9,
+        "inline_tokens": 61430
+      },
+      {
+        "id": "S3",
+        "label": "Exposed (컨텍스트 노출)",
+        "count": 82,
+        "pct_of_declared": 62.1,
+        "inline_tokens": 60525
+      },
+      {
+        "id": "S4",
+        "label": "Used (실전 호출 검증)",
+        "count": 58,
+        "pct_of_declared": 43.9,
+        "inline_tokens": 4259
+      }
+    ],
+    "by_runtime": {
+      "claude": {
+        "S1": 51,
+        "S2": 40,
+        "S3": 16,
+        "S4": 12
+      },
+      "codex": {
+        "S1": 17,
+        "S2": 17,
+        "S3": 7,
+        "S4": 5
+      },
+      "agy": {
+        "S1": 36,
+        "S2": 36,
+        "S3": 34,
+        "S4": 16
+      },
+      "shared": {
+        "S1": 25,
+        "S2": 25,
+        "S3": 24,
+        "S4": 24
+      }
+    },
+    "diet_summary": {
+      "common": 29,
+      "narrow": 5,
+      "unused_observed": 21,
+      "stubbed": 0,
+      "unused_reclaimable_inline_tokens": 903
+    },
+    "diet_table": [
+      {
+        "category": "skill",
+        "name": "skill-private-01",
+        "runtimes_declared": [
+          "shared",
+          "claude"
+        ],
+        "runtimes_used": [
+          "agy",
+          "claude",
+          "codex"
+        ],
+        "calls_total": 125,
+        "projects_or_brains": 50,
+        "inline_tokens": 174,
+        "has_harnist_stub": false,
+        "diet_verdict": "common"
+      },
+      {
+        "category": "mcp",
+        "name": "pencil",
+        "runtimes_declared": [
+          "agy",
+          "claude_desktop",
+          "codex"
+        ],
+        "runtimes_used": [
+          "claude"
+        ],
+        "calls_total": 85,
+        "projects_or_brains": 1,
+        "inline_tokens": 168,
+        "has_harnist_stub": false,
+        "diet_verdict": "common"
+      },
+      {
+        "category": "skill",
+        "name": "reference-research",
+        "runtimes_declared": [
+          "shared",
+          "claude"
+        ],
+        "runtimes_used": [
+          "agy",
+          "claude",
+          "codex"
+        ],
+        "calls_total": 60,
+        "projects_or_brains": 34,
+        "inline_tokens": 404,
+        "has_harnist_stub": false,
+        "diet_verdict": "common"
+      },
+      {
+        "category": "skill",
+        "name": "image-gen",
+        "runtimes_declared": [
+          "shared",
+          "claude"
+        ],
+        "runtimes_used": [
+          "agy",
+          "claude",
+          "codex"
+        ],
+        "calls_total": 56,
+        "projects_or_brains": 19,
+        "inline_tokens": 12,
+        "has_harnist_stub": true,
+        "diet_verdict": "common"
+      },
+      {
+        "category": "skill",
+        "name": "skill-private-06",
+        "runtimes_declared": [
+          "shared",
+          "claude"
+        ],
+        "runtimes_used": [
+          "agy",
+          "codex"
+        ],
+        "calls_total": 56,
+        "projects_or_brains": 16,
+        "inline_tokens": 253,
+        "has_harnist_stub": true,
+        "diet_verdict": "common"
+      },
+      {
+        "category": "skill",
+        "name": "reference-bench",
+        "runtimes_declared": [
+          "shared",
+          "claude"
+        ],
+        "runtimes_used": [
+          "agy",
+          "codex"
+        ],
+        "calls_total": 36,
+        "projects_or_brains": 18,
+        "inline_tokens": 224,
+        "has_harnist_stub": false,
+        "diet_verdict": "common"
+      },
+      {
+        "category": "skill",
+        "name": "cast-collider",
+        "runtimes_declared": [
+          "shared",
+          "claude"
+        ],
+        "runtimes_used": [
+          "agy",
+          "codex"
+        ],
+        "calls_total": 35,
+        "projects_or_brains": 11,
+        "inline_tokens": 24,
+        "has_harnist_stub": false,
+        "diet_verdict": "common"
+      },
+      {
+        "category": "skill",
+        "name": "skill-private-03",
+        "runtimes_declared": [
+          "shared",
+          "claude"
+        ],
+        "runtimes_used": [
+          "agy",
+          "codex"
+        ],
+        "calls_total": 34,
+        "projects_or_brains": 11,
+        "inline_tokens": 126,
+        "has_harnist_stub": true,
+        "diet_verdict": "common"
+      },
+      {
+        "category": "skill",
+        "name": "skill-private-07",
+        "runtimes_declared": [
+          "shared",
+          "claude"
+        ],
+        "runtimes_used": [
+          "agy",
+          "codex"
+        ],
+        "calls_total": 34,
+        "projects_or_brains": 12,
+        "inline_tokens": 182,
+        "has_harnist_stub": true,
+        "diet_verdict": "common"
+      },
+      {
+        "category": "skill",
+        "name": "year-in-review",
+        "runtimes_declared": [
+          "shared",
+          "claude"
+        ],
+        "runtimes_used": [
+          "agy"
+        ],
+        "calls_total": 33,
+        "projects_or_brains": 10,
+        "inline_tokens": 24,
+        "has_harnist_stub": false,
+        "diet_verdict": "common"
+      },
+      {
+        "category": "skill",
+        "name": "llm-assemble",
+        "runtimes_declared": [
+          "shared",
+          "claude",
+          "agy"
+        ],
+        "runtimes_used": [
+          "agy",
+          "codex"
+        ],
+        "calls_total": 30,
+        "projects_or_brains": 10,
+        "inline_tokens": 36,
+        "has_harnist_stub": false,
+        "diet_verdict": "common"
+      },
+      {
+        "category": "skill",
+        "name": "divide-and-conquer",
+        "runtimes_declared": [
+          "shared",
+          "claude"
+        ],
+        "runtimes_used": [
+          "agy",
+          "claude"
+        ],
+        "calls_total": 23,
+        "projects_or_brains": 13,
+        "inline_tokens": 322,
+        "has_harnist_stub": false,
+        "diet_verdict": "common"
+      },
+      {
+        "category": "skill",
+        "name": "ontologize",
+        "runtimes_declared": [
+          "shared",
+          "claude"
+        ],
+        "runtimes_used": [
+          "agy",
+          "codex"
+        ],
+        "calls_total": 23,
+        "projects_or_brains": 10,
+        "inline_tokens": 49,
+        "has_harnist_stub": true,
+        "diet_verdict": "common"
+      },
+      {
+        "category": "skill",
+        "name": "skill-private-02",
+        "runtimes_declared": [
+          "shared",
+          "claude"
+        ],
+        "runtimes_used": [
+          "agy",
+          "codex"
+        ],
+        "calls_total": 21,
+        "projects_or_brains": 14,
+        "inline_tokens": 12,
+        "has_harnist_stub": true,
+        "diet_verdict": "common"
+      },
+      {
+        "category": "skill",
+        "name": "skill-private-05",
+        "runtimes_declared": [
+          "shared"
+        ],
+        "runtimes_used": [
+          "agy"
+        ],
+        "calls_total": 21,
+        "projects_or_brains": 4,
+        "inline_tokens": 216,
+        "has_harnist_stub": false,
+        "diet_verdict": "common"
+      },
+      {
+        "category": "skill",
+        "name": "astra-team",
+        "runtimes_declared": [
+          "shared",
+          "claude"
+        ],
+        "runtimes_used": [
+          "agy",
+          "codex"
+        ],
+        "calls_total": 20,
+        "projects_or_brains": 12,
+        "inline_tokens": 103,
+        "has_harnist_stub": true,
+        "diet_verdict": "common"
+      },
+      {
+        "category": "skill",
+        "name": "skill-private-04",
+        "runtimes_declared": [
+          "shared"
+        ],
+        "runtimes_used": [
+          "agy"
+        ],
+        "calls_total": 20,
+        "projects_or_brains": 4,
+        "inline_tokens": 198,
+        "has_harnist_stub": false,
+        "diet_verdict": "common"
+      },
+      {
+        "category": "skill",
+        "name": "hyper-goal",
+        "runtimes_declared": [
+          "shared",
+          "claude",
+          "agy"
+        ],
+        "runtimes_used": [
+          "agy"
+        ],
+        "calls_total": 18,
+        "projects_or_brains": 2,
+        "inline_tokens": 36,
+        "has_harnist_stub": false,
+        "diet_verdict": "common"
+      },
+      {
+        "category": "skill",
+        "name": "critic_loop_research",
+        "runtimes_declared": [
+          "shared",
+          "claude"
+        ],
+        "runtimes_used": [
+          "agy",
+          "claude",
+          "codex"
+        ],
+        "calls_total": 17,
+        "projects_or_brains": 15,
+        "inline_tokens": 720,
+        "has_harnist_stub": false,
+        "diet_verdict": "common"
+      },
+      {
+        "category": "skill",
+        "name": "maestro",
+        "runtimes_declared": [
+          "shared",
+          "claude"
+        ],
+        "runtimes_used": [
+          "agy",
+          "codex"
+        ],
+        "calls_total": 17,
+        "projects_or_brains": 12,
+        "inline_tokens": 172,
+        "has_harnist_stub": true,
+        "diet_verdict": "common"
+      },
+      {
+        "category": "skill",
+        "name": "papercraft",
+        "runtimes_declared": [
+          "shared",
+          "claude"
+        ],
+        "runtimes_used": [
+          "agy"
+        ],
+        "calls_total": 16,
+        "projects_or_brains": 6,
+        "inline_tokens": 24,
+        "has_harnist_stub": false,
+        "diet_verdict": "common"
+      },
+      {
+        "category": "skill",
+        "name": "skill-private-08",
+        "runtimes_declared": [
+          "shared",
+          "claude"
+        ],
+        "runtimes_used": [
+          "agy",
+          "codex"
+        ],
+        "calls_total": 16,
+        "projects_or_brains": 13,
+        "inline_tokens": 136,
+        "has_harnist_stub": true,
+        "diet_verdict": "common"
+      },
+      {
+        "category": "skill",
+        "name": "middle-out",
+        "runtimes_declared": [
+          "shared",
+          "claude"
+        ],
+        "runtimes_used": [
+          "agy"
+        ],
+        "calls_total": 13,
+        "projects_or_brains": 4,
+        "inline_tokens": 24,
+        "has_harnist_stub": false,
+        "diet_verdict": "common"
+      },
+      {
+        "category": "skill",
+        "name": "revenue-fit",
+        "runtimes_declared": [
+          "shared",
+          "claude"
+        ],
+        "runtimes_used": [
+          "agy",
+          "claude",
+          "codex"
+        ],
+        "calls_total": 13,
+        "projects_or_brains": 12,
+        "inline_tokens": 210,
+        "has_harnist_stub": true,
+        "diet_verdict": "common"
+      },
+      {
+        "category": "skill",
+        "name": "agent-foundry",
+        "runtimes_declared": [
+          "agy"
+        ],
+        "runtimes_used": [
+          "agy"
+        ],
+        "calls_total": 12,
+        "projects_or_brains": 4,
+        "inline_tokens": 12,
+        "has_harnist_stub": false,
+        "diet_verdict": "common"
+      },
+      {
+        "category": "skill",
+        "name": "agy-customizations",
+        "runtimes_declared": [
+          "agy"
+        ],
+        "runtimes_used": [
+          "agy"
+        ],
+        "calls_total": 11,
+        "projects_or_brains": 9,
+        "inline_tokens": 12,
+        "has_harnist_stub": false,
+        "diet_verdict": "common"
+      },
+      {
+        "category": "skill",
+        "name": "ontologize-mind",
+        "runtimes_declared": [
+          "shared",
+          "claude"
+        ],
+        "runtimes_used": [
+          "agy",
+          "codex"
+        ],
+        "calls_total": 11,
+        "projects_or_brains": 9,
+        "inline_tokens": 40,
+        "has_harnist_stub": true,
+        "diet_verdict": "common"
+      },
+      {
+        "category": "skill",
+        "name": "foundry-doctor",
+        "runtimes_declared": [
+          "agy"
+        ],
+        "runtimes_used": [
+          "agy"
+        ],
+        "calls_total": 7,
+        "projects_or_brains": 2,
+        "inline_tokens": 24,
+        "has_harnist_stub": false,
+        "diet_verdict": "common"
+      },
+      {
+        "category": "skill",
+        "name": "conversations",
+        "runtimes_declared": [
+          "agy"
+        ],
+        "runtimes_used": [
+          "agy"
+        ],
+        "calls_total": 3,
+        "projects_or_brains": 3,
+        "inline_tokens": 12,
+        "has_harnist_stub": false,
+        "diet_verdict": "common"
+      },
+      {
+        "category": "skill",
+        "name": "agent-doctor",
+        "runtimes_declared": [
+          "agy"
+        ],
+        "runtimes_used": [
+          "agy"
+        ],
+        "calls_total": 3,
+        "projects_or_brains": 2,
+        "inline_tokens": 12,
+        "has_harnist_stub": false,
+        "diet_verdict": "narrow"
+      },
+      {
+        "category": "skill",
+        "name": "skill-private-10",
+        "runtimes_declared": [
+          "agy"
+        ],
+        "runtimes_used": [
+          "agy"
+        ],
+        "calls_total": 1,
+        "projects_or_brains": 1,
+        "inline_tokens": 12,
+        "has_harnist_stub": false,
+        "diet_verdict": "narrow"
+      },
+      {
+        "category": "skill",
+        "name": "skill-private-11",
+        "runtimes_declared": [
+          "agy"
+        ],
+        "runtimes_used": [
+          "agy"
+        ],
+        "calls_total": 1,
+        "projects_or_brains": 1,
+        "inline_tokens": 85,
+        "has_harnist_stub": false,
+        "diet_verdict": "narrow"
+      },
+      {
+        "category": "skill",
+        "name": "skill-private-17",
+        "runtimes_declared": [
+          "agy"
+        ],
+        "runtimes_used": [
+          "agy"
+        ],
+        "calls_total": 1,
+        "projects_or_brains": 1,
+        "inline_tokens": 189,
+        "has_harnist_stub": false,
+        "diet_verdict": "narrow"
+      },
+      {
+        "category": "skill",
+        "name": "run-workflow",
+        "runtimes_declared": [
+          "agy"
+        ],
+        "runtimes_used": [
+          "agy"
+        ],
+        "calls_total": 1,
+        "projects_or_brains": 1,
+        "inline_tokens": 12,
+        "has_harnist_stub": false,
+        "diet_verdict": "narrow"
+      },
+      {
+        "category": "skill",
+        "name": "antigravity-guide",
+        "runtimes_declared": [
+          "agy"
+        ],
+        "runtimes_used": [],
+        "calls_total": 0,
+        "projects_or_brains": 0,
+        "inline_tokens": 12,
+        "has_harnist_stub": false,
+        "diet_verdict": "unused_observed"
+      },
+      {
+        "category": "skill",
+        "name": "skill-private-09",
+        "runtimes_declared": [
+          "agy"
+        ],
+        "runtimes_used": [],
+        "calls_total": 0,
+        "projects_or_brains": 0,
+        "inline_tokens": 118,
+        "has_harnist_stub": false,
+        "diet_verdict": "unused_observed"
+      },
+      {
+        "category": "mcp",
+        "name": "mcp-local-03",
+        "runtimes_declared": [
+          "codex"
+        ],
+        "runtimes_used": [],
+        "calls_total": 0,
+        "projects_or_brains": 0,
+        "inline_tokens": 40,
+        "has_harnist_stub": false,
+        "diet_verdict": "unused_observed"
+      },
+      {
+        "category": "mcp",
+        "name": "mcp-local-04",
+        "runtimes_declared": [
+          "codex"
+        ],
+        "runtimes_used": [],
+        "calls_total": 0,
+        "projects_or_brains": 0,
+        "inline_tokens": 40,
+        "has_harnist_stub": false,
+        "diet_verdict": "unused_observed"
+      },
+      {
+        "category": "mcp",
+        "name": "mcp-local-01",
+        "runtimes_declared": [
+          "agy"
+        ],
+        "runtimes_used": [],
+        "calls_total": 0,
+        "projects_or_brains": 0,
+        "inline_tokens": 40,
+        "has_harnist_stub": false,
+        "diet_verdict": "unused_observed"
+      },
+      {
+        "category": "mcp",
+        "name": "mcp-local-05",
+        "runtimes_declared": [
+          "codex"
+        ],
+        "runtimes_used": [],
+        "calls_total": 0,
+        "projects_or_brains": 0,
+        "inline_tokens": 40,
+        "has_harnist_stub": false,
+        "diet_verdict": "unused_observed"
+      },
+      {
+        "category": "mcp",
+        "name": "mcp-local-02",
+        "runtimes_declared": [
+          "shared"
+        ],
+        "runtimes_used": [],
+        "calls_total": 0,
+        "projects_or_brains": 0,
+        "inline_tokens": 40,
+        "has_harnist_stub": false,
+        "diet_verdict": "unused_observed"
+      },
+      {
+        "category": "mcp",
+        "name": "mcp-local-06",
+        "runtimes_declared": [
+          "codex"
+        ],
+        "runtimes_used": [],
+        "calls_total": 0,
+        "projects_or_brains": 0,
+        "inline_tokens": 40,
+        "has_harnist_stub": false,
+        "diet_verdict": "unused_observed"
+      },
+      {
+        "category": "skill",
+        "name": "skill-private-12",
+        "runtimes_declared": [
+          "agy"
+        ],
+        "runtimes_used": [],
+        "calls_total": 0,
+        "projects_or_brains": 0,
+        "inline_tokens": 12,
+        "has_harnist_stub": false,
+        "diet_verdict": "unused_observed"
+      },
+      {
+        "category": "skill",
+        "name": "skill-private-13",
+        "runtimes_declared": [
+          "agy"
+        ],
+        "runtimes_used": [],
+        "calls_total": 0,
+        "projects_or_brains": 0,
+        "inline_tokens": 25,
+        "has_harnist_stub": false,
+        "diet_verdict": "unused_observed"
+      },
+      {
+        "category": "skill",
+        "name": "skill-private-14",
+        "runtimes_declared": [
+          "agy"
+        ],
+        "runtimes_used": [],
+        "calls_total": 0,
+        "projects_or_brains": 0,
+        "inline_tokens": 126,
+        "has_harnist_stub": false,
+        "diet_verdict": "unused_observed"
+      },
+      {
+        "category": "skill",
+        "name": "skill-private-15",
+        "runtimes_declared": [
+          "agy"
+        ],
+        "runtimes_used": [],
+        "calls_total": 0,
+        "projects_or_brains": 0,
+        "inline_tokens": 64,
+        "has_harnist_stub": false,
+        "diet_verdict": "unused_observed"
+      },
+      {
+        "category": "mcp",
+        "name": "node_repl",
+        "runtimes_declared": [
+          "codex"
+        ],
+        "runtimes_used": [],
+        "calls_total": 0,
+        "projects_or_brains": 0,
+        "inline_tokens": 40,
+        "has_harnist_stub": false,
+        "diet_verdict": "unused_observed"
+      },
+      {
+        "category": "mcp",
+        "name": "mcp-local-07",
+        "runtimes_declared": [
+          "codex"
+        ],
+        "runtimes_used": [],
+        "calls_total": 0,
+        "projects_or_brains": 0,
+        "inline_tokens": 40,
+        "has_harnist_stub": false,
+        "diet_verdict": "unused_observed"
+      },
+      {
+        "category": "skill",
+        "name": "skill-private-16",
+        "runtimes_declared": [
+          "agy"
+        ],
+        "runtimes_used": [],
+        "calls_total": 0,
+        "projects_or_brains": 0,
+        "inline_tokens": 48,
+        "has_harnist_stub": false,
+        "diet_verdict": "unused_observed"
+      },
+      {
+        "category": "skill",
+        "name": "swarm",
+        "runtimes_declared": [
+          "agy"
+        ],
+        "runtimes_used": [],
+        "calls_total": 0,
+        "projects_or_brains": 0,
+        "inline_tokens": 36,
+        "has_harnist_stub": false,
+        "diet_verdict": "unused_observed"
+      },
+      {
+        "category": "skill",
+        "name": "swarm_monitor",
+        "runtimes_declared": [
+          "agy"
+        ],
+        "runtimes_used": [],
+        "calls_total": 0,
+        "projects_or_brains": 0,
+        "inline_tokens": 12,
+        "has_harnist_stub": false,
+        "diet_verdict": "unused_observed"
+      },
+      {
+        "category": "skill",
+        "name": "skill-private-18",
+        "runtimes_declared": [
+          "agy"
+        ],
+        "runtimes_used": [],
+        "calls_total": 0,
+        "projects_or_brains": 0,
+        "inline_tokens": 12,
+        "has_harnist_stub": false,
+        "diet_verdict": "unused_observed"
+      },
+      {
+        "category": "skill",
+        "name": "swarm_pane",
+        "runtimes_declared": [
+          "agy"
+        ],
+        "runtimes_used": [],
+        "calls_total": 0,
+        "projects_or_brains": 0,
+        "inline_tokens": 12,
+        "has_harnist_stub": false,
+        "diet_verdict": "unused_observed"
+      },
+      {
+        "category": "skill",
+        "name": "skill-private-19",
+        "runtimes_declared": [
+          "agy"
+        ],
+        "runtimes_used": [],
+        "calls_total": 0,
+        "projects_or_brains": 0,
+        "inline_tokens": 12,
+        "has_harnist_stub": false,
+        "diet_verdict": "unused_observed"
+      },
+      {
+        "category": "skill",
+        "name": "skill-private-20",
+        "runtimes_declared": [
+          "agy"
+        ],
+        "runtimes_used": [],
+        "calls_total": 0,
+        "projects_or_brains": 0,
+        "inline_tokens": 94,
+        "has_harnist_stub": false,
+        "diet_verdict": "unused_observed"
+      }
+    ]
+  },
   "corpus_axes": {
     "C1": {
       "count": 3,
-      "total_bytes": 66000,
-      "potential_tokens": 19412,
-      "inline_tokens": 19412
+      "total_bytes": 166308,
+      "potential_tokens": 48914,
+      "inline_tokens": 48914
     },
     "C2": {
       "count": 6,
@@ -730,8 +2459,8 @@
     },
     "C5": {
       "count": 7,
-      "total_bytes": 104984260,
-      "potential_tokens": 30877724,
+      "total_bytes": 105030904,
+      "potential_tokens": 30891443,
       "inline_tokens": 0
     },
     "C6": {
@@ -754,13 +2483,18 @@
       "runtime": "claude",
       "scope": "vendor",
       "kind": "vendor_core",
-      "name": "Claude Code Base Prompt + Snapshot Policy",
+      "name": "Claude Code Base Prefix (lens median across 300 traces)",
       "path_display": "(runtime-internal)",
-      "bytes": 22000,
-      "est_tokens": 6471,
-      "inline_tokens": 6471,
+      "bytes": 122308,
+      "est_tokens": 35973,
+      "inline_tokens": 35973,
       "loading_mode": "always_on",
-      "epistemic_state": "S3"
+      "epistemic_state": "S3",
+      "evidence_tier": "empirical_observed",
+      "meta": {
+        "lens_first_turn_median": 48947,
+        "cache_hit_pct": 52.3
+      }
     },
     {
       "id": "art-0002",
@@ -768,13 +2502,17 @@
       "runtime": "agy",
       "scope": "vendor",
       "kind": "vendor_core",
-      "name": "Antigravity Core + Plan/Execute Protocol",
+      "name": "Antigravity Core + Plan/Execute (716 brains)",
       "path_display": "(runtime-internal)",
       "bytes": 26000,
       "est_tokens": 7647,
       "inline_tokens": 7647,
       "loading_mode": "always_on",
-      "epistemic_state": "S3"
+      "epistemic_state": "S3",
+      "evidence_tier": "heuristic_fallback",
+      "meta": {
+        "transcripts_total": 716
+      }
     },
     {
       "id": "art-0003",
@@ -782,13 +2520,18 @@
       "runtime": "codex",
       "scope": "vendor",
       "kind": "vendor_core",
-      "name": "Codex CLI Core + Feature Flag Matrix",
+      "name": "Codex CLI Core (2441 threads, 4 tools/turn)",
       "path_display": "(runtime-internal)",
       "bytes": 18000,
       "est_tokens": 5294,
       "inline_tokens": 5294,
       "loading_mode": "always_on",
-      "epistemic_state": "S3"
+      "epistemic_state": "S3",
+      "evidence_tier": "empirical_observed",
+      "meta": {
+        "context_window_median": 996147,
+        "exposed_tools_median": 4
+      }
     },
     {
       "id": "art-0004",
@@ -803,6 +2546,7 @@
       "inline_tokens": 2372,
       "loading_mode": "always_on",
       "epistemic_state": "S3",
+      "evidence_tier": "static_derived",
       "meta": {
         "exceeds_24kb_cap": false
       }
@@ -820,6 +2564,7 @@
       "inline_tokens": 1485,
       "loading_mode": "always_on",
       "epistemic_state": "S3",
+      "evidence_tier": "static_derived",
       "meta": {
         "exceeds_24kb_cap": false
       }
@@ -837,6 +2582,7 @@
       "inline_tokens": 1485,
       "loading_mode": "always_on",
       "epistemic_state": "S3",
+      "evidence_tier": "static_derived",
       "meta": {
         "exceeds_24kb_cap": false
       }
@@ -854,6 +2600,7 @@
       "inline_tokens": 87,
       "loading_mode": "always_on",
       "epistemic_state": "S3",
+      "evidence_tier": "static_derived",
       "meta": {
         "exceeds_24kb_cap": false
       }
@@ -871,6 +2618,7 @@
       "inline_tokens": 1011,
       "loading_mode": "always_on",
       "epistemic_state": "S3",
+      "evidence_tier": "static_derived",
       "meta": {
         "exceeds_24kb_cap": false
       }
@@ -888,6 +2636,7 @@
       "inline_tokens": 329,
       "loading_mode": "always_on",
       "epistemic_state": "S3",
+      "evidence_tier": "static_derived",
       "meta": {
         "exceeds_24kb_cap": false
       }
@@ -904,12 +2653,23 @@
       "est_tokens": 391,
       "inline_tokens": 87,
       "loading_mode": "progressive",
-      "epistemic_state": "S2",
+      "epistemic_state": "S4",
+      "evidence_tier": "empirical_observed",
       "meta": {
         "priority_rank": 2,
         "sha256": "28723f6a65c2bc4e",
         "is_stub": false,
-        "stub_valid": null
+        "stub_valid": null,
+        "s4_usage": {
+          "calls_total": 125,
+          "runtimes_used": [
+            "agy",
+            "claude",
+            "codex"
+          ],
+          "projects_or_brains": 50,
+          "diet_verdict": "common"
+        }
       }
     },
     {
@@ -924,12 +2684,22 @@
       "est_tokens": 1555,
       "inline_tokens": 103,
       "loading_mode": "progressive",
-      "epistemic_state": "S2",
+      "epistemic_state": "S4",
+      "evidence_tier": "empirical_observed",
       "meta": {
         "priority_rank": 2,
         "sha256": "c54f39d1b7714b5e",
         "is_stub": false,
-        "stub_valid": null
+        "stub_valid": null,
+        "s4_usage": {
+          "calls_total": 20,
+          "runtimes_used": [
+            "agy",
+            "codex"
+          ],
+          "projects_or_brains": 12,
+          "diet_verdict": "common"
+        }
       }
     },
     {
@@ -944,12 +2714,22 @@
       "est_tokens": 2092,
       "inline_tokens": 12,
       "loading_mode": "progressive",
-      "epistemic_state": "S2",
+      "epistemic_state": "S4",
+      "evidence_tier": "empirical_observed",
       "meta": {
         "priority_rank": 2,
         "sha256": "f779c4862bf24096",
         "is_stub": false,
-        "stub_valid": null
+        "stub_valid": null,
+        "s4_usage": {
+          "calls_total": 35,
+          "runtimes_used": [
+            "agy",
+            "codex"
+          ],
+          "projects_or_brains": 11,
+          "diet_verdict": "common"
+        }
       }
     },
     {
@@ -964,12 +2744,23 @@
       "est_tokens": 6796,
       "inline_tokens": 360,
       "loading_mode": "progressive",
-      "epistemic_state": "S2",
+      "epistemic_state": "S4",
+      "evidence_tier": "empirical_observed",
       "meta": {
         "priority_rank": 2,
         "sha256": "67c0b1d6418b080a",
         "is_stub": false,
-        "stub_valid": null
+        "stub_valid": null,
+        "s4_usage": {
+          "calls_total": 17,
+          "runtimes_used": [
+            "agy",
+            "claude",
+            "codex"
+          ],
+          "projects_or_brains": 15,
+          "diet_verdict": "common"
+        }
       }
     },
     {
@@ -984,12 +2775,22 @@
       "est_tokens": 3076,
       "inline_tokens": 161,
       "loading_mode": "progressive",
-      "epistemic_state": "S2",
+      "epistemic_state": "S4",
+      "evidence_tier": "empirical_observed",
       "meta": {
         "priority_rank": 2,
         "sha256": "9b85cb54f923ef2c",
         "is_stub": false,
-        "stub_valid": null
+        "stub_valid": null,
+        "s4_usage": {
+          "calls_total": 23,
+          "runtimes_used": [
+            "agy",
+            "claude"
+          ],
+          "projects_or_brains": 13,
+          "diet_verdict": "common"
+        }
       }
     },
     {
@@ -1004,12 +2805,22 @@
       "est_tokens": 4627,
       "inline_tokens": 12,
       "loading_mode": "progressive",
-      "epistemic_state": "S2",
+      "epistemic_state": "S4",
+      "evidence_tier": "empirical_observed",
       "meta": {
         "priority_rank": 2,
         "sha256": "8d490075865c6635",
         "is_stub": false,
-        "stub_valid": null
+        "stub_valid": null,
+        "s4_usage": {
+          "calls_total": 21,
+          "runtimes_used": [
+            "agy",
+            "codex"
+          ],
+          "projects_or_brains": 14,
+          "diet_verdict": "common"
+        }
       }
     },
     {
@@ -1024,12 +2835,21 @@
       "est_tokens": 2141,
       "inline_tokens": 12,
       "loading_mode": "progressive",
-      "epistemic_state": "S2",
+      "epistemic_state": "S4",
+      "evidence_tier": "empirical_observed",
       "meta": {
         "priority_rank": 2,
         "sha256": "8a60eb8d3ae26277",
         "is_stub": false,
-        "stub_valid": null
+        "stub_valid": null,
+        "s4_usage": {
+          "calls_total": 18,
+          "runtimes_used": [
+            "agy"
+          ],
+          "projects_or_brains": 2,
+          "diet_verdict": "common"
+        }
       }
     },
     {
@@ -1044,12 +2864,23 @@
       "est_tokens": 4626,
       "inline_tokens": 12,
       "loading_mode": "progressive",
-      "epistemic_state": "S2",
+      "epistemic_state": "S4",
+      "evidence_tier": "empirical_observed",
       "meta": {
         "priority_rank": 2,
         "sha256": "83f3f2221ea03d30",
         "is_stub": false,
-        "stub_valid": null
+        "stub_valid": null,
+        "s4_usage": {
+          "calls_total": 56,
+          "runtimes_used": [
+            "agy",
+            "claude",
+            "codex"
+          ],
+          "projects_or_brains": 19,
+          "diet_verdict": "common"
+        }
       }
     },
     {
@@ -1064,12 +2895,22 @@
       "est_tokens": 3240,
       "inline_tokens": 12,
       "loading_mode": "progressive",
-      "epistemic_state": "S2",
+      "epistemic_state": "S4",
+      "evidence_tier": "empirical_observed",
       "meta": {
         "priority_rank": 2,
         "sha256": "f3b1976ed5627200",
         "is_stub": false,
-        "stub_valid": null
+        "stub_valid": null,
+        "s4_usage": {
+          "calls_total": 30,
+          "runtimes_used": [
+            "agy",
+            "codex"
+          ],
+          "projects_or_brains": 10,
+          "diet_verdict": "common"
+        }
       }
     },
     {
@@ -1084,12 +2925,22 @@
       "est_tokens": 2434,
       "inline_tokens": 172,
       "loading_mode": "progressive",
-      "epistemic_state": "S2",
+      "epistemic_state": "S4",
+      "evidence_tier": "empirical_observed",
       "meta": {
         "priority_rank": 2,
         "sha256": "03026087be428ef3",
         "is_stub": false,
-        "stub_valid": null
+        "stub_valid": null,
+        "s4_usage": {
+          "calls_total": 17,
+          "runtimes_used": [
+            "agy",
+            "codex"
+          ],
+          "projects_or_brains": 12,
+          "diet_verdict": "common"
+        }
       }
     },
     {
@@ -1104,12 +2955,21 @@
       "est_tokens": 2267,
       "inline_tokens": 12,
       "loading_mode": "progressive",
-      "epistemic_state": "S2",
+      "epistemic_state": "S4",
+      "evidence_tier": "empirical_observed",
       "meta": {
         "priority_rank": 2,
         "sha256": "29163f3aafe28950",
         "is_stub": false,
-        "stub_valid": null
+        "stub_valid": null,
+        "s4_usage": {
+          "calls_total": 13,
+          "runtimes_used": [
+            "agy"
+          ],
+          "projects_or_brains": 4,
+          "diet_verdict": "common"
+        }
       }
     },
     {
@@ -1124,12 +2984,22 @@
       "est_tokens": 45697,
       "inline_tokens": 49,
       "loading_mode": "progressive",
-      "epistemic_state": "S2",
+      "epistemic_state": "S4",
+      "evidence_tier": "empirical_observed",
       "meta": {
         "priority_rank": 2,
         "sha256": "7eaceabe0b5f8579",
         "is_stub": false,
-        "stub_valid": null
+        "stub_valid": null,
+        "s4_usage": {
+          "calls_total": 23,
+          "runtimes_used": [
+            "agy",
+            "codex"
+          ],
+          "projects_or_brains": 10,
+          "diet_verdict": "common"
+        }
       }
     },
     {
@@ -1144,12 +3014,22 @@
       "est_tokens": 5524,
       "inline_tokens": 40,
       "loading_mode": "progressive",
-      "epistemic_state": "S2",
+      "epistemic_state": "S4",
+      "evidence_tier": "empirical_observed",
       "meta": {
         "priority_rank": 2,
         "sha256": "57b95910b1eaee6d",
         "is_stub": false,
-        "stub_valid": null
+        "stub_valid": null,
+        "s4_usage": {
+          "calls_total": 11,
+          "runtimes_used": [
+            "agy",
+            "codex"
+          ],
+          "projects_or_brains": 9,
+          "diet_verdict": "common"
+        }
       }
     },
     {
@@ -1164,12 +3044,21 @@
       "est_tokens": 8663,
       "inline_tokens": 12,
       "loading_mode": "progressive",
-      "epistemic_state": "S2",
+      "epistemic_state": "S4",
+      "evidence_tier": "empirical_observed",
       "meta": {
         "priority_rank": 2,
         "sha256": "4e1ed9e51d21dd83",
         "is_stub": false,
-        "stub_valid": null
+        "stub_valid": null,
+        "s4_usage": {
+          "calls_total": 16,
+          "runtimes_used": [
+            "agy"
+          ],
+          "projects_or_brains": 6,
+          "diet_verdict": "common"
+        }
       }
     },
     {
@@ -1184,12 +3073,22 @@
       "est_tokens": 1169,
       "inline_tokens": 126,
       "loading_mode": "progressive",
-      "epistemic_state": "S2",
+      "epistemic_state": "S4",
+      "evidence_tier": "empirical_observed",
       "meta": {
         "priority_rank": 2,
         "sha256": "51821026352fb6d2",
         "is_stub": false,
-        "stub_valid": null
+        "stub_valid": null,
+        "s4_usage": {
+          "calls_total": 34,
+          "runtimes_used": [
+            "agy",
+            "codex"
+          ],
+          "projects_or_brains": 11,
+          "diet_verdict": "common"
+        }
       }
     },
     {
@@ -1204,12 +3103,21 @@
       "est_tokens": 1784,
       "inline_tokens": 198,
       "loading_mode": "progressive",
-      "epistemic_state": "S2",
+      "epistemic_state": "S4",
+      "evidence_tier": "empirical_observed",
       "meta": {
         "priority_rank": 2,
         "sha256": "00d228eac41cedba",
         "is_stub": false,
-        "stub_valid": null
+        "stub_valid": null,
+        "s4_usage": {
+          "calls_total": 20,
+          "runtimes_used": [
+            "agy"
+          ],
+          "projects_or_brains": 4,
+          "diet_verdict": "common"
+        }
       }
     },
     {
@@ -1224,12 +3132,21 @@
       "est_tokens": 2099,
       "inline_tokens": 216,
       "loading_mode": "progressive",
-      "epistemic_state": "S2",
+      "epistemic_state": "S4",
+      "evidence_tier": "empirical_observed",
       "meta": {
         "priority_rank": 2,
         "sha256": "cca352f6e95f24f9",
         "is_stub": false,
-        "stub_valid": null
+        "stub_valid": null,
+        "s4_usage": {
+          "calls_total": 21,
+          "runtimes_used": [
+            "agy"
+          ],
+          "projects_or_brains": 4,
+          "diet_verdict": "common"
+        }
       }
     },
     {
@@ -1244,12 +3161,22 @@
       "est_tokens": 2742,
       "inline_tokens": 253,
       "loading_mode": "progressive",
-      "epistemic_state": "S2",
+      "epistemic_state": "S4",
+      "evidence_tier": "empirical_observed",
       "meta": {
         "priority_rank": 2,
         "sha256": "c6d0c8fadd2d6e9d",
         "is_stub": false,
-        "stub_valid": null
+        "stub_valid": null,
+        "s4_usage": {
+          "calls_total": 56,
+          "runtimes_used": [
+            "agy",
+            "codex"
+          ],
+          "projects_or_brains": 16,
+          "diet_verdict": "common"
+        }
       }
     },
     {
@@ -1264,12 +3191,22 @@
       "est_tokens": 2102,
       "inline_tokens": 182,
       "loading_mode": "progressive",
-      "epistemic_state": "S2",
+      "epistemic_state": "S4",
+      "evidence_tier": "empirical_observed",
       "meta": {
         "priority_rank": 2,
         "sha256": "7658c2fb5d936b02",
         "is_stub": false,
-        "stub_valid": null
+        "stub_valid": null,
+        "s4_usage": {
+          "calls_total": 34,
+          "runtimes_used": [
+            "agy",
+            "codex"
+          ],
+          "projects_or_brains": 12,
+          "diet_verdict": "common"
+        }
       }
     },
     {
@@ -1284,12 +3221,22 @@
       "est_tokens": 2823,
       "inline_tokens": 136,
       "loading_mode": "progressive",
-      "epistemic_state": "S2",
+      "epistemic_state": "S4",
+      "evidence_tier": "empirical_observed",
       "meta": {
         "priority_rank": 2,
         "sha256": "80518345306b4510",
         "is_stub": false,
-        "stub_valid": null
+        "stub_valid": null,
+        "s4_usage": {
+          "calls_total": 16,
+          "runtimes_used": [
+            "agy",
+            "codex"
+          ],
+          "projects_or_brains": 13,
+          "diet_verdict": "common"
+        }
       }
     },
     {
@@ -1304,12 +3251,22 @@
       "est_tokens": 3747,
       "inline_tokens": 112,
       "loading_mode": "progressive",
-      "epistemic_state": "S2",
+      "epistemic_state": "S4",
+      "evidence_tier": "empirical_observed",
       "meta": {
         "priority_rank": 2,
         "sha256": "5112f24a08f034f6",
         "is_stub": false,
-        "stub_valid": null
+        "stub_valid": null,
+        "s4_usage": {
+          "calls_total": 36,
+          "runtimes_used": [
+            "agy",
+            "codex"
+          ],
+          "projects_or_brains": 18,
+          "diet_verdict": "common"
+        }
       }
     },
     {
@@ -1324,12 +3281,23 @@
       "est_tokens": 2978,
       "inline_tokens": 202,
       "loading_mode": "progressive",
-      "epistemic_state": "S2",
+      "epistemic_state": "S4",
+      "evidence_tier": "empirical_observed",
       "meta": {
         "priority_rank": 2,
         "sha256": "a9279dd9608d4f1f",
         "is_stub": false,
-        "stub_valid": null
+        "stub_valid": null,
+        "s4_usage": {
+          "calls_total": 60,
+          "runtimes_used": [
+            "agy",
+            "claude",
+            "codex"
+          ],
+          "projects_or_brains": 34,
+          "diet_verdict": "common"
+        }
       }
     },
     {
@@ -1344,12 +3312,23 @@
       "est_tokens": 2885,
       "inline_tokens": 210,
       "loading_mode": "progressive",
-      "epistemic_state": "S2",
+      "epistemic_state": "S4",
+      "evidence_tier": "empirical_observed",
       "meta": {
         "priority_rank": 2,
         "sha256": "e312d303cd091a1b",
         "is_stub": false,
-        "stub_valid": null
+        "stub_valid": null,
+        "s4_usage": {
+          "calls_total": 13,
+          "runtimes_used": [
+            "agy",
+            "claude",
+            "codex"
+          ],
+          "projects_or_brains": 12,
+          "diet_verdict": "common"
+        }
       }
     },
     {
@@ -1364,12 +3343,21 @@
       "est_tokens": 2841,
       "inline_tokens": 12,
       "loading_mode": "progressive",
-      "epistemic_state": "S2",
+      "epistemic_state": "S4",
+      "evidence_tier": "empirical_observed",
       "meta": {
         "priority_rank": 2,
         "sha256": "9d1350faae6df2c4",
         "is_stub": false,
-        "stub_valid": null
+        "stub_valid": null,
+        "s4_usage": {
+          "calls_total": 33,
+          "runtimes_used": [
+            "agy"
+          ],
+          "projects_or_brains": 10,
+          "diet_verdict": "common"
+        }
       }
     },
     {
@@ -1384,12 +3372,23 @@
       "est_tokens": 391,
       "inline_tokens": 87,
       "loading_mode": "progressive",
-      "epistemic_state": "S2",
+      "epistemic_state": "S4",
+      "evidence_tier": "empirical_observed",
       "meta": {
         "priority_rank": 3,
         "sha256": "28723f6a65c2bc4e",
         "is_stub": false,
-        "stub_valid": null
+        "stub_valid": null,
+        "s4_usage": {
+          "calls_total": 125,
+          "runtimes_used": [
+            "agy",
+            "claude",
+            "codex"
+          ],
+          "projects_or_brains": 50,
+          "diet_verdict": "common"
+        }
       }
     },
     {
@@ -1405,11 +3404,21 @@
       "inline_tokens": 0,
       "loading_mode": "progressive",
       "epistemic_state": "S1",
+      "evidence_tier": "empirical_observed",
       "meta": {
         "priority_rank": 3,
         "sha256": "c201e114f60211cb",
         "is_stub": true,
-        "stub_valid": true
+        "stub_valid": true,
+        "s4_usage": {
+          "calls_total": 20,
+          "runtimes_used": [
+            "agy",
+            "codex"
+          ],
+          "projects_or_brains": 12,
+          "diet_verdict": "stubbed"
+        }
       }
     },
     {
@@ -1424,12 +3433,22 @@
       "est_tokens": 2092,
       "inline_tokens": 12,
       "loading_mode": "progressive",
-      "epistemic_state": "S2",
+      "epistemic_state": "S4",
+      "evidence_tier": "empirical_observed",
       "meta": {
         "priority_rank": 3,
         "sha256": "f779c4862bf24096",
         "is_stub": false,
-        "stub_valid": null
+        "stub_valid": null,
+        "s4_usage": {
+          "calls_total": 35,
+          "runtimes_used": [
+            "agy",
+            "codex"
+          ],
+          "projects_or_brains": 11,
+          "diet_verdict": "common"
+        }
       }
     },
     {
@@ -1444,12 +3463,23 @@
       "est_tokens": 6796,
       "inline_tokens": 360,
       "loading_mode": "progressive",
-      "epistemic_state": "S2",
+      "epistemic_state": "S4",
+      "evidence_tier": "empirical_observed",
       "meta": {
         "priority_rank": 3,
         "sha256": "67c0b1d6418b080a",
         "is_stub": false,
-        "stub_valid": null
+        "stub_valid": null,
+        "s4_usage": {
+          "calls_total": 17,
+          "runtimes_used": [
+            "agy",
+            "claude",
+            "codex"
+          ],
+          "projects_or_brains": 15,
+          "diet_verdict": "common"
+        }
       }
     },
     {
@@ -1464,12 +3494,22 @@
       "est_tokens": 3076,
       "inline_tokens": 161,
       "loading_mode": "progressive",
-      "epistemic_state": "S2",
+      "epistemic_state": "S4",
+      "evidence_tier": "empirical_observed",
       "meta": {
         "priority_rank": 3,
         "sha256": "9b85cb54f923ef2c",
         "is_stub": false,
-        "stub_valid": null
+        "stub_valid": null,
+        "s4_usage": {
+          "calls_total": 23,
+          "runtimes_used": [
+            "agy",
+            "claude"
+          ],
+          "projects_or_brains": 13,
+          "diet_verdict": "common"
+        }
       }
     },
     {
@@ -1485,11 +3525,21 @@
       "inline_tokens": 0,
       "loading_mode": "progressive",
       "epistemic_state": "S1",
+      "evidence_tier": "empirical_observed",
       "meta": {
         "priority_rank": 3,
         "sha256": "451cb30d984e9974",
         "is_stub": true,
-        "stub_valid": true
+        "stub_valid": true,
+        "s4_usage": {
+          "calls_total": 21,
+          "runtimes_used": [
+            "agy",
+            "codex"
+          ],
+          "projects_or_brains": 14,
+          "diet_verdict": "stubbed"
+        }
       }
     },
     {
@@ -1504,12 +3554,21 @@
       "est_tokens": 2141,
       "inline_tokens": 12,
       "loading_mode": "progressive",
-      "epistemic_state": "S2",
+      "epistemic_state": "S4",
+      "evidence_tier": "empirical_observed",
       "meta": {
         "priority_rank": 3,
         "sha256": "8a60eb8d3ae26277",
         "is_stub": false,
-        "stub_valid": null
+        "stub_valid": null,
+        "s4_usage": {
+          "calls_total": 18,
+          "runtimes_used": [
+            "agy"
+          ],
+          "projects_or_brains": 2,
+          "diet_verdict": "common"
+        }
       }
     },
     {
@@ -1525,11 +3584,22 @@
       "inline_tokens": 0,
       "loading_mode": "progressive",
       "epistemic_state": "S1",
+      "evidence_tier": "empirical_observed",
       "meta": {
         "priority_rank": 3,
         "sha256": "e1c6ca57f69629c3",
         "is_stub": true,
-        "stub_valid": true
+        "stub_valid": true,
+        "s4_usage": {
+          "calls_total": 56,
+          "runtimes_used": [
+            "agy",
+            "claude",
+            "codex"
+          ],
+          "projects_or_brains": 19,
+          "diet_verdict": "stubbed"
+        }
       }
     },
     {
@@ -1544,12 +3614,22 @@
       "est_tokens": 3240,
       "inline_tokens": 12,
       "loading_mode": "progressive",
-      "epistemic_state": "S2",
+      "epistemic_state": "S4",
+      "evidence_tier": "empirical_observed",
       "meta": {
         "priority_rank": 3,
         "sha256": "f3b1976ed5627200",
         "is_stub": false,
-        "stub_valid": null
+        "stub_valid": null,
+        "s4_usage": {
+          "calls_total": 30,
+          "runtimes_used": [
+            "agy",
+            "codex"
+          ],
+          "projects_or_brains": 10,
+          "diet_verdict": "common"
+        }
       }
     },
     {
@@ -1565,11 +3645,21 @@
       "inline_tokens": 0,
       "loading_mode": "progressive",
       "epistemic_state": "S1",
+      "evidence_tier": "empirical_observed",
       "meta": {
         "priority_rank": 3,
         "sha256": "39dc55a118db4bf3",
         "is_stub": true,
-        "stub_valid": true
+        "stub_valid": true,
+        "s4_usage": {
+          "calls_total": 17,
+          "runtimes_used": [
+            "agy",
+            "codex"
+          ],
+          "projects_or_brains": 12,
+          "diet_verdict": "stubbed"
+        }
       }
     },
     {
@@ -1584,12 +3674,21 @@
       "est_tokens": 2267,
       "inline_tokens": 12,
       "loading_mode": "progressive",
-      "epistemic_state": "S2",
+      "epistemic_state": "S4",
+      "evidence_tier": "empirical_observed",
       "meta": {
         "priority_rank": 3,
         "sha256": "29163f3aafe28950",
         "is_stub": false,
-        "stub_valid": null
+        "stub_valid": null,
+        "s4_usage": {
+          "calls_total": 13,
+          "runtimes_used": [
+            "agy"
+          ],
+          "projects_or_brains": 4,
+          "diet_verdict": "common"
+        }
       }
     },
     {
@@ -1605,11 +3704,21 @@
       "inline_tokens": 0,
       "loading_mode": "progressive",
       "epistemic_state": "S1",
+      "evidence_tier": "empirical_observed",
       "meta": {
         "priority_rank": 3,
         "sha256": "5e2828d43f8c474f",
         "is_stub": true,
-        "stub_valid": true
+        "stub_valid": true,
+        "s4_usage": {
+          "calls_total": 23,
+          "runtimes_used": [
+            "agy",
+            "codex"
+          ],
+          "projects_or_brains": 10,
+          "diet_verdict": "stubbed"
+        }
       }
     },
     {
@@ -1625,11 +3734,21 @@
       "inline_tokens": 0,
       "loading_mode": "progressive",
       "epistemic_state": "S1",
+      "evidence_tier": "empirical_observed",
       "meta": {
         "priority_rank": 3,
         "sha256": "d1c217c3c0b26787",
         "is_stub": true,
-        "stub_valid": true
+        "stub_valid": true,
+        "s4_usage": {
+          "calls_total": 11,
+          "runtimes_used": [
+            "agy",
+            "codex"
+          ],
+          "projects_or_brains": 9,
+          "diet_verdict": "stubbed"
+        }
       }
     },
     {
@@ -1644,12 +3763,21 @@
       "est_tokens": 8663,
       "inline_tokens": 12,
       "loading_mode": "progressive",
-      "epistemic_state": "S2",
+      "epistemic_state": "S4",
+      "evidence_tier": "empirical_observed",
       "meta": {
         "priority_rank": 3,
         "sha256": "4e1ed9e51d21dd83",
         "is_stub": false,
-        "stub_valid": null
+        "stub_valid": null,
+        "s4_usage": {
+          "calls_total": 16,
+          "runtimes_used": [
+            "agy"
+          ],
+          "projects_or_brains": 6,
+          "diet_verdict": "common"
+        }
       }
     },
     {
@@ -1665,11 +3793,21 @@
       "inline_tokens": 0,
       "loading_mode": "progressive",
       "epistemic_state": "S1",
+      "evidence_tier": "empirical_observed",
       "meta": {
         "priority_rank": 3,
         "sha256": "df76f4f115977f42",
         "is_stub": true,
-        "stub_valid": true
+        "stub_valid": true,
+        "s4_usage": {
+          "calls_total": 34,
+          "runtimes_used": [
+            "agy",
+            "codex"
+          ],
+          "projects_or_brains": 11,
+          "diet_verdict": "stubbed"
+        }
       }
     },
     {
@@ -1685,11 +3823,21 @@
       "inline_tokens": 0,
       "loading_mode": "progressive",
       "epistemic_state": "S1",
+      "evidence_tier": "empirical_observed",
       "meta": {
         "priority_rank": 3,
         "sha256": "34ed285a4b3efcbd",
         "is_stub": true,
-        "stub_valid": true
+        "stub_valid": true,
+        "s4_usage": {
+          "calls_total": 56,
+          "runtimes_used": [
+            "agy",
+            "codex"
+          ],
+          "projects_or_brains": 16,
+          "diet_verdict": "stubbed"
+        }
       }
     },
     {
@@ -1705,11 +3853,21 @@
       "inline_tokens": 0,
       "loading_mode": "progressive",
       "epistemic_state": "S1",
+      "evidence_tier": "empirical_observed",
       "meta": {
         "priority_rank": 3,
         "sha256": "26f0e145bf9dd418",
         "is_stub": true,
-        "stub_valid": true
+        "stub_valid": true,
+        "s4_usage": {
+          "calls_total": 34,
+          "runtimes_used": [
+            "agy",
+            "codex"
+          ],
+          "projects_or_brains": 12,
+          "diet_verdict": "stubbed"
+        }
       }
     },
     {
@@ -1725,11 +3883,21 @@
       "inline_tokens": 0,
       "loading_mode": "progressive",
       "epistemic_state": "S1",
+      "evidence_tier": "empirical_observed",
       "meta": {
         "priority_rank": 3,
         "sha256": "2d4715ed074aaa7c",
         "is_stub": true,
-        "stub_valid": true
+        "stub_valid": true,
+        "s4_usage": {
+          "calls_total": 16,
+          "runtimes_used": [
+            "agy",
+            "codex"
+          ],
+          "projects_or_brains": 13,
+          "diet_verdict": "stubbed"
+        }
       }
     },
     {
@@ -1744,12 +3912,22 @@
       "est_tokens": 3747,
       "inline_tokens": 112,
       "loading_mode": "progressive",
-      "epistemic_state": "S2",
+      "epistemic_state": "S4",
+      "evidence_tier": "empirical_observed",
       "meta": {
         "priority_rank": 3,
         "sha256": "5112f24a08f034f6",
         "is_stub": false,
-        "stub_valid": null
+        "stub_valid": null,
+        "s4_usage": {
+          "calls_total": 36,
+          "runtimes_used": [
+            "agy",
+            "codex"
+          ],
+          "projects_or_brains": 18,
+          "diet_verdict": "common"
+        }
       }
     },
     {
@@ -1764,12 +3942,23 @@
       "est_tokens": 2978,
       "inline_tokens": 202,
       "loading_mode": "progressive",
-      "epistemic_state": "S2",
+      "epistemic_state": "S4",
+      "evidence_tier": "empirical_observed",
       "meta": {
         "priority_rank": 3,
         "sha256": "a9279dd9608d4f1f",
         "is_stub": false,
-        "stub_valid": null
+        "stub_valid": null,
+        "s4_usage": {
+          "calls_total": 60,
+          "runtimes_used": [
+            "agy",
+            "claude",
+            "codex"
+          ],
+          "projects_or_brains": 34,
+          "diet_verdict": "common"
+        }
       }
     },
     {
@@ -1785,11 +3974,22 @@
       "inline_tokens": 0,
       "loading_mode": "progressive",
       "epistemic_state": "S1",
+      "evidence_tier": "empirical_observed",
       "meta": {
         "priority_rank": 3,
         "sha256": "8f38800fa36c7c1c",
         "is_stub": true,
-        "stub_valid": true
+        "stub_valid": true,
+        "s4_usage": {
+          "calls_total": 13,
+          "runtimes_used": [
+            "agy",
+            "claude",
+            "codex"
+          ],
+          "projects_or_brains": 12,
+          "diet_verdict": "stubbed"
+        }
       }
     },
     {
@@ -1804,12 +4004,21 @@
       "est_tokens": 2841,
       "inline_tokens": 12,
       "loading_mode": "progressive",
-      "epistemic_state": "S2",
+      "epistemic_state": "S4",
+      "evidence_tier": "empirical_observed",
       "meta": {
         "priority_rank": 3,
         "sha256": "9d1350faae6df2c4",
         "is_stub": false,
-        "stub_valid": null
+        "stub_valid": null,
+        "s4_usage": {
+          "calls_total": 33,
+          "runtimes_used": [
+            "agy"
+          ],
+          "projects_or_brains": 10,
+          "diet_verdict": "common"
+        }
       }
     },
     {
@@ -1824,12 +4033,21 @@
       "est_tokens": 839,
       "inline_tokens": 12,
       "loading_mode": "progressive",
-      "epistemic_state": "S2",
+      "epistemic_state": "S4",
+      "evidence_tier": "empirical_observed",
       "meta": {
         "priority_rank": 4,
         "sha256": "03d82b4dfc229faa",
         "is_stub": false,
-        "stub_valid": null
+        "stub_valid": null,
+        "s4_usage": {
+          "calls_total": 7,
+          "runtimes_used": [
+            "agy"
+          ],
+          "projects_or_brains": 2,
+          "diet_verdict": "common"
+        }
       }
     },
     {
@@ -1844,12 +4062,21 @@
       "est_tokens": 2141,
       "inline_tokens": 12,
       "loading_mode": "progressive",
-      "epistemic_state": "S2",
+      "epistemic_state": "S4",
+      "evidence_tier": "empirical_observed",
       "meta": {
         "priority_rank": 4,
         "sha256": "8a60eb8d3ae26277",
         "is_stub": false,
-        "stub_valid": null
+        "stub_valid": null,
+        "s4_usage": {
+          "calls_total": 18,
+          "runtimes_used": [
+            "agy"
+          ],
+          "projects_or_brains": 2,
+          "diet_verdict": "common"
+        }
       }
     },
     {
@@ -1864,12 +4091,22 @@
       "est_tokens": 3240,
       "inline_tokens": 12,
       "loading_mode": "progressive",
-      "epistemic_state": "S2",
+      "epistemic_state": "S4",
+      "evidence_tier": "empirical_observed",
       "meta": {
         "priority_rank": 4,
         "sha256": "f3b1976ed5627200",
         "is_stub": false,
-        "stub_valid": null
+        "stub_valid": null,
+        "s4_usage": {
+          "calls_total": 30,
+          "runtimes_used": [
+            "agy",
+            "codex"
+          ],
+          "projects_or_brains": 10,
+          "diet_verdict": "common"
+        }
       }
     },
     {
@@ -1884,12 +4121,21 @@
       "est_tokens": 318,
       "inline_tokens": 12,
       "loading_mode": "progressive",
-      "epistemic_state": "S2",
+      "epistemic_state": "S4",
+      "evidence_tier": "empirical_observed",
       "meta": {
         "priority_rank": 5,
         "sha256": "f7002d6da22b1823",
         "is_stub": false,
-        "stub_valid": null
+        "stub_valid": null,
+        "s4_usage": {
+          "calls_total": 3,
+          "runtimes_used": [
+            "agy"
+          ],
+          "projects_or_brains": 2,
+          "diet_verdict": "narrow"
+        }
       }
     },
     {
@@ -1904,12 +4150,21 @@
       "est_tokens": 371,
       "inline_tokens": 12,
       "loading_mode": "progressive",
-      "epistemic_state": "S2",
+      "epistemic_state": "S4",
+      "evidence_tier": "empirical_observed",
       "meta": {
         "priority_rank": 5,
         "sha256": "3b8ba5d13f847675",
         "is_stub": false,
-        "stub_valid": null
+        "stub_valid": null,
+        "s4_usage": {
+          "calls_total": 12,
+          "runtimes_used": [
+            "agy"
+          ],
+          "projects_or_brains": 4,
+          "diet_verdict": "common"
+        }
       }
     },
     {
@@ -1924,12 +4179,21 @@
       "est_tokens": 839,
       "inline_tokens": 12,
       "loading_mode": "progressive",
-      "epistemic_state": "S2",
+      "epistemic_state": "S4",
+      "evidence_tier": "empirical_observed",
       "meta": {
         "priority_rank": 5,
         "sha256": "03d82b4dfc229faa",
         "is_stub": false,
-        "stub_valid": null
+        "stub_valid": null,
+        "s4_usage": {
+          "calls_total": 7,
+          "runtimes_used": [
+            "agy"
+          ],
+          "projects_or_brains": 2,
+          "diet_verdict": "common"
+        }
       }
     },
     {
@@ -1944,12 +4208,21 @@
       "est_tokens": 1646,
       "inline_tokens": 12,
       "loading_mode": "progressive",
-      "epistemic_state": "S2",
+      "epistemic_state": "S4",
+      "evidence_tier": "empirical_observed",
       "meta": {
         "priority_rank": 6,
         "sha256": "1d1811ded3584ec9",
         "is_stub": false,
-        "stub_valid": null
+        "stub_valid": null,
+        "s4_usage": {
+          "calls_total": 11,
+          "runtimes_used": [
+            "agy"
+          ],
+          "projects_or_brains": 9,
+          "diet_verdict": "common"
+        }
       }
     },
     {
@@ -1964,12 +4237,19 @@
       "est_tokens": 2607,
       "inline_tokens": 12,
       "loading_mode": "progressive",
-      "epistemic_state": "S2",
+      "epistemic_state": "S3",
+      "evidence_tier": "static_derived",
       "meta": {
         "priority_rank": 6,
         "sha256": "6d1180a356d8783c",
         "is_stub": false,
-        "stub_valid": null
+        "stub_valid": null,
+        "s4_usage": {
+          "calls_total": 0,
+          "runtimes_used": [],
+          "projects_or_brains": 0,
+          "diet_verdict": "unused_observed"
+        }
       }
     },
     {
@@ -1984,12 +4264,19 @@
       "est_tokens": 9657,
       "inline_tokens": 118,
       "loading_mode": "progressive",
-      "epistemic_state": "S2",
+      "epistemic_state": "S3",
+      "evidence_tier": "static_derived",
       "meta": {
         "priority_rank": 6,
         "sha256": "a4eec8a7e5020c14",
         "is_stub": false,
-        "stub_valid": null
+        "stub_valid": null,
+        "s4_usage": {
+          "calls_total": 0,
+          "runtimes_used": [],
+          "projects_or_brains": 0,
+          "diet_verdict": "unused_observed"
+        }
       }
     },
     {
@@ -2004,12 +4291,21 @@
       "est_tokens": 2223,
       "inline_tokens": 12,
       "loading_mode": "progressive",
-      "epistemic_state": "S2",
+      "epistemic_state": "S4",
+      "evidence_tier": "empirical_observed",
       "meta": {
         "priority_rank": 6,
         "sha256": "a2c580b26b4d2aa3",
         "is_stub": false,
-        "stub_valid": null
+        "stub_valid": null,
+        "s4_usage": {
+          "calls_total": 3,
+          "runtimes_used": [
+            "agy"
+          ],
+          "projects_or_brains": 3,
+          "diet_verdict": "common"
+        }
       }
     },
     {
@@ -2024,12 +4320,21 @@
       "est_tokens": 169,
       "inline_tokens": 12,
       "loading_mode": "progressive",
-      "epistemic_state": "S2",
+      "epistemic_state": "S4",
+      "evidence_tier": "empirical_observed",
       "meta": {
         "priority_rank": 6,
         "sha256": "60b64caf64cb6541",
         "is_stub": false,
-        "stub_valid": null
+        "stub_valid": null,
+        "s4_usage": {
+          "calls_total": 1,
+          "runtimes_used": [
+            "agy"
+          ],
+          "projects_or_brains": 1,
+          "diet_verdict": "narrow"
+        }
       }
     },
     {
@@ -2044,12 +4349,21 @@
       "est_tokens": 2353,
       "inline_tokens": 85,
       "loading_mode": "progressive",
-      "epistemic_state": "S2",
+      "epistemic_state": "S4",
+      "evidence_tier": "empirical_observed",
       "meta": {
         "priority_rank": 6,
         "sha256": "850e8f6cfff62c36",
         "is_stub": false,
-        "stub_valid": null
+        "stub_valid": null,
+        "s4_usage": {
+          "calls_total": 1,
+          "runtimes_used": [
+            "agy"
+          ],
+          "projects_or_brains": 1,
+          "diet_verdict": "narrow"
+        }
       }
     },
     {
@@ -2064,12 +4378,19 @@
       "est_tokens": 4421,
       "inline_tokens": 12,
       "loading_mode": "progressive",
-      "epistemic_state": "S2",
+      "epistemic_state": "S3",
+      "evidence_tier": "static_derived",
       "meta": {
         "priority_rank": 6,
         "sha256": "a0213d9abba63ca6",
         "is_stub": false,
-        "stub_valid": null
+        "stub_valid": null,
+        "s4_usage": {
+          "calls_total": 0,
+          "runtimes_used": [],
+          "projects_or_brains": 0,
+          "diet_verdict": "unused_observed"
+        }
       }
     },
     {
@@ -2084,12 +4405,19 @@
       "est_tokens": 126,
       "inline_tokens": 25,
       "loading_mode": "progressive",
-      "epistemic_state": "S2",
+      "epistemic_state": "S3",
+      "evidence_tier": "static_derived",
       "meta": {
         "priority_rank": 6,
         "sha256": "daacef5cd5525112",
         "is_stub": false,
-        "stub_valid": null
+        "stub_valid": null,
+        "s4_usage": {
+          "calls_total": 0,
+          "runtimes_used": [],
+          "projects_or_brains": 0,
+          "diet_verdict": "unused_observed"
+        }
       }
     },
     {
@@ -2104,12 +4432,19 @@
       "est_tokens": 3073,
       "inline_tokens": 126,
       "loading_mode": "progressive",
-      "epistemic_state": "S2",
+      "epistemic_state": "S3",
+      "evidence_tier": "static_derived",
       "meta": {
         "priority_rank": 6,
         "sha256": "8fe7bd2a9fded989",
         "is_stub": false,
-        "stub_valid": null
+        "stub_valid": null,
+        "s4_usage": {
+          "calls_total": 0,
+          "runtimes_used": [],
+          "projects_or_brains": 0,
+          "diet_verdict": "unused_observed"
+        }
       }
     },
     {
@@ -2124,12 +4459,19 @@
       "est_tokens": 1776,
       "inline_tokens": 64,
       "loading_mode": "progressive",
-      "epistemic_state": "S2",
+      "epistemic_state": "S3",
+      "evidence_tier": "static_derived",
       "meta": {
         "priority_rank": 6,
         "sha256": "ee8b18d875bba52c",
         "is_stub": false,
-        "stub_valid": null
+        "stub_valid": null,
+        "s4_usage": {
+          "calls_total": 0,
+          "runtimes_used": [],
+          "projects_or_brains": 0,
+          "diet_verdict": "unused_observed"
+        }
       }
     },
     {
@@ -2144,12 +4486,19 @@
       "est_tokens": 6161,
       "inline_tokens": 12,
       "loading_mode": "progressive",
-      "epistemic_state": "S2",
+      "epistemic_state": "S3",
+      "evidence_tier": "static_derived",
       "meta": {
         "priority_rank": 6,
         "sha256": "7d958ec8aea22282",
         "is_stub": false,
-        "stub_valid": null
+        "stub_valid": null,
+        "s4_usage": {
+          "calls_total": 0,
+          "runtimes_used": [],
+          "projects_or_brains": 0,
+          "diet_verdict": "unused_observed"
+        }
       }
     },
     {
@@ -2164,12 +4513,19 @@
       "est_tokens": 6219,
       "inline_tokens": 12,
       "loading_mode": "progressive",
-      "epistemic_state": "S2",
+      "epistemic_state": "S3",
+      "evidence_tier": "static_derived",
       "meta": {
         "priority_rank": 6,
         "sha256": "6f9391fd6fbb04df",
         "is_stub": false,
-        "stub_valid": null
+        "stub_valid": null,
+        "s4_usage": {
+          "calls_total": 0,
+          "runtimes_used": [],
+          "projects_or_brains": 0,
+          "diet_verdict": "unused_observed"
+        }
       }
     },
     {
@@ -2184,12 +4540,19 @@
       "est_tokens": 6296,
       "inline_tokens": 12,
       "loading_mode": "progressive",
-      "epistemic_state": "S2",
+      "epistemic_state": "S3",
+      "evidence_tier": "static_derived",
       "meta": {
         "priority_rank": 6,
         "sha256": "ee665e3eeb4ae960",
         "is_stub": false,
-        "stub_valid": null
+        "stub_valid": null,
+        "s4_usage": {
+          "calls_total": 0,
+          "runtimes_used": [],
+          "projects_or_brains": 0,
+          "diet_verdict": "unused_observed"
+        }
       }
     },
     {
@@ -2204,12 +4567,19 @@
       "est_tokens": 2439,
       "inline_tokens": 48,
       "loading_mode": "progressive",
-      "epistemic_state": "S2",
+      "epistemic_state": "S3",
+      "evidence_tier": "static_derived",
       "meta": {
         "priority_rank": 6,
         "sha256": "5779716732c7a756",
         "is_stub": false,
-        "stub_valid": null
+        "stub_valid": null,
+        "s4_usage": {
+          "calls_total": 0,
+          "runtimes_used": [],
+          "projects_or_brains": 0,
+          "diet_verdict": "unused_observed"
+        }
       }
     },
     {
@@ -2224,12 +4594,21 @@
       "est_tokens": 6580,
       "inline_tokens": 189,
       "loading_mode": "progressive",
-      "epistemic_state": "S2",
+      "epistemic_state": "S4",
+      "evidence_tier": "empirical_observed",
       "meta": {
         "priority_rank": 6,
         "sha256": "494220012c9c91a1",
         "is_stub": false,
-        "stub_valid": null
+        "stub_valid": null,
+        "s4_usage": {
+          "calls_total": 1,
+          "runtimes_used": [
+            "agy"
+          ],
+          "projects_or_brains": 1,
+          "diet_verdict": "narrow"
+        }
       }
     },
     {
@@ -2244,12 +4623,21 @@
       "est_tokens": 4159,
       "inline_tokens": 12,
       "loading_mode": "progressive",
-      "epistemic_state": "S2",
+      "epistemic_state": "S4",
+      "evidence_tier": "empirical_observed",
       "meta": {
         "priority_rank": 6,
         "sha256": "6f475d976cd99511",
         "is_stub": false,
-        "stub_valid": null
+        "stub_valid": null,
+        "s4_usage": {
+          "calls_total": 1,
+          "runtimes_used": [
+            "agy"
+          ],
+          "projects_or_brains": 1,
+          "diet_verdict": "narrow"
+        }
       }
     },
     {
@@ -2264,12 +4652,19 @@
       "est_tokens": 1734,
       "inline_tokens": 12,
       "loading_mode": "progressive",
-      "epistemic_state": "S2",
+      "epistemic_state": "S3",
+      "evidence_tier": "static_derived",
       "meta": {
         "priority_rank": 6,
         "sha256": "462cd202225cb08e",
         "is_stub": false,
-        "stub_valid": null
+        "stub_valid": null,
+        "s4_usage": {
+          "calls_total": 0,
+          "runtimes_used": [],
+          "projects_or_brains": 0,
+          "diet_verdict": "unused_observed"
+        }
       }
     },
     {
@@ -2284,12 +4679,19 @@
       "est_tokens": 3434,
       "inline_tokens": 12,
       "loading_mode": "progressive",
-      "epistemic_state": "S2",
+      "epistemic_state": "S3",
+      "evidence_tier": "static_derived",
       "meta": {
         "priority_rank": 6,
         "sha256": "beb1c6b476ca499a",
         "is_stub": false,
-        "stub_valid": null
+        "stub_valid": null,
+        "s4_usage": {
+          "calls_total": 0,
+          "runtimes_used": [],
+          "projects_or_brains": 0,
+          "diet_verdict": "unused_observed"
+        }
       }
     },
     {
@@ -2304,12 +4706,19 @@
       "est_tokens": 608,
       "inline_tokens": 12,
       "loading_mode": "progressive",
-      "epistemic_state": "S2",
+      "epistemic_state": "S3",
+      "evidence_tier": "static_derived",
       "meta": {
         "priority_rank": 6,
         "sha256": "64d9281a62c2568a",
         "is_stub": false,
-        "stub_valid": null
+        "stub_valid": null,
+        "s4_usage": {
+          "calls_total": 0,
+          "runtimes_used": [],
+          "projects_or_brains": 0,
+          "diet_verdict": "unused_observed"
+        }
       }
     },
     {
@@ -2324,12 +4733,19 @@
       "est_tokens": 2203,
       "inline_tokens": 12,
       "loading_mode": "progressive",
-      "epistemic_state": "S2",
+      "epistemic_state": "S3",
+      "evidence_tier": "static_derived",
       "meta": {
         "priority_rank": 6,
         "sha256": "e90138998692296f",
         "is_stub": false,
-        "stub_valid": null
+        "stub_valid": null,
+        "s4_usage": {
+          "calls_total": 0,
+          "runtimes_used": [],
+          "projects_or_brains": 0,
+          "diet_verdict": "unused_observed"
+        }
       }
     },
     {
@@ -2344,12 +4760,19 @@
       "est_tokens": 1104,
       "inline_tokens": 94,
       "loading_mode": "progressive",
-      "epistemic_state": "S2",
+      "epistemic_state": "S3",
+      "evidence_tier": "static_derived",
       "meta": {
         "priority_rank": 6,
         "sha256": "b7ca882ae6c76c3f",
         "is_stub": false,
-        "stub_valid": null
+        "stub_valid": null,
+        "s4_usage": {
+          "calls_total": 0,
+          "runtimes_used": [],
+          "projects_or_brains": 0,
+          "diet_verdict": "unused_observed"
+        }
       }
     },
     {
@@ -2364,7 +4787,8 @@
       "est_tokens": 188,
       "inline_tokens": 45,
       "loading_mode": "progressive",
-      "epistemic_state": "S2"
+      "epistemic_state": "S2",
+      "evidence_tier": "static_derived"
     },
     {
       "id": "art-0084",
@@ -2378,7 +4802,8 @@
       "est_tokens": 188,
       "inline_tokens": 45,
       "loading_mode": "progressive",
-      "epistemic_state": "S2"
+      "epistemic_state": "S2",
+      "evidence_tier": "static_derived"
     },
     {
       "id": "art-0085",
@@ -2392,7 +4817,8 @@
       "est_tokens": 188,
       "inline_tokens": 45,
       "loading_mode": "progressive",
-      "epistemic_state": "S2"
+      "epistemic_state": "S2",
+      "evidence_tier": "static_derived"
     },
     {
       "id": "art-0086",
@@ -2406,7 +4832,8 @@
       "est_tokens": 188,
       "inline_tokens": 45,
       "loading_mode": "progressive",
-      "epistemic_state": "S2"
+      "epistemic_state": "S2",
+      "evidence_tier": "static_derived"
     },
     {
       "id": "art-0087",
@@ -2420,7 +4847,8 @@
       "est_tokens": 188,
       "inline_tokens": 45,
       "loading_mode": "progressive",
-      "epistemic_state": "S2"
+      "epistemic_state": "S2",
+      "evidence_tier": "static_derived"
     },
     {
       "id": "art-0088",
@@ -2434,7 +4862,8 @@
       "est_tokens": 188,
       "inline_tokens": 45,
       "loading_mode": "progressive",
-      "epistemic_state": "S2"
+      "epistemic_state": "S2",
+      "evidence_tier": "static_derived"
     },
     {
       "id": "art-0089",
@@ -2448,7 +4877,8 @@
       "est_tokens": 188,
       "inline_tokens": 45,
       "loading_mode": "progressive",
-      "epistemic_state": "S2"
+      "epistemic_state": "S2",
+      "evidence_tier": "static_derived"
     },
     {
       "id": "art-0090",
@@ -2462,7 +4892,8 @@
       "est_tokens": 188,
       "inline_tokens": 45,
       "loading_mode": "progressive",
-      "epistemic_state": "S2"
+      "epistemic_state": "S2",
+      "evidence_tier": "static_derived"
     },
     {
       "id": "art-0091",
@@ -2476,7 +4907,8 @@
       "est_tokens": 188,
       "inline_tokens": 45,
       "loading_mode": "progressive",
-      "epistemic_state": "S2"
+      "epistemic_state": "S2",
+      "evidence_tier": "static_derived"
     },
     {
       "id": "art-0092",
@@ -2490,7 +4922,8 @@
       "est_tokens": 188,
       "inline_tokens": 45,
       "loading_mode": "progressive",
-      "epistemic_state": "S2"
+      "epistemic_state": "S2",
+      "evidence_tier": "static_derived"
     },
     {
       "id": "art-0093",
@@ -2504,7 +4937,8 @@
       "est_tokens": 188,
       "inline_tokens": 45,
       "loading_mode": "progressive",
-      "epistemic_state": "S2"
+      "epistemic_state": "S2",
+      "evidence_tier": "static_derived"
     },
     {
       "id": "art-0094",
@@ -2518,7 +4952,8 @@
       "est_tokens": 188,
       "inline_tokens": 45,
       "loading_mode": "progressive",
-      "epistemic_state": "S2"
+      "epistemic_state": "S2",
+      "evidence_tier": "static_derived"
     },
     {
       "id": "art-0095",
@@ -2532,7 +4967,8 @@
       "est_tokens": 188,
       "inline_tokens": 45,
       "loading_mode": "progressive",
-      "epistemic_state": "S2"
+      "epistemic_state": "S2",
+      "evidence_tier": "static_derived"
     },
     {
       "id": "art-0096",
@@ -2546,7 +4982,16 @@
       "est_tokens": 529,
       "inline_tokens": 40,
       "loading_mode": "lazy_schema",
-      "epistemic_state": "S2"
+      "epistemic_state": "S2",
+      "evidence_tier": "static_derived",
+      "meta": {
+        "s4_usage": {
+          "calls_total": 0,
+          "runtimes_used": [],
+          "projects_or_brains": 0,
+          "diet_verdict": "unused_observed"
+        }
+      }
     },
     {
       "id": "art-0097",
@@ -2560,7 +5005,18 @@
       "est_tokens": 529,
       "inline_tokens": 40,
       "loading_mode": "lazy_schema",
-      "epistemic_state": "S2"
+      "epistemic_state": "S4",
+      "evidence_tier": "empirical_observed",
+      "meta": {
+        "s4_usage": {
+          "calls_total": 85,
+          "runtimes_used": [
+            "claude"
+          ],
+          "projects_or_brains": 1,
+          "diet_verdict": "common"
+        }
+      }
     },
     {
       "id": "art-0098",
@@ -2574,7 +5030,16 @@
       "est_tokens": 529,
       "inline_tokens": 40,
       "loading_mode": "lazy_schema",
-      "epistemic_state": "S2"
+      "epistemic_state": "S2",
+      "evidence_tier": "static_derived",
+      "meta": {
+        "s4_usage": {
+          "calls_total": 0,
+          "runtimes_used": [],
+          "projects_or_brains": 0,
+          "diet_verdict": "unused_observed"
+        }
+      }
     },
     {
       "id": "art-0099",
@@ -2588,7 +5053,18 @@
       "est_tokens": 529,
       "inline_tokens": 40,
       "loading_mode": "lazy_schema",
-      "epistemic_state": "S2"
+      "epistemic_state": "S4",
+      "evidence_tier": "empirical_observed",
+      "meta": {
+        "s4_usage": {
+          "calls_total": 85,
+          "runtimes_used": [
+            "claude"
+          ],
+          "projects_or_brains": 1,
+          "diet_verdict": "common"
+        }
+      }
     },
     {
       "id": "art-0100",
@@ -2602,7 +5078,16 @@
       "est_tokens": 529,
       "inline_tokens": 40,
       "loading_mode": "lazy_schema",
-      "epistemic_state": "S2"
+      "epistemic_state": "S2",
+      "evidence_tier": "static_derived",
+      "meta": {
+        "s4_usage": {
+          "calls_total": 0,
+          "runtimes_used": [],
+          "projects_or_brains": 0,
+          "diet_verdict": "unused_observed"
+        }
+      }
     },
     {
       "id": "art-0101",
@@ -2616,7 +5101,16 @@
       "est_tokens": 529,
       "inline_tokens": 40,
       "loading_mode": "lazy_schema",
-      "epistemic_state": "S2"
+      "epistemic_state": "S2",
+      "evidence_tier": "static_derived",
+      "meta": {
+        "s4_usage": {
+          "calls_total": 0,
+          "runtimes_used": [],
+          "projects_or_brains": 0,
+          "diet_verdict": "unused_observed"
+        }
+      }
     },
     {
       "id": "art-0102",
@@ -2630,7 +5124,16 @@
       "est_tokens": 529,
       "inline_tokens": 40,
       "loading_mode": "lazy_schema",
-      "epistemic_state": "S2"
+      "epistemic_state": "S2",
+      "evidence_tier": "static_derived",
+      "meta": {
+        "s4_usage": {
+          "calls_total": 0,
+          "runtimes_used": [],
+          "projects_or_brains": 0,
+          "diet_verdict": "unused_observed"
+        }
+      }
     },
     {
       "id": "art-0103",
@@ -2644,7 +5147,16 @@
       "est_tokens": 529,
       "inline_tokens": 40,
       "loading_mode": "lazy_schema",
-      "epistemic_state": "S2"
+      "epistemic_state": "S2",
+      "evidence_tier": "static_derived",
+      "meta": {
+        "s4_usage": {
+          "calls_total": 0,
+          "runtimes_used": [],
+          "projects_or_brains": 0,
+          "diet_verdict": "unused_observed"
+        }
+      }
     },
     {
       "id": "art-0104",
@@ -2658,7 +5170,16 @@
       "est_tokens": 529,
       "inline_tokens": 40,
       "loading_mode": "lazy_schema",
-      "epistemic_state": "S2"
+      "epistemic_state": "S2",
+      "evidence_tier": "static_derived",
+      "meta": {
+        "s4_usage": {
+          "calls_total": 0,
+          "runtimes_used": [],
+          "projects_or_brains": 0,
+          "diet_verdict": "unused_observed"
+        }
+      }
     },
     {
       "id": "art-0105",
@@ -2672,7 +5193,16 @@
       "est_tokens": 529,
       "inline_tokens": 40,
       "loading_mode": "lazy_schema",
-      "epistemic_state": "S2"
+      "epistemic_state": "S2",
+      "evidence_tier": "static_derived",
+      "meta": {
+        "s4_usage": {
+          "calls_total": 0,
+          "runtimes_used": [],
+          "projects_or_brains": 0,
+          "diet_verdict": "unused_observed"
+        }
+      }
     },
     {
       "id": "art-0106",
@@ -2686,7 +5216,18 @@
       "est_tokens": 529,
       "inline_tokens": 40,
       "loading_mode": "lazy_schema",
-      "epistemic_state": "S2"
+      "epistemic_state": "S4",
+      "evidence_tier": "empirical_observed",
+      "meta": {
+        "s4_usage": {
+          "calls_total": 85,
+          "runtimes_used": [
+            "claude"
+          ],
+          "projects_or_brains": 1,
+          "diet_verdict": "common"
+        }
+      }
     },
     {
       "id": "art-0107",
@@ -2700,7 +5241,18 @@
       "est_tokens": 2849,
       "inline_tokens": 48,
       "loading_mode": "lazy_schema",
-      "epistemic_state": "S3"
+      "epistemic_state": "S4",
+      "evidence_tier": "empirical_observed",
+      "meta": {
+        "s4_usage": {
+          "calls_total": 85,
+          "runtimes_used": [
+            "claude"
+          ],
+          "projects_or_brains": 1,
+          "diet_verdict": "common"
+        }
+      }
     },
     {
       "id": "art-0108",
@@ -2714,7 +5266,8 @@
       "est_tokens": 458625,
       "inline_tokens": 0,
       "loading_mode": "external_ledger",
-      "epistemic_state": "S4"
+      "epistemic_state": "S4",
+      "evidence_tier": "static_derived"
     },
     {
       "id": "art-0109",
@@ -2728,7 +5281,8 @@
       "est_tokens": 20284838,
       "inline_tokens": 0,
       "loading_mode": "external_ledger",
-      "epistemic_state": "S4"
+      "epistemic_state": "S4",
+      "evidence_tier": "static_derived"
     },
     {
       "id": "art-0110",
@@ -2742,7 +5296,8 @@
       "est_tokens": 13252,
       "inline_tokens": 0,
       "loading_mode": "external_ledger",
-      "epistemic_state": "S4"
+      "epistemic_state": "S4",
+      "evidence_tier": "static_derived"
     },
     {
       "id": "art-0111",
@@ -2756,7 +5311,8 @@
       "est_tokens": 12047,
       "inline_tokens": 0,
       "loading_mode": "external_ledger",
-      "epistemic_state": "S4"
+      "epistemic_state": "S4",
+      "evidence_tier": "static_derived"
     },
     {
       "id": "art-0112",
@@ -2770,7 +5326,8 @@
       "est_tokens": 222871,
       "inline_tokens": 0,
       "loading_mode": "external_ledger",
-      "epistemic_state": "S4"
+      "epistemic_state": "S4",
+      "evidence_tier": "static_derived"
     },
     {
       "id": "art-0113",
@@ -2780,11 +5337,12 @@
       "kind": "sqlite_summaries",
       "name": "conversation_summaries.db",
       "path_display": "~/.gemini/antigravity-cli/conversation_summaries.db",
-      "bytes": 33083392,
-      "est_tokens": 9730409,
+      "bytes": 33128448,
+      "est_tokens": 9743661,
       "inline_tokens": 0,
       "loading_mode": "external_ledger",
-      "epistemic_state": "S4"
+      "epistemic_state": "S4",
+      "evidence_tier": "static_derived"
     },
     {
       "id": "art-0114",
@@ -2794,11 +5352,12 @@
       "kind": "history_jsonl",
       "name": "history.jsonl",
       "path_display": "~/.gemini/antigravity-cli/history.jsonl",
-      "bytes": 529319,
-      "est_tokens": 155682,
+      "bytes": 530907,
+      "est_tokens": 156149,
       "inline_tokens": 0,
       "loading_mode": "external_ledger",
-      "epistemic_state": "S4"
+      "epistemic_state": "S4",
+      "evidence_tier": "static_derived"
     },
     {
       "id": "art-0115",
@@ -2812,7 +5371,8 @@
       "est_tokens": 49,
       "inline_tokens": 0,
       "loading_mode": "runtime_gate",
-      "epistemic_state": "S2"
+      "epistemic_state": "S2",
+      "evidence_tier": "static_derived"
     },
     {
       "id": "art-0116",
@@ -2826,7 +5386,8 @@
       "est_tokens": 46,
       "inline_tokens": 0,
       "loading_mode": "runtime_gate",
-      "epistemic_state": "S1"
+      "epistemic_state": "S1",
+      "evidence_tier": "static_derived"
     },
     {
       "id": "art-0117",
@@ -2840,7 +5401,8 @@
       "est_tokens": 82,
       "inline_tokens": 0,
       "loading_mode": "runtime_gate",
-      "epistemic_state": "S2"
+      "epistemic_state": "S2",
+      "evidence_tier": "static_derived"
     },
     {
       "id": "art-0118",
@@ -2854,7 +5416,8 @@
       "est_tokens": 53,
       "inline_tokens": 0,
       "loading_mode": "event_hook",
-      "epistemic_state": "S2"
+      "epistemic_state": "S2",
+      "evidence_tier": "static_derived"
     },
     {
       "id": "art-0119",
@@ -2868,7 +5431,8 @@
       "est_tokens": 53,
       "inline_tokens": 0,
       "loading_mode": "event_hook",
-      "epistemic_state": "S2"
+      "epistemic_state": "S2",
+      "evidence_tier": "static_derived"
     },
     {
       "id": "art-0120",
@@ -2882,7 +5446,8 @@
       "est_tokens": 53,
       "inline_tokens": 0,
       "loading_mode": "event_hook",
-      "epistemic_state": "S2"
+      "epistemic_state": "S2",
+      "evidence_tier": "static_derived"
     },
     {
       "id": "art-0121",
@@ -2896,7 +5461,8 @@
       "est_tokens": 53,
       "inline_tokens": 0,
       "loading_mode": "event_hook",
-      "epistemic_state": "S2"
+      "epistemic_state": "S2",
+      "evidence_tier": "static_derived"
     },
     {
       "id": "art-0122",
@@ -2910,7 +5476,8 @@
       "est_tokens": 53,
       "inline_tokens": 0,
       "loading_mode": "event_hook",
-      "epistemic_state": "S2"
+      "epistemic_state": "S2",
+      "evidence_tier": "static_derived"
     },
     {
       "id": "art-0123",
@@ -2924,7 +5491,8 @@
       "est_tokens": 159,
       "inline_tokens": 0,
       "loading_mode": "event_hook",
-      "epistemic_state": "S2"
+      "epistemic_state": "S2",
+      "evidence_tier": "static_derived"
     },
     {
       "id": "art-0124",
@@ -2938,7 +5506,8 @@
       "est_tokens": 53,
       "inline_tokens": 0,
       "loading_mode": "event_hook",
-      "epistemic_state": "S2"
+      "epistemic_state": "S2",
+      "evidence_tier": "static_derived"
     },
     {
       "id": "art-0125",
@@ -2952,7 +5521,8 @@
       "est_tokens": 53,
       "inline_tokens": 0,
       "loading_mode": "event_hook",
-      "epistemic_state": "S2"
+      "epistemic_state": "S2",
+      "evidence_tier": "static_derived"
     },
     {
       "id": "art-0126",
@@ -2966,7 +5536,8 @@
       "est_tokens": 53,
       "inline_tokens": 0,
       "loading_mode": "event_hook",
-      "epistemic_state": "S2"
+      "epistemic_state": "S2",
+      "evidence_tier": "static_derived"
     },
     {
       "id": "art-0127",
@@ -2980,7 +5551,8 @@
       "est_tokens": 106,
       "inline_tokens": 0,
       "loading_mode": "event_hook",
-      "epistemic_state": "S2"
+      "epistemic_state": "S2",
+      "evidence_tier": "static_derived"
     },
     {
       "id": "art-0128",
@@ -2994,7 +5566,8 @@
       "est_tokens": 71,
       "inline_tokens": 0,
       "loading_mode": "event_hook",
-      "epistemic_state": "S2"
+      "epistemic_state": "S2",
+      "evidence_tier": "static_derived"
     },
     {
       "id": "art-0129",
@@ -3008,7 +5581,8 @@
       "est_tokens": 47,
       "inline_tokens": 0,
       "loading_mode": "event_hook",
-      "epistemic_state": "S2"
+      "epistemic_state": "S2",
+      "evidence_tier": "static_derived"
     },
     {
       "id": "art-0130",
@@ -3022,7 +5596,8 @@
       "est_tokens": 47,
       "inline_tokens": 0,
       "loading_mode": "event_hook",
-      "epistemic_state": "S2"
+      "epistemic_state": "S2",
+      "evidence_tier": "static_derived"
     },
     {
       "id": "art-0131",
@@ -3036,7 +5611,8 @@
       "est_tokens": 47,
       "inline_tokens": 0,
       "loading_mode": "event_hook",
-      "epistemic_state": "S2"
+      "epistemic_state": "S2",
+      "evidence_tier": "static_derived"
     },
     {
       "id": "art-0132",
@@ -3050,7 +5626,8 @@
       "est_tokens": 47,
       "inline_tokens": 0,
       "loading_mode": "event_hook",
-      "epistemic_state": "S2"
+      "epistemic_state": "S2",
+      "evidence_tier": "static_derived"
     }
   ],
   "shadow_conflicts": [],
@@ -3796,10 +6373,10 @@
   },
   "vessel_profiles": [
     {
-      "id": "chatgpt-app",
-      "name": "ChatGPT App / Web",
+      "id": "chatgpt-web",
+      "name": "ChatGPT Web / Cloud Chat",
       "vessel": "V1",
-      "summary_ko": "벤더가 시스템 프롬프트·메모리·샌드박스를 완전 통제하며 사용자는 커스텀 지침과 커넥터만 제한적으로 만지는 닫힌 GUI 그릇.",
+      "summary_ko": "벤더가 시스템 프롬프트·메모리·샌드박스를 완전 통제하며 커스텀 지침과 클라우드 커넥터만 제한 개방하는 닫힌 그릇.",
       "axes": {
         "C1": "locked",
         "C2": "semi_open",
@@ -3810,40 +6387,106 @@
         "C7": "locked"
       },
       "scores": {
-        "openness": 20,
-        "observability": 15,
-        "isolation": 85,
-        "corpus_control": 20,
-        "automation": 25
+        "openness": 26,
+        "observability": 24,
+        "isolation": 80,
+        "corpus_control": 24,
+        "automation": 24
       }
     },
     {
-      "id": "claude-desktop",
-      "name": "Claude Desktop / Cowork",
+      "id": "claude-desktop-chat",
+      "name": "Claude Desktop Chat",
       "vessel": "V1",
-      "summary_ko": "GUI 앱이지만 claude_desktop_config.json을 통해 로컬 MCP와 신뢰 폴더(Cowork)를 부분 개방한 하이브리드 소비자 그릇.",
+      "summary_ko": "클라우드 웹뷰 채팅 기반에 단일 사용자 claude_desktop_config.json MCP만 연결되고 로컬 CLAUDE.md·훅이 없는 그릇.",
+      "axes": {
+        "C1": "locked",
+        "C2": "locked",
+        "C3": "semi_open",
+        "C4": "semi_open",
+        "C5": "locked",
+        "C6": "locked",
+        "C7": "locked"
+      },
+      "scores": {
+        "openness": 26,
+        "observability": 24,
+        "isolation": 84,
+        "corpus_control": 24,
+        "automation": 24
+      }
+    },
+    {
+      "id": "claude-cowork-vm",
+      "name": "Claude Cowork (Local VM)",
+      "vessel": "V1",
+      "summary_ko": "claude-code-vm 격리 가상머신에 명시적 승인 폴더만 마운트하고 브라우저 도구·예약 루틴을 돌리는 하이브리드 앱 그릇.",
       "axes": {
         "C1": "locked",
         "C2": "semi_open",
         "C3": "progressive",
-        "C4": "sovereign",
+        "C4": "semi_open",
         "C5": "semi_open",
         "C6": "semi_open",
         "C7": "locked"
       },
       "scores": {
-        "openness": 45,
-        "observability": 35,
-        "isolation": 75,
-        "corpus_control": 40,
-        "automation": 45
+        "openness": 47,
+        "observability": 36,
+        "isolation": 76,
+        "corpus_control": 47,
+        "automation": 36
+      }
+    },
+    {
+      "id": "claude-desktop-code",
+      "name": "Claude Desktop Code Tab",
+      "vessel": "V2",
+      "summary_ko": "앱 내장 claude-code 바이너리와 관리 Git 워크트리(git-worktrees.json)로 구동되는 GUI 코딩 호스트.",
+      "axes": {
+        "C1": "locked",
+        "C2": "sovereign",
+        "C3": "progressive",
+        "C4": "sovereign",
+        "C5": "sovereign",
+        "C6": "sovereign",
+        "C7": "semi_open"
+      },
+      "scores": {
+        "openness": 78,
+        "observability": 83,
+        "isolation": 86,
+        "corpus_control": 64,
+        "automation": 83
+      }
+    },
+    {
+      "id": "chatgpt-codex-app",
+      "name": "ChatGPT / Codex Desktop App",
+      "vessel": "V2",
+      "summary_ko": "com.openai.codex 번들 내부에 별도 codex-cli·cua_node·브라우저 앱을 품고 app-server로 통신하는 데스크톱 워크스페이스.",
+      "axes": {
+        "C1": "locked",
+        "C2": "sovereign",
+        "C3": "progressive",
+        "C4": "sovereign",
+        "C5": "sovereign",
+        "C6": "sovereign",
+        "C7": "semi_open"
+      },
+      "scores": {
+        "openness": 78,
+        "observability": 83,
+        "isolation": 86,
+        "corpus_control": 64,
+        "automation": 83
       }
     },
     {
       "id": "antigravity-app",
       "name": "Antigravity App (IDE)",
       "vessel": "V2",
-      "summary_ko": "Plan/Execute 이원 모델 교대, 아티팩트 브레인, 20k 룰 예산 강등(O5), Lazy MCP, 네이티브 서브에이전트가 통합된 워크스페이스 그릇.",
+      "summary_ko": "Plan/Execute 이원 모델 교대, 아티팩트 브레인, 20k 룰 예산 강등(O5), Lazy MCP, 네이티브 서브에이전트가 통합된 IDE 호스트.",
       "axes": {
         "C1": "locked",
         "C2": "sovereign",
@@ -3854,16 +6497,16 @@
         "C7": "sovereign"
       },
       "scores": {
-        "openness": 82,
-        "observability": 88,
-        "isolation": 82,
-        "corpus_control": 88,
-        "automation": 92
+        "openness": 74,
+        "observability": 93,
+        "isolation": 86,
+        "corpus_control": 64,
+        "automation": 93
       }
     },
     {
       "id": "claude-cli",
-      "name": "Claude Code CLI (2.1)",
+      "name": "Claude Code CLI (Host)",
       "vessel": "V3",
       "summary_ko": "10종 라이프사이클 훅(O4), 프리픽스 스냅샷(O6), --bare/--safe-mode/--restricted 절단(O7)을 제공하는 주권형 터미널 하네스.",
       "axes": {
@@ -3876,16 +6519,16 @@
         "C7": "sovereign"
       },
       "scores": {
-        "openness": 94,
-        "observability": 90,
-        "isolation": 84,
-        "corpus_control": 95,
-        "automation": 92
+        "openness": 86,
+        "observability": 100,
+        "isolation": 86,
+        "corpus_control": 76,
+        "automation": 100
       }
     },
     {
       "id": "agy-cli",
-      "name": "Antigravity CLI (agy 1.6)",
+      "name": "Antigravity CLI (agy Host)",
       "vessel": "V3",
       "summary_ko": "5단계 우선순위 탐색, 24KB/20k 토큰 강등(O5), ACP stdio 서버, --process-per-session 격리를 갖춘 멀티런타임 CLI 하네스.",
       "axes": {
@@ -3898,18 +6541,18 @@
         "C7": "sovereign"
       },
       "scores": {
-        "openness": 92,
-        "observability": 94,
-        "isolation": 88,
-        "corpus_control": 94,
-        "automation": 94
+        "openness": 82,
+        "observability": 93,
+        "isolation": 86,
+        "corpus_control": 76,
+        "automation": 93
       }
     },
     {
       "id": "codex-cli",
-      "name": "OpenAI Codex CLI (0.172)",
+      "name": "OpenAI Codex CLI (Host)",
       "vessel": "V3",
-      "summary_ko": "config.toml, 167 피처 플래그, SQLite 상태·기억·목표 원장, app-server 데몬 및 샌드박스 실행을 결합한 터미널 하네스.",
+      "summary_ko": "config.toml, 32KiB AGENTS.md, SQLite 상태·스폰 엣지 원장, Seatbelt 샌드박스·prefix_rule을 결합한 터미널 하네스.",
       "axes": {
         "C1": "semi_open",
         "C2": "sovereign",
@@ -3920,18 +6563,18 @@
         "C7": "semi_open"
       },
       "scores": {
-        "openness": 88,
-        "observability": 85,
-        "isolation": 90,
-        "corpus_control": 86,
-        "automation": 88
+        "openness": 86,
+        "observability": 83,
+        "isolation": 86,
+        "corpus_control": 76,
+        "automation": 83
       }
     },
     {
       "id": "herdr-substrate",
       "name": "herdr / Harnel L5 Substrate",
       "vessel": "V4",
-      "summary_ko": "모델을 직접 호출하지 않고 Ghostty VT·비재사용 패인 ID(wN:pM)·PTY·장비 감독으로 다수 CLI 에이전트를 관제하는 하부 기판.",
+      "summary_ko": "모델을 직접 호출하지 않고 PTY·비재사용 패인 ID·소켓 리스·장비 감독으로 다수 CLI 에이전트를 관제하는 하부 기판.",
       "axes": {
         "C1": "amputated",
         "C2": "amputated",
@@ -3942,16 +6585,16 @@
         "C7": "substrate"
       },
       "scores": {
-        "openness": 90,
-        "observability": 92,
-        "isolation": 92,
-        "corpus_control": 10,
-        "automation": 95
+        "openness": 60,
+        "observability": 72,
+        "isolation": 95,
+        "corpus_control": 52,
+        "automation": 72
       }
     },
     {
       "id": "spawned-subagent",
-      "name": "Spawned Subagent (P4 / harnist roles)",
+      "name": "Spawned Subagent (P4 / --bare)",
       "vessel": "V5",
       "summary_ko": "부모의 훅·자동 메모리·전역 규칙을 절단(P4/O7)하고 명시적 태스크 패킷과 배타적 소유 경로만 남긴 초경량 격리 워커.",
       "axes": {
@@ -3964,11 +6607,11 @@
         "C7": "amputated"
       },
       "scores": {
-        "openness": 75,
-        "observability": 86,
-        "isolation": 98,
-        "corpus_control": 98,
-        "automation": 90
+        "openness": 50,
+        "observability": 51,
+        "isolation": 92,
+        "corpus_control": 51,
+        "automation": 67
       }
     }
   ],
@@ -3980,7 +6623,7 @@
       "description_ko": "기본 대화형 세션(P1 Carry). 모든 전역·워크스페이스 규칙, 스킬 메타, 플러그인, 훅, MCP가 활성화됨.",
       "kept_count": 132,
       "amputated_count": 0,
-      "kept_inline_tokens": 31928,
+      "kept_inline_tokens": 61430,
       "amputated_inline_tokens": 0,
       "amputated_potential_tokens": 0,
       "kept_axes": [
@@ -4001,15 +6644,15 @@
       "description_ko": "훅·LSP·플러그인·자동 메모리·CLAUDE.md 자동 탐색을 전부 절단(P4/O7)하고 명시적 프롬프트만 남김.",
       "kept_count": 1,
       "amputated_count": 131,
-      "kept_inline_tokens": 6471,
+      "kept_inline_tokens": 35973,
       "amputated_inline_tokens": 25457,
-      "amputated_potential_tokens": 31146742,
+      "amputated_potential_tokens": 31160461,
       "kept_axes": [
         "C1"
       ],
       "amputated_sample": [
-        "C1:Antigravity Core + Plan/Execute Protocol",
-        "C1:Codex CLI Core + Feature Flag Matrix",
+        "C1:Antigravity Core + Plan/Execute (716 brains)",
+        "C1:Codex CLI Core (2441 threads, 4 tools/turn)",
         "C2:CLAUDE.md",
         "C2:GEMINI.md",
         "C2:AGENTS.md",
@@ -4029,16 +6672,16 @@
       "description_ko": "명령 실행 도구·WebFetch·user/project/local 설정을 제거하고 관리 정책과 작업 폴더 경계만 유지.",
       "kept_count": 4,
       "amputated_count": 128,
-      "kept_inline_tokens": 6471,
+      "kept_inline_tokens": 35973,
       "amputated_inline_tokens": 25457,
-      "amputated_potential_tokens": 31146565,
+      "amputated_potential_tokens": 31160284,
       "kept_axes": [
         "C1",
         "C6"
       ],
       "amputated_sample": [
-        "C1:Antigravity Core + Plan/Execute Protocol",
-        "C1:Codex CLI Core + Feature Flag Matrix",
+        "C1:Antigravity Core + Plan/Execute (716 brains)",
+        "C1:Codex CLI Core (2441 threads, 4 tools/turn)",
         "C2:CLAUDE.md",
         "C2:GEMINI.md",
         "C2:AGENTS.md",
@@ -4059,15 +6702,15 @@
       "kept_count": 3,
       "amputated_count": 129,
       "kept_inline_tokens": 9461,
-      "amputated_inline_tokens": 22467,
-      "amputated_potential_tokens": 31143752,
+      "amputated_inline_tokens": 51969,
+      "amputated_potential_tokens": 31186973,
       "kept_axes": [
         "C1",
         "C2"
       ],
       "amputated_sample": [
-        "C1:Claude Code Base Prompt + Snapshot Policy",
-        "C1:Codex CLI Core + Feature Flag Matrix",
+        "C1:Claude Code Base Prefix (lens median across 300 traces)",
+        "C1:Codex CLI Core (2441 threads, 4 tools/turn)",
         "C2:CLAUDE.md",
         "C2:AGENTS.md",
         "C2:CLAUDE.md",
@@ -4087,9 +6730,9 @@
       "description_ko": "Git worktree + SHA-256 배타적 소유 경로 + 역할별 슬리밍. 불필요한 전역 플러그인·메모리 절단(P4).",
       "kept_count": 8,
       "amputated_count": 124,
-      "kept_inline_tokens": 20510,
+      "kept_inline_tokens": 50012,
       "amputated_inline_tokens": 11418,
-      "amputated_potential_tokens": 31132526,
+      "amputated_potential_tokens": 31146245,
       "kept_axes": [
         "C1",
         "C2",
@@ -4188,8 +6831,8 @@
   "diagnostics": [],
   "summary": {
     "total_artifacts": 132,
-    "total_inline_tokens": 31928,
-    "total_potential_tokens": 31153213,
+    "total_inline_tokens": 61430,
+    "total_potential_tokens": 31196434,
     "c2_rules_budget_pct": 33.8,
     "c3_progressive_savings_pct": 97.8,
     "shadow_conflict_count": 0,
@@ -4199,8 +6842,13 @@
     "drifted_copies_count": 0,
     "broken_stubs_count": 0,
     "vendor_builtin_variants_count": 1,
+    "app_binary_drift_count": 2,
+    "s4_used_artifacts_count": 58,
+    "empirical_observed_artifacts_count": 64,
+    "diet_unused_count": 21,
     "suite_repos_detected": 6,
     "cli_installed_count": 3,
+    "scan_duration_ms": 3114,
     "zero_secret_verified": true,
     "nda_safe": true
   }

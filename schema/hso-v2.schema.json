@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://hso.dev/schema/hso-v2.schema.json",
-  "title": "Harness Standard Ontology (HSO v2.0) — Dominic Harness Suite Unified Scan",
+  "title": "Harness Standard Ontology (HSO v2.1) — Stage 2 Empirical Unified Scan",
   "type": "object",
   "required": [
     "schema_version",
@@ -12,6 +12,9 @@
     "rosetta_stone",
     "spawn_rules_matrix",
     "runtimes",
+    "app_vs_cli",
+    "empirical_s3_s4",
+    "epistemic_funnel",
     "corpus_axes",
     "artifacts",
     "shadow_conflicts",
@@ -22,7 +25,7 @@
     "summary"
   ],
   "properties": {
-    "schema_version": { "type": "string", "const": "hso-v2.0" },
+    "schema_version": { "type": "string", "enum": ["hso-v2.0", "hso-v2.1"] },
     "generated_at": { "type": "string" },
     "workspace": { "type": "string" },
     "ontology": {
@@ -40,9 +43,21 @@
     "suite_projects": { "type": "array", "minItems": 6 },
     "rosetta_stone": { "type": "array", "minItems": 10 },
     "spawn_rules_matrix": { "type": "object" },
+    "app_vs_cli": {
+      "type": "object",
+      "required": ["vendors", "binary_drift_count", "dimension_matrix"]
+    },
+    "empirical_s3_s4": {
+      "type": "object",
+      "required": ["claude", "codex", "agy", "top_skills", "top_mcps"]
+    },
+    "epistemic_funnel": {
+      "type": "object",
+      "required": ["stages", "by_runtime", "diet_summary", "diet_table"]
+    },
     "skill_drift": {
       "type": "object",
-      "required": ["linked_shared", "duplicated_identical", "drifted_copies"]
+      "required": ["linked_shared", "stubbed_by_harnist", "duplicated_identical", "drifted_copies", "vendor_builtin_variants", "broken_stubs"]
     }
   }
 }

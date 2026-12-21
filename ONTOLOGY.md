@@ -1,8 +1,8 @@
 # Harness Standard Ontology (HSO v2.0) — 공식 표준 명세서
 
-- **표준 버전**: `hso-v2.0` (Dominic Harness Suite 5대 프로젝트 통합 정렬판)
+- **표준 버전**: `hso-v2.1` (Stage 2 동적 앱-번들 해부 · 멀티런타임 `S1`-`S4` 실측 엔진)
 - **작성일**: 2026-12-21
-- **기계 가독 스키마**: `schema/hso-v2.schema.json`, `schema/hso-v2.context.jsonld` (v1 하위 호환 유지)
+- **기계 가독 스키마**: `schema/hso-v2.schema.json`, `schema/hso-v2.context.jsonld` (`hso-v2.0` / `hso-v2.1` 호환)
 - **스위트 통합 매핑**: `SUITE_ALIGNMENT.md` (`harness-ontology` · `harness-map` · `harnist` · `harnel` · `foundry-doctor`)
 - **실측 엔진**: `harness_xray.py` (Python 3.9+ 표준 라이브러리 전용, Zero-Secret)
 
@@ -164,4 +164,13 @@ flowchart TB
   S3 --> F2
 ```
 
-이 3층 정렬이 완성됨으로써 **"시스템 엔진(Harnel 배치 + HSO v1.0 코퍼스 표준 + foundry-doctor 게이트)"**과 **"아이템 엔진(실제 도메인 제품·리서치·비즈니스 가설)"**의 경계가 완전히 투명해진다. 더 이상 하네스는 추상적 유행어가 아니라, 좌표(`V`, `C`, `O`, `T`)와 바이트·토큰 수로 정밀하게 측정하고 절단하고 검증할 수 있는 공학적 실체다.
+이 3층 정렬이 완성됨으로써 **"시스템 엔진(Harnel 배치 + HSO v2.1 코퍼스 표준 + foundry-doctor 게이트)"**과 **"아이템 엔진(실제 도메인 제품·리서치·비즈니스 가설)"**의 경계가 완전히 투명해진다.
+
+---
+
+## 5. Stage 2 동적 실측 계층 (`hso-v2.1`: App-vs-CLI 물리 해부 및 `S1`-`S4` 원장 실증)
+
+1단계 정적 선언 목록(`S1 Declared`)과 추정치에서 벗어나, `hso-v2.1` 스캐너(`harness_xray.py`)는 다음 두 가지 결정론적 실측 레이어를 외부 의존성과 모델 호출 없이 로컬에서 직접 수집한다.
+
+1. **macOS 앱 번들 대 호스트 CLI 물리 해부 (`app_vs_cli`)**: `plistlib`로 `Claude.app`, `ChatGPT.app`, `Antigravity.app` 번들과 내부 리소스를 직접 판독해, Claude 앱의 3대 하위 그릇(`Chat` · `Cowork claude-code-vm` · `Desktop Code Tab`)과 ChatGPT 앱(`com.openai.codex`) 내부 번들 `codex-cli`·`cua_node`·`codex-browser-app`를 호스트 CLI 버전과 대조해 실제 **바이너리 드리프트(`binary_drift`)**를 판정한다.
+2. **3대 런타임 `S3`/`S4` 실측 원장 채굴 (`empirical_s3_s4` & `epistemic_funnel`)**: Claude `lens` JSONL 트레이스(첫 턴 토큰 중앙값/p90, 캐시 적중률, TTFT, 섹션별 `attachment` 문자 수) 및 프로젝트 세션 `tool_use` 호출, Codex `state_5.sqlite` 읽기 전용 스레드·샌드박스 정책·`thread_spawn_edges` 및 롤아웃 `model_context_window`(2% 스킬 예산), Antigravity `transcript.jsonl`의 Plan/Execute 스텝과 `SKILL.md`·`call_mcp_tool`·`invoke_subagent` 호출을 통합해 `S1 Declared -> S2 Applied -> S3 Exposed -> S4 Used` 전환 퍼널과 크로스런타임 Harnist 감량 판정(`common` / `narrow` / `unused_observed`)을 산출한다. 모든 아티팩트에는 `evidence_tier`(`empirical_observed` / `static_derived` / `heuristic_fallback`)를 정직하게 표기한다.

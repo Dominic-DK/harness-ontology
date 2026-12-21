@@ -13,9 +13,9 @@
   <a href="schema/hso-v2.schema.json">JSON Schema</a>
 </p>
 
-# Harness Standard Ontology (HSO v2.0)
+# Harness Standard Ontology (HSO v2.1)
 
-**Harness Standard Ontology (HSO v2.0)** 将长期停留在抽象讨论中的 **“AI 智能体 Harness（执行框架/束缚层）”** 概念标准化为一套确定性的正交本体论与本地实测 X-Ray 扫描器。
+**Harness Standard Ontology (HSO v2.1)** 将长期停留在抽象讨论中的 **“AI 智能体 Harness（执行框架/束缚层）”** 概念标准化为一套确定性的正交本体论与 Stage 2 动态实测 X-Ray 扫描器（支持 macOS 桌面应用包与宿主 CLI 二进制漂移剖析，以及基于 Claude `lens`、Codex `state_5.sqlite` 与 Antigravity 转录日志的 `S1`-`S4` 实测）。
 
 即使是同一个模型，在桌面消费级应用（ChatGPT / Claude Desktop）、智能体 IDE（Antigravity / Cursor）、第一方主权 CLI（`claude`、`agy`、`codex`）、多路复用/监督基板（`herdr`、`tmux`、Harnel L5）或临时派生子智能体中运行时，影响推理的语料与控制边界也截然不同。HSO v2.0 将这些要素固定在同一套坐标系内：
 

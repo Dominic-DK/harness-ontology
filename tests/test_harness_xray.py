@@ -20,6 +20,7 @@ READMES = (
 SECRET_RE = re.compile(
     r"(sk-ant-[A-Za-z0-9_-]{16,}|sk-proj-[A-Za-z0-9_-]{16,}|AIza[0-9A-Za-z_-]{20,}|ghp_[A-Za-z0-9]{20,}|gho_[A-Za-z0-9]{20,}|Bearer\s+[A-Za-z0-9._-]{20,})"
 )
+UUID_RE = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}", re.IGNORECASE)
 
 
 class TestHarnessOntologyV2(unittest.TestCase):
@@ -29,7 +30,8 @@ class TestHarnessOntologyV2(unittest.TestCase):
         cls.html = ATLAS_HTML.read_text(encoding="utf-8")
 
     def test_ontology_v2_completeness(self) -> None:
-        self.assertEqual(self.scan["schema_version"], "hso-v2.0")
+        self.assertIn(self.scan["schema_version"], ("hso-v2.0", "hso-v2.1"))
+        self.assertEqual(self.scan["schema_version"], "hso-v2.1")
         ont = self.scan["ontology"]
         self.assertEqual([v["id"] for v in ont["vessels"]], ["V1", "V2", "V3", "V4", "V5"])
         self.assertEqual([c["id"] for c in ont["corpus_axes"]], ["C1", "C2", "C3", "C4", "C5", "C6", "C7"])
@@ -40,6 +42,30 @@ class TestHarnessOntologyV2(unittest.TestCase):
         self.assertEqual(len(self.scan["suite_projects"]), 6)
         self.assertGreaterEqual(len(self.scan["rosetta_stone"]), 10)
         self.assertEqual(set(self.scan["spawn_rules_matrix"].keys()), {"main", "fork", "subagent", "teammate", "headless"})
+        self.assertGreaterEqual(len(self.scan["vessel_profiles"]), 10)
+
+    def test_stage2_app_vs_cli_dissection(self) -> None:
+        avc = self.scan["app_vs_cli"]
+        vendors = {v["vendor"]: v for v in avc["vendors"]}
+        self.assertEqual(set(vendors.keys()), {"anthropic", "openai", "google"})
+        anth_subs = {sv["id"] for sv in vendors["anthropic"]["sub_vessels"]}
+        self.assertEqual(anth_subs, {"claude-desktop-chat", "claude-cowork-vm", "claude-desktop-code-tab"})
+        self.assertEqual(len(avc["dimension_matrix"]), 5)
+
+    def test_stage2_empirical_s3_s4_and_funnel(self) -> None:
+        emp = self.scan["empirical_s3_s4"]
+        self.assertEqual(set(emp.keys()) >= {"claude", "codex", "agy", "top_skills", "top_mcps"}, True)
+        funnel = self.scan["epistemic_funnel"]
+        stages = {st["id"]: st["count"] for st in funnel["stages"]}
+        self.assertGreaterEqual(stages["S1"], stages["S2"])
+        self.assertGreaterEqual(stages["S2"], stages["S3"])
+        self.assertGreaterEqual(stages["S3"], stages["S4"])
+        self.assertGreater(stages["S4"], 0)
+        for art in self.scan["artifacts"]:
+            self.assertIn(art["evidence_tier"], ("empirical_observed", "static_derived", "heuristic_fallback"))
+            if art["axis"] == "C3" and art["kind"] in ("skill", "harnist_stub"):
+                self.assertIn("s4_usage", art.get("meta") or {})
+        self.assertLess(self.scan["summary"]["scan_duration_ms"], 5000)
 
     def test_skill_drift_and_zero_broken_stubs(self) -> None:
         drift = self.scan["skill_drift"]
@@ -62,6 +88,7 @@ class TestHarnessOntologyV2(unittest.TestCase):
         raw_json = LIVE_SCAN.read_text(encoding="utf-8")
         self.assertNotIn("/Users/", raw_json)
         self.assertNotIn("/Users/", self.html)
+        self.assertIsNone(UUID_RE.search(raw_json), "Raw UUID leaked in NDA-safe live-scan.json")
 
     def test_zero_secret_invariant(self) -> None:
         for path in (LIVE_SCAN, ATLAS_HTML, ONTOLOGY_MD, SUITE_MD, *READMES):

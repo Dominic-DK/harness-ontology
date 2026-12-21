@@ -16,14 +16,19 @@ import datetime as dt
 import hashlib
 import json
 import os
+import plistlib
 import re
 import shutil
+import sqlite3
+import statistics
 import subprocess
 import sys
+import time
+from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 
-SCHEMA_VERSION = "hso-v2.0"
+SCHEMA_VERSION = "hso-v2.1"
 AGY_RULE_FILE_CAP_BYTES = 24_000
 AGY_RULES_BUDGET_TOKENS = 20_000
 
@@ -534,10 +539,624 @@ def probe_runtimes(home: Path) -> dict[str, Any]:
     return runtimes
 
 
-def collect_artifacts(workspace: Path, home: Path) -> tuple[list[dict[str, Any]], list[dict[str, Any]], dict[str, list[dict[str, Any]]], list[str]]:
+def _safe_median(values: list[float | int]) -> float:
+    return round(float(statistics.median(values)), 1) if values else 0.0
+
+
+def _safe_percentile(values: list[float | int], pct: float) -> float:
+    if not values:
+        return 0.0
+    s = sorted(values)
+    idx = min(len(s) - 1, max(0, int(round((pct / 100.0) * (len(s) - 1)))))
+    return round(float(s[idx]), 1)
+
+
+def _read_plist_version(app_path: Path) -> tuple[bool, str, str]:
+    plist_p = app_path / "Contents" / "Info.plist"
+    if not plist_p.is_file():
+        return False, "", ""
+    try:
+        data = plistlib.loads(plist_p.read_bytes())
+        return (
+            True,
+            str(data.get("CFBundleIdentifier") or ""),
+            str(data.get("CFBundleShortVersionString") or data.get("CFBundleVersion") or ""),
+        )
+    except Exception:
+        return True, "", "unreadable"
+
+
+def _extract_semver(text: str) -> str:
+    m = re.search(r"(\d+\.\d+\.\d+(?:[-+][A-Za-z0-9.]+)?)", text or "")
+    return m.group(1) if m else ""
+
+
+def _latest_subdir_version(parent: Path) -> str:
+    if not parent.is_dir():
+        return ""
+    vers = [p.name for p in parent.iterdir() if p.is_dir() and re.match(r"^\d+\.\d+", p.name)]
+    if not vers:
+        return ""
+    vers.sort(key=lambda v: [int(x) if x.isdigit() else x for x in re.split(r"([0-9]+)", v)])
+    return vers[-1]
+
+
+def probe_app_vs_cli_dissection(home: Path, runtimes: dict[str, Any]) -> dict[str, Any]:
+    """Dissect macOS Desktop App bundles vs Host CLIs without exposing secrets or account IDs."""
+    apps_support = home / "Library" / "Application Support"
+
+    # 1. Anthropic: Claude.app (3 physical sub-vessels) vs host claude CLI
+    cl_installed, cl_bid, cl_app_ver = _read_plist_version(Path("/Applications/Claude.app"))
+    cl_sup = apps_support / "Claude"
+    cl_cfg, _ = safe_read_json(cl_sup / "claude_desktop_config.json")
+    cl_cfg = cl_cfg if isinstance(cl_cfg, dict) else {}
+    cl_prefs = cl_cfg.get("preferences") if isinstance(cl_cfg.get("preferences"), dict) else {}
+    cl_desktop_mcp_cnt = len(cl_cfg.get("mcpServers") or {}) if isinstance(cl_cfg.get("mcpServers"), dict) else 0
+    cl_artifacts_installed = (cl_sup / "artifact-apps-installed.json").is_file()
+    cl_vm_ver = _latest_subdir_version(cl_sup / "claude-code-vm")
+    cl_code_ver = _latest_subdir_version(cl_sup / "claude-code")
+    cl_trusted_cnt = len(cl_prefs.get("localAgentModeTrustedFolders") or []) if isinstance(cl_prefs.get("localAgentModeTrustedFolders"), list) else 0
+    cl_remote_grants = len(cl_prefs.get("remoteSessionFolderGrants") or {}) if isinstance(cl_prefs.get("remoteSessionFolderGrants"), (dict, list)) else 0
+    cl_wt_data, _ = safe_read_json(cl_sup / "git-worktrees.json")
+    cl_wt_cnt = len(cl_wt_data) if isinstance(cl_wt_data, (dict, list)) else 0
+    cl_host_ver = _extract_semver(runtimes.get("claude", {}).get("version", ""))
+    cl_drift = "single_surface"
+    if cl_code_ver and cl_host_ver:
+        cl_drift = "drifted" if cl_code_ver != cl_host_ver else "synced"
+
+    # 2. OpenAI: ChatGPT.app (com.openai.codex + bundled codex-cli + cua_node) vs host codex CLI
+    oa_installed, oa_bid, oa_app_ver = _read_plist_version(Path("/Applications/ChatGPT.app"))
+    oa_res = Path("/Applications/ChatGPT.app/Contents/Resources")
+    oa_pkg, _ = safe_read_json(oa_res / "codex-cli" / "codex-package.json")
+    oa_pkg = oa_pkg if isinstance(oa_pkg, dict) else {}
+    oa_bundled_ver = str(oa_pkg.get("version") or "")
+    oa_has_cua = (oa_res / "cua_node").exists()
+    oa_sup = apps_support / "Codex"
+    oa_has_browser_app = (oa_sup / "codex-browser-app").exists()
+    oa_has_cua_receipt = (oa_sup / "computer-use-helper.receipt").exists()
+    oa_has_exec_plugins = (oa_sup / "executor-plugins").exists()
+    oa_host_ver = _extract_semver(runtimes.get("codex", {}).get("version", ""))
+    oa_drift = "single_surface"
+    if oa_bundled_ver and oa_host_ver:
+        oa_drift = "drifted" if oa_bundled_ver != oa_host_ver else "synced"
+
+    # 3. Google: Antigravity.app vs host agy CLI
+    gg_installed, gg_bid, gg_app_ver = _read_plist_version(Path("/Applications/Antigravity.app"))
+    gg_host_ver = _extract_semver(runtimes.get("agy", {}).get("version", ""))
+    gg_brain_dir = home / ".gemini" / "antigravity-cli" / "brain"
+    gg_brain_cnt = sum(1 for p in gg_brain_dir.iterdir() if p.is_dir()) if gg_brain_dir.is_dir() else 0
+    gg_drift = "shared_config_dual_surface" if (gg_installed and gg_host_ver) else "single_surface"
+
+    vendors = [
+        {
+            "vendor": "anthropic",
+            "app_name": "Claude.app",
+            "app_installed": cl_installed,
+            "bundle_id": cl_bid or "com.anthropic.claudefordesktop",
+            "app_version": cl_app_ver or "not_installed",
+            "bundled_cli_version": cl_code_ver or "-",
+            "bundled_vm_version": cl_vm_ver or "-",
+            "host_cli_name": "claude",
+            "host_cli_version": cl_host_ver or "not_installed",
+            "binary_drift": cl_drift,
+            "sub_vessels": [
+                {
+                    "id": "claude-desktop-chat",
+                    "label": "Claude Desktop Chat",
+                    "vessel": "V1",
+                    "isolation": "cloud_webview + single-scope claude_desktop_config.json",
+                    "observed": {
+                        "desktop_mcp_servers": cl_desktop_mcp_cnt,
+                        "artifact_apps_registry": cl_artifacts_installed,
+                        "local_claude_md": False,
+                        "lifecycle_hooks": False,
+                    },
+                },
+                {
+                    "id": "claude-cowork-vm",
+                    "label": "Claude Cowork (Local VM)",
+                    "vessel": "V1",
+                    "isolation": f"claude-code-vm ({cl_vm_ver or 'none'}) + explicit trusted folder grants",
+                    "observed": {
+                        "vm_engine_version": cl_vm_ver or "-",
+                        "trusted_folders_count": cl_trusted_cnt,
+                        "remote_folder_grants_count": cl_remote_grants,
+                        "browser_tools_enabled": bool(cl_prefs.get("coworkBrowserToolsEnabled")),
+                        "scheduled_tasks_enabled": bool(cl_prefs.get("coworkScheduledTasksEnabled")),
+                    },
+                },
+                {
+                    "id": "claude-desktop-code-tab",
+                    "label": "Claude Desktop Code Tab",
+                    "vessel": "V2",
+                    "isolation": f"embedded claude-code ({cl_code_ver or 'none'}) + managed git-worktrees",
+                    "observed": {
+                        "embedded_cli_version": cl_code_ver or "-",
+                        "managed_worktrees_count": cl_wt_cnt,
+                        "ccd_scheduled_tasks": bool(cl_prefs.get("ccdScheduledTasksEnabled")),
+                    },
+                },
+            ],
+        },
+        {
+            "vendor": "openai",
+            "app_name": "ChatGPT.app",
+            "app_installed": oa_installed,
+            "bundle_id": oa_bid or "com.openai.codex",
+            "app_version": oa_app_ver or "not_installed",
+            "bundled_cli_version": oa_bundled_ver or "-",
+            "bundled_vm_version": "-",
+            "host_cli_name": "codex",
+            "host_cli_version": oa_host_ver or "not_installed",
+            "binary_drift": oa_drift,
+            "sub_vessels": [
+                {
+                    "id": "chatgpt-desktop-codex",
+                    "label": "ChatGPT / Codex Desktop App",
+                    "vessel": "V2",
+                    "isolation": f"bundle={oa_bid or 'com.openai.codex'} + bundled codex-cli ({oa_bundled_ver or 'none'}) + app-server",
+                    "observed": {
+                        "bundled_codex_version": oa_bundled_ver or "-",
+                        "bundled_target": str(oa_pkg.get("target") or "-"),
+                        "cua_node_bundled": oa_has_cua,
+                        "codex_browser_app": oa_has_browser_app,
+                        "computer_use_helper": oa_has_cua_receipt,
+                        "executor_plugins": oa_has_exec_plugins,
+                    },
+                },
+            ],
+        },
+        {
+            "vendor": "google",
+            "app_name": "Antigravity.app",
+            "app_installed": gg_installed,
+            "bundle_id": gg_bid or "com.google.antigravity",
+            "app_version": gg_app_ver or "not_installed",
+            "bundled_cli_version": "-",
+            "bundled_vm_version": "-",
+            "host_cli_name": "agy",
+            "host_cli_version": gg_host_ver or "not_installed",
+            "binary_drift": gg_drift,
+            "sub_vessels": [
+                {
+                    "id": "antigravity-ide-app",
+                    "label": "Antigravity IDE App",
+                    "vessel": "V2",
+                    "isolation": "IDE GUI + shared ~/.gemini/config + brain artifact ledger",
+                    "observed": {
+                        "app_version": gg_app_ver or "-",
+                        "shared_brain_conversations": gg_brain_cnt,
+                        "shared_rules_and_hooks": True,
+                    },
+                },
+            ],
+        },
+    ]
+
+    dimension_matrix = [
+        {
+            "axis": "C1 · 프롬프트·절단 통제",
+            "desktop_app": "벤더 기본 시스템 프롬프트·계정 메모리 잠금. --bare / --safe-mode 절단 불가.",
+            "sovereign_cli": "claude --system-prompt, --system-prompt-snapshot, --bare, --safe-mode / codex -c 오버라이드.",
+            "local_proof": f"claude host={cl_host_ver or '-'} ({runtimes.get('claude', {}).get('flag_count', 0)} flags) vs Claude.app embedded={cl_code_ver or '-'}",
+        },
+        {
+            "axis": "C2 · CWD 지시 파일 조립",
+            "desktop_app": "일반 채팅은 로컬 규칙 미탐색; Cowork/워크스페이스는 승인 폴더 단위로 고정.",
+            "sovereign_cli": "시작 CWD 기준 상향·하향 조립 (Codex 32KiB AGENTS.md, Claude --setting-sources, AGY 20k 예산 강등).",
+            "local_proof": f"Claude Cowork trusted_folders={cl_trusted_cnt}, remote_grants={cl_remote_grants}",
+        },
+        {
+            "axis": "C3/C4 · MCP·감각 표면",
+            "desktop_app": "단일 사용자 claude_desktop_config.json MCP + 앱 전용 Computer Use(cua_node)·브라우저·아티팩트 UI.",
+            "sovereign_cli": "레포별 .mcp.json 커밋 공유 + --strict-mcp-config / --allowedTools 세션별 도구 잠금.",
+            "local_proof": f"Claude Desktop MCP={cl_desktop_mcp_cnt}, ChatGPT cua_node={oa_has_cua}, browser_app={oa_has_browser_app}",
+        },
+        {
+            "axis": "C6 · 실행 격리·샌드박스",
+            "desktop_app": "Cowork 격리 VM(claude-code-vm) 또는 관리 워크트리(git-worktrees.json) + 시각적 diff 승인.",
+            "sovereign_cli": "호스트 셸 환경 승계 + macOS Seatbelt(codex sandbox) / prefix_rule / claude --restricted.",
+            "local_proof": f"claude-code-vm={cl_vm_ver or '-'}, managed_worktrees={cl_wt_cnt}, codex bundled={oa_bundled_ver or '-'} vs host={oa_host_ver or '-'}",
+        },
+        {
+            "axis": "C7 · 훅·헤드리스 파이프",
+            "desktop_app": "일반 채팅·Cowork에 사용자 라이프사이클 훅·stream-json 무인 파이프 미노출.",
+            "sovereign_cli": "Claude 10종 / AGY 6종 / Codex 4종 훅 + claude -p stream-json/--json-schema, codex exec.",
+            "local_proof": f"Host CLIs installed={sum(1 for k in ('claude','agy','codex') if runtimes.get(k,{}).get('installed'))}/3",
+        },
+    ]
+
+    return {
+        "vendors": vendors,
+        "binary_drift_count": sum(1 for v in vendors if v["binary_drift"] == "drifted"),
+        "dimension_matrix": dimension_matrix,
+    }
+
+
+def _classify_codex_sandbox(raw_policy: str) -> tuple[str, list[str]]:
+    """Normalize Codex sandbox_policy JSON without retaining any raw /Users/... paths."""
+    if not raw_policy:
+        return "unknown", []
+    try:
+        obj = json.loads(raw_policy)
+    except Exception:
+        return "unparsed", []
+    ptype = str(obj.get("type") or "unknown")
+    if ptype == "disabled":
+        return "disabled", []
+    fs = obj.get("file_system") if isinstance(obj.get("file_system"), dict) else {}
+    entries = fs.get("entries") if isinstance(fs.get("entries"), list) else []
+    write_paths: list[str] = []
+    protected_dots: set[str] = set()
+    for ent in entries:
+        if not isinstance(ent, dict):
+            continue
+        acc = str(ent.get("access") or "")
+        pobj = ent.get("path") if isinstance(ent.get("path"), dict) else {}
+        if pobj.get("type") == "path":
+            pval = str(pobj.get("path") or "")
+            if acc == "write":
+                write_paths.append(pval)
+            elif acc == "read":
+                for dot in (".git", ".agents", ".codex", ".aws"):
+                    if pval.endswith(f"/{dot}") or pval.endswith(dot):
+                        protected_dots.add(dot)
+    if not write_paths:
+        return "managed_readonly", sorted(protected_dots)
+    if any(re.match(r"^/Users/[^/]+/?$", wp) for wp in write_paths):
+        return "managed_home_write", sorted(protected_dots)
+    return "managed_workspace_write", sorted(protected_dots)
+
+
+def probe_empirical_s3_s4(home: Path, max_trace_files: int = 300) -> dict[str, Any]:
+    """Mine real S3 (Exposed) and S4 (Used) evidence from Claude lens/projects, Codex SQLite/sessions, and AGY transcripts."""
+    skill_calls: dict[str, Counter[str]] = defaultdict(Counter)
+    skill_contexts: dict[str, set[str]] = defaultdict(set)
+    mcp_calls: dict[str, Counter[str]] = defaultdict(Counter)
+    mcp_contexts: dict[str, set[str]] = defaultdict(set)
+
+    # --- 1. Claude Code: ~/.claude/lens/*.jsonl (S3) + ~/.claude/projects/*/*.jsonl (S4) ---
+    lens_dir = home / ".claude" / "lens"
+    lens_all = sorted(lens_dir.glob("*.jsonl"), key=lambda p: p.stat().st_mtime, reverse=True) if lens_dir.is_dir() else []
+    lens_sampled = lens_all[:max_trace_files]
+    lens_first_turn_tokens: list[int] = []
+    lens_cache_hit_pcts: list[float] = []
+    lens_ttft_ms: list[float] = []
+    lens_attach_chars: dict[str, list[int]] = defaultdict(list)
+    lens_interactive = 0
+    lens_headless = 0
+    lens_models: Counter[str] = Counter()
+    lens_total_cost = 0.0
+
+    for lf in lens_sampled:
+        got_first_step = False
+        try:
+            with lf.open("r", encoding="utf-8", errors="ignore") as fp:
+                for ln in fp:
+                    if '"kind":"session"' in ln or '"kind": "session"' in ln:
+                        try:
+                            o = json.loads(ln)
+                            if o.get("interactive"):
+                                lens_interactive += 1
+                            else:
+                                lens_headless += 1
+                            if o.get("model"):
+                                lens_models[str(o["model"])] += 1
+                        except Exception:
+                            pass
+                    elif '"kind":"attachment"' in ln or '"kind": "attachment"' in ln:
+                        try:
+                            o = json.loads(ln)
+                            atype = str(o.get("type") or "other")
+                            ch = int(o.get("chars") or 0)
+                            if ch > 0:
+                                lens_attach_chars[atype].append(ch)
+                        except Exception:
+                            pass
+                    elif not got_first_step and ('"kind":"step"' in ln or '"kind": "step"' in ln):
+                        try:
+                            o = json.loads(ln)
+                            if int(o.get("index") or 0) == 0:
+                                got_first_step = True
+                                inp = int(o.get("input") or 0)
+                                cr = int(o.get("cacheRead") or 0)
+                                cw = int(o.get("cacheWrite") or 0)
+                                tot = inp + cr + cw
+                                if tot > 0:
+                                    lens_first_turn_tokens.append(tot)
+                                    lens_cache_hit_pcts.append(round((cr / tot) * 100.0, 1))
+                                ttft = float(o.get("ttft") or 0)
+                                if ttft > 0:
+                                    lens_ttft_ms.append(ttft)
+                        except Exception:
+                            pass
+                    elif '"kind":"cost"' in ln or '"kind": "cost"' in ln:
+                        try:
+                            o = json.loads(ln)
+                            lens_total_cost += float(o.get("usd") or 0.0)
+                        except Exception:
+                            pass
+        except Exception:
+            continue
+
+    c_proj_dir = home / ".claude" / "projects"
+    c_proj_files = sorted(c_proj_dir.glob("*/*.jsonl"), key=lambda p: p.stat().st_mtime, reverse=True) if c_proj_dir.is_dir() else []
+    c_proj_sampled = c_proj_files[:max_trace_files]
+    c_shape_hashes: set[str] = set()
+    c_tool_counts: Counter[str] = Counter()
+    for pf in c_proj_sampled:
+        proj_slug = f"claude:{pf.parent.name}"
+        try:
+            with pf.open("r", encoding="utf-8", errors="ignore") as fp:
+                for ln in fp:
+                    if '"api-request-shape"' in ln:
+                        try:
+                            o = json.loads(ln)
+                            if o.get("shapeHash"):
+                                c_shape_hashes.add(str(o["shapeHash"]))
+                        except Exception:
+                            pass
+                    elif '"tool_use"' in ln:
+                        try:
+                            o = json.loads(ln)
+                            msg = o.get("message")
+                            if not isinstance(msg, dict):
+                                continue
+                            content = msg.get("content")
+                            if not isinstance(content, list):
+                                continue
+                            for blk in content:
+                                if not isinstance(blk, dict) or blk.get("type") != "tool_use":
+                                    continue
+                                tname = str(blk.get("name") or "")
+                                if not tname:
+                                    continue
+                                c_tool_counts[tname] += 1
+                                if tname == "Skill":
+                                    inp = blk.get("input") or {}
+                                    sn = str(inp.get("skill") or inp.get("name") or "").strip().lstrip("/")
+                                    if sn:
+                                        skill_calls[sn]["claude"] += 1
+                                        skill_contexts[sn].add(proj_slug)
+                                elif tname.startswith("mcp__"):
+                                    parts = tname.split("__")
+                                    srv = parts[1] if len(parts) >= 2 else tname
+                                    mcp_calls[srv]["claude"] += 1
+                                    mcp_contexts[srv].add(proj_slug)
+                        except Exception:
+                            pass
+        except Exception:
+            continue
+
+    lens_attach_medians = {k: int(_safe_median(v)) for k, v in sorted(lens_attach_chars.items())}
+    claude_emp = {
+        "lens_files_total": len(lens_all),
+        "lens_files_sampled": len(lens_sampled),
+        "project_sessions_total": len(c_proj_files),
+        "project_sessions_sampled": len(c_proj_sampled),
+        "interactive_sessions": lens_interactive,
+        "headless_or_subagent_sessions": lens_headless,
+        "first_turn_tokens_median": int(_safe_median(lens_first_turn_tokens)),
+        "first_turn_tokens_p90": int(_safe_percentile(lens_first_turn_tokens, 90)),
+        "cache_hit_pct_median": _safe_median(lens_cache_hit_pcts),
+        "ttft_ms_median": int(_safe_median(lens_ttft_ms)),
+        "sampled_cost_usd": round(lens_total_cost, 2),
+        "attachment_chars_median": lens_attach_medians,
+        "distinct_api_shapes": len(c_shape_hashes),
+        "top_tools": [{"name": k, "calls": v} for k, v in c_tool_counts.most_common(10) if not k.startswith("mcp__")],
+        "top_models": [{"model": k, "sessions": v} for k, v in lens_models.most_common(5)],
+    }
+
+    # --- 2. OpenAI Codex: state_5.sqlite + goals_1.sqlite + sessions/**/*.jsonl ---
+    codex_dir = home / ".codex"
+    cx_threads_total = 0
+    cx_by_source: Counter[str] = Counter()
+    cx_surface_sandbox: Counter[tuple[str, str, str]] = Counter()
+    cx_protected_dots: Counter[str] = Counter()
+    cx_spawn_edges_total = 0
+    cx_spawn_edges_status: Counter[str] = Counter()
+    state_db = codex_dir / "state_5.sqlite"
+    if state_db.is_file():
+        try:
+            con = sqlite3.connect(f"file:{state_db}?mode=ro", uri=True, timeout=1.0)
+            cx_threads_total = int(con.execute("SELECT count(*) FROM threads").fetchone()[0])
+            for src, sb_raw, app_mode, cnt in con.execute(
+                "SELECT source, sandbox_policy, approval_mode, count(*) FROM threads GROUP BY 1,2,3"
+            ).fetchall():
+                s_key = str(src or "unknown")
+                if s_key.startswith("{"):
+                    s_key = "subagent_spawn" if "subagent" in s_key else "structured_source"
+                sb_cat, dots = _classify_codex_sandbox(str(sb_raw or ""))
+                a_key = str(app_mode or "unknown")
+                n = int(cnt)
+                cx_by_source[s_key] += n
+                cx_surface_sandbox[(s_key, sb_cat, a_key)] += n
+                for d in dots:
+                    cx_protected_dots[d] += n
+            for st, cnt in con.execute("SELECT status, count(*) FROM thread_spawn_edges GROUP BY 1").fetchall():
+                cx_spawn_edges_total += int(cnt)
+                cx_spawn_edges_status[str(st or "unknown")] += int(cnt)
+            con.close()
+        except Exception:
+            pass
+
+    cx_goals_count = 0
+    cx_goals_tokens = 0
+    goals_db = codex_dir / "goals_1.sqlite"
+    if goals_db.is_file():
+        try:
+            con = sqlite3.connect(f"file:{goals_db}?mode=ro", uri=True, timeout=1.0)
+            row = con.execute("SELECT count(*), coalesce(sum(tokens_used), 0) FROM thread_goals").fetchone()
+            if row:
+                cx_goals_count = int(row[0] or 0)
+                cx_goals_tokens = int(row[1] or 0)
+            con.close()
+        except Exception:
+            pass
+
+    cx_sess_dir = codex_dir / "sessions"
+    cx_sess_all = sorted(cx_sess_dir.rglob("*.jsonl"), key=lambda p: p.stat().st_mtime, reverse=True) if cx_sess_dir.is_dir() else []
+    cx_sess_sampled = cx_sess_all[:max_trace_files]
+    cx_originators: Counter[str] = Counter()
+    cx_cli_versions: Counter[str] = Counter()
+    cx_ctx_windows: list[int] = []
+    cx_exposed_tools_counts: list[int] = []
+    skill_path_re = re.compile(r"/skills/([A-Za-z0-9_.-]+)/SKILL\.md")
+
+    for sf in cx_sess_sampled:
+        s_ctx = f"codex:{sf.stem}"
+        try:
+            with sf.open("r", encoding="utf-8", errors="ignore") as fp:
+                for ln in fp:
+                    if '"session_meta"' in ln:
+                        try:
+                            p = json.loads(ln).get("payload") or {}
+                            if p.get("originator"):
+                                cx_originators[str(p["originator"])] += 1
+                            if p.get("cli_version"):
+                                cx_cli_versions[str(p["cli_version"])] += 1
+                        except Exception:
+                            pass
+                    elif '"model_context_window"' in ln:
+                        try:
+                            p = json.loads(ln).get("payload") or {}
+                            cw = int(p.get("model_context_window") or 0)
+                            if cw > 0:
+                                cx_ctx_windows.append(cw)
+                        except Exception:
+                            pass
+                    elif '"tools":' in ln and '"response_item"' in ln:
+                        try:
+                            p = json.loads(ln).get("payload") or {}
+                            if isinstance(p.get("tools"), list):
+                                cx_exposed_tools_counts.append(len(p["tools"]))
+                        except Exception:
+                            pass
+                    if "SKILL.md" in ln:
+                        for m in skill_path_re.findall(ln):
+                            skill_calls[m]["codex"] += 1
+                            skill_contexts[m].add(s_ctx)
+        except Exception:
+            continue
+
+    cx_ctx_med = int(_safe_median(cx_ctx_windows))
+    codex_emp = {
+        "sqlite_threads_total": cx_threads_total,
+        "threads_by_source": [{"source": k, "threads": v} for k, v in cx_by_source.most_common(8)],
+        "surface_sandbox_matrix": [
+            {"source": s, "sandbox": sb, "approval": ap, "threads": cnt}
+            for (s, sb, ap), cnt in cx_surface_sandbox.most_common(12)
+        ],
+        "protected_dot_dirs": dict(cx_protected_dots.most_common(6)),
+        "spawn_edges_total": cx_spawn_edges_total,
+        "spawn_edges_by_status": dict(cx_spawn_edges_status),
+        "goals_count": cx_goals_count,
+        "goals_tokens_used": cx_goals_tokens,
+        "session_rollouts_total": len(cx_sess_all),
+        "session_rollouts_sampled": len(cx_sess_sampled),
+        "originators": [{"originator": k, "sessions": v} for k, v in cx_originators.most_common(6)],
+        "cli_versions_seen": [{"version": k, "sessions": v} for k, v in cx_cli_versions.most_common(5)],
+        "context_window_median": cx_ctx_med,
+        "skill_budget_2pct_tokens": int(round(cx_ctx_med * 0.02)) if cx_ctx_med else 0,
+        "exposed_tools_median": int(_safe_median(cx_exposed_tools_counts)),
+    }
+
+    # --- 3. Google Antigravity: brain/*/.system_generated/logs/transcript.jsonl ---
+    agy_brain = home / ".gemini" / "antigravity-cli" / "brain"
+    agy_all = sorted(agy_brain.glob("*/.system_generated/logs/transcript.jsonl"), key=lambda p: p.stat().st_mtime, reverse=True) if agy_brain.is_dir() else []
+    agy_sampled = agy_all[:max_trace_files]
+    agy_planner_steps = 0
+    agy_other_steps = 0
+    agy_subagent_spawns = 0
+    agy_workflow_runs = 0
+    agy_swarm_calls = 0
+    mcp_srv_re = re.compile(r'"ServerName"\s*:\s*"([^"]+)"')
+
+    for af in agy_sampled:
+        b_ctx = f"agy:{af.parent.parent.parent.name}"
+        try:
+            with af.open("r", encoding="utf-8", errors="ignore") as fp:
+                for ln in fp:
+                    if '"PLANNER_RESPONSE"' in ln:
+                        agy_planner_steps += 1
+                    elif '"USER_INPUT"' not in ln:
+                        agy_other_steps += 1
+                    if "SKILL.md" in ln:
+                        for m in skill_path_re.findall(ln):
+                            skill_calls[m]["agy"] += 1
+                            skill_contexts[m].add(b_ctx)
+                    if "call_mcp_tool" in ln:
+                        for srv in mcp_srv_re.findall(ln):
+                            mcp_calls[srv]["agy"] += 1
+                            mcp_contexts[srv].add(b_ctx)
+                    if "invoke_subagent" in ln:
+                        agy_subagent_spawns += ln.count("invoke_subagent")
+                    if "run_workflow" in ln:
+                        agy_workflow_runs += ln.count("run_workflow")
+                    if '"swarm"' in ln:
+                        agy_swarm_calls += 1
+        except Exception:
+            continue
+
+    agy_emp = {
+        "transcripts_total": len(agy_all),
+        "transcripts_sampled": len(agy_sampled),
+        "planner_steps": agy_planner_steps,
+        "non_planner_steps": agy_other_steps,
+        "subagent_spawns_observed": agy_subagent_spawns,
+        "workflow_runs_observed": agy_workflow_runs,
+        "swarm_steps_observed": agy_swarm_calls,
+    }
+
+    skill_index: dict[str, dict[str, Any]] = {}
+    for sn, ctrs in sorted(skill_calls.items()):
+        skill_index[sn] = {
+            "calls_total": sum(ctrs.values()),
+            "by_runtime": dict(ctrs),
+            "runtimes_used": sorted(ctrs.keys()),
+            "projects_or_brains": len(skill_contexts[sn]),
+        }
+
+    mcp_index: dict[str, dict[str, Any]] = {}
+    for mn, ctrs in sorted(mcp_calls.items()):
+        mcp_index[mn] = {
+            "calls_total": sum(ctrs.values()),
+            "by_runtime": dict(ctrs),
+            "runtimes_used": sorted(ctrs.keys()),
+            "projects_or_brains": len(mcp_contexts[mn]),
+        }
+
+    top_skills = [
+        {"name": k, **v}
+        for k, v in sorted(skill_index.items(), key=lambda kv: kv[1]["calls_total"], reverse=True)[:25]
+    ]
+    top_mcps = [
+        {"name": k, **v}
+        for k, v in sorted(mcp_index.items(), key=lambda kv: kv[1]["calls_total"], reverse=True)[:15]
+    ]
+
+    return {
+        "max_trace_files_per_runtime": max_trace_files,
+        "claude": claude_emp,
+        "codex": codex_emp,
+        "agy": agy_emp,
+        "top_skills": top_skills,
+        "top_mcps": top_mcps,
+        "_skill_index": skill_index,
+        "_mcp_index": mcp_index,
+    }
+
+
+def collect_artifacts(
+    workspace: Path,
+    home: Path,
+    empirical: dict[str, Any],
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]], dict[str, list[dict[str, Any]]], list[str]]:
     artifacts: list[dict[str, Any]] = []
     diagnostics: list[str] = []
     idx = 0
+    skill_idx: dict[str, dict[str, Any]] = empirical.get("_skill_index") or {}
+    mcp_idx: dict[str, dict[str, Any]] = empirical.get("_mcp_index") or {}
 
     def add_art(
         axis: str,
@@ -550,6 +1169,7 @@ def collect_artifacts(workspace: Path, home: Path) -> tuple[list[dict[str, Any]]
         loading_mode: str,
         inline_tokens: int | None = None,
         epistemic_state: str = "S2",
+        evidence_tier: str = "static_derived",
         extra: dict[str, Any] | None = None,
     ) -> None:
         nonlocal idx
@@ -568,15 +1188,50 @@ def collect_artifacts(workspace: Path, home: Path) -> tuple[list[dict[str, Any]]
             "inline_tokens": est if inline_tokens is None else int(inline_tokens),
             "loading_mode": loading_mode,
             "epistemic_state": epistemic_state,
+            "evidence_tier": evidence_tier,
         }
         if extra:
             item["meta"] = extra
         artifacts.append(item)
 
-    # C1: Vendor Core
-    add_art("C1", "claude", "vendor", "vendor_core", "Claude Code Base Prompt + Snapshot Policy", None, 22_000, "always_on", epistemic_state="S3")
-    add_art("C1", "agy", "vendor", "vendor_core", "Antigravity Core + Plan/Execute Protocol", None, 26_000, "always_on", epistemic_state="S3")
-    add_art("C1", "codex", "vendor", "vendor_core", "Codex CLI Core + Feature Flag Matrix", None, 18_000, "always_on", epistemic_state="S3")
+    # C1: Vendor Core — empirical from lens / codex sessions when observed, tagged honestly if fallback
+    cl_emp = empirical.get("claude") or {}
+    cl_lens_med = int(cl_emp.get("first_turn_tokens_median") or 0)
+    cl_attach_med = cl_emp.get("attachment_chars_median") or {}
+    first_turn_attach_keys = (
+        "instructions", "skill_listing", "mcp_instructions_delta", "agent_listing_delta",
+        "environment", "session_context", "hook_additional_context", "deferred_tools_delta", "model", "date",
+    )
+    cl_attach_tok = est_tokens_from_bytes(sum(int(cl_attach_med.get(k, 0)) for k in first_turn_attach_keys))
+    if cl_lens_med > 0:
+        cl_base_tok = max(1200, cl_lens_med - cl_attach_tok)
+        add_art(
+            "C1", "claude", "vendor", "vendor_core",
+            f"Claude Code Base Prefix (lens median across {cl_emp.get('lens_files_sampled', 0)} traces)",
+            None, int(cl_base_tok * 3.4), "always_on", inline_tokens=cl_base_tok,
+            epistemic_state="S3", evidence_tier="empirical_observed",
+            extra={"lens_first_turn_median": cl_lens_med, "cache_hit_pct": cl_emp.get("cache_hit_pct_median")},
+        )
+    else:
+        add_art("C1", "claude", "vendor", "vendor_core", "Claude Code Base Prompt + Snapshot Policy", None, 22_000, "always_on", epistemic_state="S3", evidence_tier="heuristic_fallback")
+
+    agy_emp = empirical.get("agy") or {}
+    add_art(
+        "C1", "agy", "vendor", "vendor_core",
+        f"Antigravity Core + Plan/Execute ({agy_emp.get('transcripts_total', 0)} brains)",
+        None, 26_000, "always_on", epistemic_state="S3",
+        evidence_tier="heuristic_fallback",
+        extra={"transcripts_total": agy_emp.get("transcripts_total", 0)},
+    )
+    cx_emp = empirical.get("codex") or {}
+    cx_tools_med = int(cx_emp.get("exposed_tools_median") or 0)
+    add_art(
+        "C1", "codex", "vendor", "vendor_core",
+        f"Codex CLI Core ({cx_emp.get('sqlite_threads_total', 0)} threads, {cx_tools_med} tools/turn)",
+        None, 18_000, "always_on", epistemic_state="S3",
+        evidence_tier="empirical_observed" if cx_emp.get("sqlite_threads_total", 0) > 0 else "heuristic_fallback",
+        extra={"context_window_median": cx_emp.get("context_window_median", 0), "exposed_tools_median": cx_tools_med},
+    )
 
     # C2: Directives
     c2_candidates: list[tuple[str, str, Path]] = [
@@ -629,6 +1284,18 @@ def collect_artifacts(workspace: Path, home: Path) -> tuple[list[dict[str, Any]]
             sname, sz, meta_tok, digest, is_stub, stub_valid = extract_skill_meta(smd, home)
             raw_disp = smd.as_posix().replace(str(home), "~", 1) if smd.as_posix().startswith(str(home)) else smd.as_posix()
             real_disp = safe_display_path(smd, home)
+            uinfo = skill_idx.get(sname) or {"calls_total": 0, "runtimes_used": [], "projects_or_brains": 0}
+            calls_tot = int(uinfo["calls_total"])
+            p_cnt = int(uinfo["projects_or_brains"])
+            if is_stub:
+                verdict = "stubbed"
+                ep_st = "S1"
+            elif calls_tot > 0:
+                verdict = "common" if (p_cnt >= 3 or calls_tot >= 5) else "narrow"
+                ep_st = "S4"
+            else:
+                verdict = "unused_observed"
+                ep_st = "S3" if meta_tok > 0 else "S2"
             add_art(
                 "C3",
                 rt,
@@ -639,8 +1306,20 @@ def collect_artifacts(workspace: Path, home: Path) -> tuple[list[dict[str, Any]]
                 sz,
                 "progressive",
                 inline_tokens=meta_tok,
-                epistemic_state="S1" if is_stub else "S2",
-                extra={"priority_rank": prio, "sha256": digest, "is_stub": is_stub, "stub_valid": stub_valid},
+                epistemic_state=ep_st,
+                evidence_tier="empirical_observed" if calls_tot > 0 else "static_derived",
+                extra={
+                    "priority_rank": prio,
+                    "sha256": digest,
+                    "is_stub": is_stub,
+                    "stub_valid": stub_valid,
+                    "s4_usage": {
+                        "calls_total": calls_tot,
+                        "runtimes_used": uinfo["runtimes_used"],
+                        "projects_or_brains": p_cnt,
+                        "diet_verdict": verdict,
+                    },
+                },
             )
             entry = {
                 "priority_rank": prio,
@@ -717,7 +1396,17 @@ def collect_artifacts(workspace: Path, home: Path) -> tuple[list[dict[str, Any]]
             diagnostics.append(f"{safe_display_path(mp, home)}: {merr}")
         if isinstance(data, dict) and isinstance(data.get(key), dict):
             for srv_name in sorted(data[key].keys()):
-                add_art("C4", rt, scope, "mcp_server", srv_name, mp, 1800, "lazy_schema", inline_tokens=40, epistemic_state="S2")
+                mu = mcp_idx.get(srv_name) or {"calls_total": 0, "runtimes_used": [], "projects_or_brains": 0}
+                mc = int(mu["calls_total"])
+                mp_cnt = int(mu["projects_or_brains"])
+                m_verdict = "common" if (mp_cnt >= 3 or mc >= 5) else ("narrow" if mc > 0 else "unused_observed")
+                add_art(
+                    "C4", rt, scope, "mcp_server", srv_name, mp, 1800, "lazy_schema",
+                    inline_tokens=40,
+                    epistemic_state="S4" if mc > 0 else "S2",
+                    evidence_tier="empirical_observed" if mc > 0 else "static_derived",
+                    extra={"s4_usage": {"calls_total": mc, "runtimes_used": mu["runtimes_used"], "projects_or_brains": mp_cnt, "diet_verdict": m_verdict}},
+                )
 
     codex_toml = home / ".codex" / "config.toml"
     if codex_toml.is_file():
@@ -726,7 +1415,17 @@ def collect_artifacts(workspace: Path, home: Path) -> tuple[list[dict[str, Any]]
             for srv in sorted(set(re.findall(r"^\[mcp_servers\.([A-Za-z0-9_.-]+)\]", txt, re.MULTILINE))):
                 if ".env" in srv or ".tools" in srv:
                     continue
-                add_art("C4", "codex", "global", "mcp_server", srv, codex_toml, 1800, "lazy_schema", inline_tokens=40, epistemic_state="S2")
+                mu = mcp_idx.get(srv) or {"calls_total": 0, "runtimes_used": [], "projects_or_brains": 0}
+                mc = int(mu["calls_total"])
+                mp_cnt = int(mu["projects_or_brains"])
+                m_verdict = "common" if (mp_cnt >= 3 or mc >= 5) else ("narrow" if mc > 0 else "unused_observed")
+                add_art(
+                    "C4", "codex", "global", "mcp_server", srv, codex_toml, 1800, "lazy_schema",
+                    inline_tokens=40,
+                    epistemic_state="S4" if mc > 0 else "S2",
+                    evidence_tier="empirical_observed" if mc > 0 else "static_derived",
+                    extra={"s4_usage": {"calls_total": mc, "runtimes_used": mu["runtimes_used"], "projects_or_brains": mp_cnt, "diet_verdict": m_verdict}},
+                )
         except Exception as exc:
             diagnostics.append(f"~/.codex/config.toml: unreadable_or_malformed: {exc}")
 
@@ -736,7 +1435,17 @@ def collect_artifacts(workspace: Path, home: Path) -> tuple[list[dict[str, Any]]
             if srv_dir.is_dir():
                 schemas = list(srv_dir.glob("*.json"))
                 total_b = sum(s.stat().st_size for s in schemas if s.is_file())
-                add_art("C4", "agy", "lazy_mcp", "mcp_lazy_bundle", f"{srv_dir.name} ({len(schemas)} tools)", srv_dir, total_b, "lazy_schema", inline_tokens=max(20, len(schemas) * 8), epistemic_state="S3")
+                mu = mcp_idx.get(srv_dir.name) or {"calls_total": 0, "runtimes_used": [], "projects_or_brains": 0}
+                mc = int(mu["calls_total"])
+                mp_cnt = int(mu["projects_or_brains"])
+                m_verdict = "common" if (mp_cnt >= 3 or mc >= 5) else ("narrow" if mc > 0 else "unused_observed")
+                add_art(
+                    "C4", "agy", "lazy_mcp", "mcp_lazy_bundle", f"{srv_dir.name} ({len(schemas)} tools)", srv_dir, total_b, "lazy_schema",
+                    inline_tokens=max(20, len(schemas) * 8),
+                    epistemic_state="S4" if mc > 0 else "S3",
+                    evidence_tier="empirical_observed" if mc > 0 else "static_derived",
+                    extra={"s4_usage": {"calls_total": mc, "runtimes_used": mu["runtimes_used"], "projects_or_brains": mp_cnt, "diet_verdict": m_verdict}},
+                )
 
     # C5: State & Memory Ledgers (S4 evidence stores)
     for rt, scope, kind, lp in (
@@ -790,17 +1499,112 @@ def collect_artifacts(workspace: Path, home: Path) -> tuple[list[dict[str, Any]]
     return artifacts, shadow_conflicts, skill_drift, diagnostics
 
 
+def _score_vessel_deterministically(axes: dict[str, str]) -> dict[str, int]:
+    """Derive 5 radar scores deterministically from structural C1-C7 control states."""
+    w = {"sovereign": 100, "progressive": 80, "substrate": 72, "amputated": 52, "semi_open": 48, "locked": 12}
+    iso_w = {"amputated": 98, "substrate": 92, "sovereign": 86, "progressive": 82, "semi_open": 76, "locked": 84}
+    vals = [w.get(axes[c], 12) for c in ("C1", "C2", "C3", "C4", "C5", "C6", "C7")]
+    return {
+        "openness": int(round(sum(vals[:5]) / 5.0)),
+        "observability": int(round((w.get(axes["C5"], 12) + w.get(axes["C7"], 12) + w.get(axes["C4"], 12)) / 3.0)),
+        "isolation": int(round((iso_w.get(axes["C6"], 70) + iso_w.get(axes["C2"], 70)) / 2.0)),
+        "corpus_control": int(round((w.get(axes["C1"], 12) + w.get(axes["C2"], 12) + w.get(axes["C3"], 12)) / 3.0)),
+        "automation": int(round((w.get(axes["C4"], 12) + w.get(axes["C6"], 12) + w.get(axes["C7"], 12)) / 3.0)),
+    }
+
+
 def build_vessel_profiles() -> list[dict[str, Any]]:
-    return [
-        {"id": "chatgpt-app", "name": "ChatGPT App / Web", "vessel": "V1", "summary_ko": "벤더가 시스템 프롬프트·메모리·샌드박스를 완전 통제하며 사용자는 커스텀 지침과 커넥터만 제한적으로 만지는 닫힌 GUI 그릇.", "axes": {"C1": "locked", "C2": "semi_open", "C3": "locked", "C4": "semi_open", "C5": "locked", "C6": "locked", "C7": "locked"}, "scores": {"openness": 20, "observability": 15, "isolation": 85, "corpus_control": 20, "automation": 25}},
-        {"id": "claude-desktop", "name": "Claude Desktop / Cowork", "vessel": "V1", "summary_ko": "GUI 앱이지만 claude_desktop_config.json을 통해 로컬 MCP와 신뢰 폴더(Cowork)를 부분 개방한 하이브리드 소비자 그릇.", "axes": {"C1": "locked", "C2": "semi_open", "C3": "progressive", "C4": "sovereign", "C5": "semi_open", "C6": "semi_open", "C7": "locked"}, "scores": {"openness": 45, "observability": 35, "isolation": 75, "corpus_control": 40, "automation": 45}},
-        {"id": "antigravity-app", "name": "Antigravity App (IDE)", "vessel": "V2", "summary_ko": "Plan/Execute 이원 모델 교대, 아티팩트 브레인, 20k 룰 예산 강등(O5), Lazy MCP, 네이티브 서브에이전트가 통합된 워크스페이스 그릇.", "axes": {"C1": "locked", "C2": "sovereign", "C3": "progressive", "C4": "progressive", "C5": "sovereign", "C6": "sovereign", "C7": "sovereign"}, "scores": {"openness": 82, "observability": 88, "isolation": 82, "corpus_control": 88, "automation": 92}},
-        {"id": "claude-cli", "name": "Claude Code CLI (2.1)", "vessel": "V3", "summary_ko": "10종 라이프사이클 훅(O4), 프리픽스 스냅샷(O6), --bare/--safe-mode/--restricted 절단(O7)을 제공하는 주권형 터미널 하네스.", "axes": {"C1": "semi_open", "C2": "sovereign", "C3": "progressive", "C4": "sovereign", "C5": "sovereign", "C6": "sovereign", "C7": "sovereign"}, "scores": {"openness": 94, "observability": 90, "isolation": 84, "corpus_control": 95, "automation": 92}},
-        {"id": "agy-cli", "name": "Antigravity CLI (agy 1.6)", "vessel": "V3", "summary_ko": "5단계 우선순위 탐색, 24KB/20k 토큰 강등(O5), ACP stdio 서버, --process-per-session 격리를 갖춘 멀티런타임 CLI 하네스.", "axes": {"C1": "semi_open", "C2": "sovereign", "C3": "progressive", "C4": "progressive", "C5": "sovereign", "C6": "sovereign", "C7": "sovereign"}, "scores": {"openness": 92, "observability": 94, "isolation": 88, "corpus_control": 94, "automation": 94}},
-        {"id": "codex-cli", "name": "OpenAI Codex CLI (0.172)", "vessel": "V3", "summary_ko": "config.toml, 167 피처 플래그, SQLite 상태·기억·목표 원장, app-server 데몬 및 샌드박스 실행을 결합한 터미널 하네스.", "axes": {"C1": "semi_open", "C2": "sovereign", "C3": "progressive", "C4": "sovereign", "C5": "sovereign", "C6": "sovereign", "C7": "semi_open"}, "scores": {"openness": 88, "observability": 85, "isolation": 90, "corpus_control": 86, "automation": 88}},
-        {"id": "herdr-substrate", "name": "herdr / Harnel L5 Substrate", "vessel": "V4", "summary_ko": "모델을 직접 호출하지 않고 Ghostty VT·비재사용 패인 ID(wN:pM)·PTY·장비 감독으로 다수 CLI 에이전트를 관제하는 하부 기판.", "axes": {"C1": "amputated", "C2": "amputated", "C3": "amputated", "C4": "substrate", "C5": "substrate", "C6": "substrate", "C7": "substrate"}, "scores": {"openness": 90, "observability": 92, "isolation": 92, "corpus_control": 10, "automation": 95}},
-        {"id": "spawned-subagent", "name": "Spawned Subagent (P4 / harnist roles)", "vessel": "V5", "summary_ko": "부모의 훅·자동 메모리·전역 규칙을 절단(P4/O7)하고 명시적 태스크 패킷과 배타적 소유 경로만 남긴 초경량 격리 워커.", "axes": {"C1": "semi_open", "C2": "amputated", "C3": "amputated", "C4": "semi_open", "C5": "amputated", "C6": "sovereign", "C7": "amputated"}, "scores": {"openness": 75, "observability": 86, "isolation": 98, "corpus_control": 98, "automation": 90}},
+    raw = [
+        ("chatgpt-web", "ChatGPT Web / Cloud Chat", "V1", "벤더가 시스템 프롬프트·메모리·샌드박스를 완전 통제하며 커스텀 지침과 클라우드 커넥터만 제한 개방하는 닫힌 그릇.", {"C1": "locked", "C2": "semi_open", "C3": "locked", "C4": "semi_open", "C5": "locked", "C6": "locked", "C7": "locked"}),
+        ("claude-desktop-chat", "Claude Desktop Chat", "V1", "클라우드 웹뷰 채팅 기반에 단일 사용자 claude_desktop_config.json MCP만 연결되고 로컬 CLAUDE.md·훅이 없는 그릇.", {"C1": "locked", "C2": "locked", "C3": "semi_open", "C4": "semi_open", "C5": "locked", "C6": "locked", "C7": "locked"}),
+        ("claude-cowork-vm", "Claude Cowork (Local VM)", "V1", "claude-code-vm 격리 가상머신에 명시적 승인 폴더만 마운트하고 브라우저 도구·예약 루틴을 돌리는 하이브리드 앱 그릇.", {"C1": "locked", "C2": "semi_open", "C3": "progressive", "C4": "semi_open", "C5": "semi_open", "C6": "semi_open", "C7": "locked"}),
+        ("claude-desktop-code", "Claude Desktop Code Tab", "V2", "앱 내장 claude-code 바이너리와 관리 Git 워크트리(git-worktrees.json)로 구동되는 GUI 코딩 호스트.", {"C1": "locked", "C2": "sovereign", "C3": "progressive", "C4": "sovereign", "C5": "sovereign", "C6": "sovereign", "C7": "semi_open"}),
+        ("chatgpt-codex-app", "ChatGPT / Codex Desktop App", "V2", "com.openai.codex 번들 내부에 별도 codex-cli·cua_node·브라우저 앱을 품고 app-server로 통신하는 데스크톱 워크스페이스.", {"C1": "locked", "C2": "sovereign", "C3": "progressive", "C4": "sovereign", "C5": "sovereign", "C6": "sovereign", "C7": "semi_open"}),
+        ("antigravity-app", "Antigravity App (IDE)", "V2", "Plan/Execute 이원 모델 교대, 아티팩트 브레인, 20k 룰 예산 강등(O5), Lazy MCP, 네이티브 서브에이전트가 통합된 IDE 호스트.", {"C1": "locked", "C2": "sovereign", "C3": "progressive", "C4": "progressive", "C5": "sovereign", "C6": "sovereign", "C7": "sovereign"}),
+        ("claude-cli", "Claude Code CLI (Host)", "V3", "10종 라이프사이클 훅(O4), 프리픽스 스냅샷(O6), --bare/--safe-mode/--restricted 절단(O7)을 제공하는 주권형 터미널 하네스.", {"C1": "semi_open", "C2": "sovereign", "C3": "progressive", "C4": "sovereign", "C5": "sovereign", "C6": "sovereign", "C7": "sovereign"}),
+        ("agy-cli", "Antigravity CLI (agy Host)", "V3", "5단계 우선순위 탐색, 24KB/20k 토큰 강등(O5), ACP stdio 서버, --process-per-session 격리를 갖춘 멀티런타임 CLI 하네스.", {"C1": "semi_open", "C2": "sovereign", "C3": "progressive", "C4": "progressive", "C5": "sovereign", "C6": "sovereign", "C7": "sovereign"}),
+        ("codex-cli", "OpenAI Codex CLI (Host)", "V3", "config.toml, 32KiB AGENTS.md, SQLite 상태·스폰 엣지 원장, Seatbelt 샌드박스·prefix_rule을 결합한 터미널 하네스.", {"C1": "semi_open", "C2": "sovereign", "C3": "progressive", "C4": "sovereign", "C5": "sovereign", "C6": "sovereign", "C7": "semi_open"}),
+        ("herdr-substrate", "herdr / Harnel L5 Substrate", "V4", "모델을 직접 호출하지 않고 PTY·비재사용 패인 ID·소켓 리스·장비 감독으로 다수 CLI 에이전트를 관제하는 하부 기판.", {"C1": "amputated", "C2": "amputated", "C3": "amputated", "C4": "substrate", "C5": "substrate", "C6": "substrate", "C7": "substrate"}),
+        ("spawned-subagent", "Spawned Subagent (P4 / --bare)", "V5", "부모의 훅·자동 메모리·전역 규칙을 절단(P4/O7)하고 명시적 태스크 패킷과 배타적 소유 경로만 남긴 초경량 격리 워커.", {"C1": "semi_open", "C2": "amputated", "C3": "amputated", "C4": "semi_open", "C5": "amputated", "C6": "sovereign", "C7": "amputated"}),
     ]
+    return [
+        {"id": vid, "name": name, "vessel": vessel, "summary_ko": desc, "axes": axes, "scores": _score_vessel_deterministically(axes)}
+        for vid, name, vessel, desc, axes in raw
+    ]
+
+
+def build_epistemic_funnel(artifacts: list[dict[str, Any]]) -> dict[str, Any]:
+    """Compute cumulative S1 -> S2 -> S3 -> S4 funnel and cross-runtime Harnist diet table."""
+    rank = {"S1": 1, "S2": 2, "S3": 3, "S4": 4}
+    stages: list[dict[str, Any]] = []
+    total = len(artifacts) or 1
+    for sid, label in (("S1", "Declared (디스크 선언)"), ("S2", "Applied (세션 조립)"), ("S3", "Exposed (컨텍스트 노출)"), ("S4", "Used (실전 호출 검증)")):
+        rmin = rank[sid]
+        matched = [a for a in artifacts if rank.get(a.get("epistemic_state", "S1"), 1) >= rmin]
+        stages.append({
+            "id": sid,
+            "label": label,
+            "count": len(matched),
+            "pct_of_declared": round((len(matched) / total) * 100.0, 1),
+            "inline_tokens": sum(a["inline_tokens"] for a in matched),
+        })
+
+    by_runtime: dict[str, dict[str, int]] = {}
+    for rt in ("claude", "codex", "agy", "shared"):
+        sub = [a for a in artifacts if a["runtime"] == rt]
+        by_runtime[rt] = {
+            sid: sum(1 for a in sub if rank.get(a.get("epistemic_state", "S1"), 1) >= rank[sid])
+            for sid in ("S1", "S2", "S3", "S4")
+        }
+
+    # Deduplicated cross-runtime diet table (skills + MCPs)
+    diet_seen: dict[tuple[str, str], dict[str, Any]] = {}
+    for a in artifacts:
+        if a["axis"] not in ("C3", "C4") or a["kind"] not in ("skill", "harnist_stub", "mcp_server", "mcp_lazy_bundle"):
+            continue
+        base_name = a["name"].split(" ", 1)[0] if a["kind"] == "mcp_lazy_bundle" else a["name"]
+        cat = "skill" if a["axis"] == "C3" else "mcp"
+        u = (a.get("meta") or {}).get("s4_usage") or {"calls_total": 0, "runtimes_used": [], "projects_or_brains": 0, "diet_verdict": "unused_observed"}
+        key = (cat, base_name)
+        if key not in diet_seen:
+            diet_seen[key] = {
+                "category": cat,
+                "name": base_name,
+                "runtimes_declared": [a["runtime"]],
+                "runtimes_used": list(u.get("runtimes_used") or []),
+                "calls_total": int(u.get("calls_total") or 0),
+                "projects_or_brains": int(u.get("projects_or_brains") or 0),
+                "inline_tokens": int(a["inline_tokens"]),
+                "has_harnist_stub": a["kind"] == "harnist_stub",
+                "diet_verdict": str(u.get("diet_verdict") or "unused_observed"),
+            }
+        else:
+            rec = diet_seen[key]
+            if a["runtime"] not in rec["runtimes_declared"]:
+                rec["runtimes_declared"].append(a["runtime"])
+            rec["inline_tokens"] += int(a["inline_tokens"])
+            if a["kind"] == "harnist_stub":
+                rec["has_harnist_stub"] = True
+            if rec["diet_verdict"] == "stubbed" and u.get("diet_verdict") != "stubbed":
+                rec["diet_verdict"] = str(u.get("diet_verdict") or rec["diet_verdict"])
+
+    diet_rows = sorted(
+        diet_seen.values(),
+        key=lambda r: ({"common": 0, "narrow": 1, "unused_observed": 2, "stubbed": 3}.get(r["diet_verdict"], 9), -r["calls_total"], r["name"]),
+    )
+    verdict_counts = Counter(r["diet_verdict"] for r in diet_rows)
+    return {
+        "stages": stages,
+        "by_runtime": by_runtime,
+        "diet_summary": {
+            "common": verdict_counts["common"],
+            "narrow": verdict_counts["narrow"],
+            "unused_observed": verdict_counts["unused_observed"],
+            "stubbed": verdict_counts["stubbed"],
+            "unused_reclaimable_inline_tokens": sum(r["inline_tokens"] for r in diet_rows if r["diet_verdict"] == "unused_observed"),
+        },
+        "diet_table": diet_rows,
+    }
 
 
 def build_cli_comparison(runtimes: dict[str, Any]) -> list[dict[str, Any]]:
@@ -865,10 +1669,15 @@ def build_spawn_simulations(artifacts: list[dict[str, Any]]) -> list[dict[str, A
     ]
 
 
-def build_scan(workspace: Path, home: Path) -> dict[str, Any]:
+def build_scan(workspace: Path, home: Path, max_trace_files: int = 300) -> dict[str, Any]:
+    t0 = time.monotonic()
     runtimes = probe_runtimes(home)
     suite_projects = probe_suite_repos(home)
-    artifacts, shadow_conflicts, skill_drift, diagnostics = collect_artifacts(workspace, home)
+    app_vs_cli = probe_app_vs_cli_dissection(home, runtimes)
+    empirical_raw = probe_empirical_s3_s4(home, max_trace_files=max_trace_files)
+    artifacts, shadow_conflicts, skill_drift, diagnostics = collect_artifacts(workspace, home, empirical_raw)
+    epistemic_funnel = build_epistemic_funnel(artifacts)
+    empirical_public = {k: v for k, v in empirical_raw.items() if not k.startswith("_")}
 
     axis_rollups: dict[str, Any] = {}
     for ax in ONTOLOGY_DEF["corpus_axes"]:
@@ -885,7 +1694,9 @@ def build_scan(workspace: Path, home: Path) -> dict[str, Any]:
     c3_pot = axis_rollups["C3"]["potential_tokens"]
     c3_in = axis_rollups["C3"]["inline_tokens"]
     pd_savings_pct = round((1.0 - (c3_in / c3_pot)) * 100.0, 1) if c3_pot > 0 else 0.0
+    duration_ms = int(round((time.monotonic() - t0) * 1000.0))
 
+    s4_stage = next((st for st in epistemic_funnel["stages"] if st["id"] == "S4"), {"count": 0})
     report = {
         "schema_version": SCHEMA_VERSION,
         "generated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
@@ -895,6 +1706,9 @@ def build_scan(workspace: Path, home: Path) -> dict[str, Any]:
         "rosetta_stone": ROSETTA_STONE,
         "spawn_rules_matrix": SPAWN_RULES_MATRIX,
         "runtimes": runtimes,
+        "app_vs_cli": app_vs_cli,
+        "empirical_s3_s4": empirical_public,
+        "epistemic_funnel": epistemic_funnel,
         "corpus_axes": axis_rollups,
         "artifacts": artifacts,
         "shadow_conflicts": shadow_conflicts,
@@ -916,8 +1730,13 @@ def build_scan(workspace: Path, home: Path) -> dict[str, Any]:
             "drifted_copies_count": len(skill_drift["drifted_copies"]),
             "broken_stubs_count": len(skill_drift["broken_stubs"]),
             "vendor_builtin_variants_count": len(skill_drift["vendor_builtin_variants"]),
+            "app_binary_drift_count": app_vs_cli["binary_drift_count"],
+            "s4_used_artifacts_count": s4_stage["count"],
+            "empirical_observed_artifacts_count": sum(1 for a in artifacts if a.get("evidence_tier") == "empirical_observed"),
+            "diet_unused_count": epistemic_funnel["diet_summary"]["unused_observed"],
             "suite_repos_detected": sum(1 for s in suite_projects if s["exists"]),
             "cli_installed_count": sum(1 for k in ("claude", "agy", "codex") if runtimes[k]["installed"]),
+            "scan_duration_ms": duration_ms,
             "zero_secret_verified": True,
             "nda_safe": False,
         },
@@ -952,6 +1771,13 @@ def apply_nda_anonymization(report: dict[str, Any]) -> dict[str, Any]:
             out = re.sub(r"/skills/[^/]+/", f"/skills/{alias_name}/", out)
         return out
 
+    def anon_mcp(name: str) -> str:
+        if name in {"pencil", "node_repl"}:
+            return name
+        if name not in mcp_alias:
+            mcp_alias[name] = f"mcp-local-{len(mcp_alias) + 1:02d}"
+        return mcp_alias[name]
+
     for p in report.get("suite_projects", []):
         p["path_display"] = f"~/suite/{p['id']}"
 
@@ -962,10 +1788,7 @@ def apply_nda_anonymization(report: dict[str, Any]) -> dict[str, Any]:
             art["path_display"] = anon_path(art["path_display"], an)
         elif art["kind"] in ("mcp_server", "mcp_lazy_bundle"):
             base = art["name"].split(" ", 1)[0]
-            if base not in {"pencil", "node_repl"}:
-                if base not in mcp_alias:
-                    mcp_alias[base] = f"mcp-local-{len(mcp_alias) + 1:02d}"
-                art["name"] = art["name"].replace(base, mcp_alias[base], 1)
+            art["name"] = art["name"].replace(base, anon_mcp(base), 1)
             art["path_display"] = anon_path(art["path_display"])
         elif art["kind"] == "plugin":
             if not any(k in art["name"] for k in ("harnist", "foundry-doctor", "openai-codex", "harness")):
@@ -975,6 +1798,17 @@ def apply_nda_anonymization(report: dict[str, Any]) -> dict[str, Any]:
             art["path_display"] = anon_path(art["path_display"])
         else:
             art["path_display"] = anon_path(art["path_display"])
+
+    emp = report.get("empirical_s3_s4") or {}
+    for row in emp.get("top_skills", []):
+        row["name"] = anon_skill(row["name"])
+    for row in emp.get("top_mcps", []):
+        row["name"] = anon_mcp(row["name"])
+    for row in (report.get("epistemic_funnel") or {}).get("diet_table", []):
+        if row.get("category") == "skill":
+            row["name"] = anon_skill(row["name"])
+        elif row.get("category") == "mcp":
+            row["name"] = anon_mcp(row["name"])
 
     for bucket in ("linked_shared", "stubbed_by_harnist", "duplicated_identical", "drifted_copies"):
         for rec in report.get("skill_drift", {}).get(bucket, []):
@@ -1010,16 +1844,17 @@ def inject_html(html_path: Path, report: dict[str, Any]) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="HSO v2.0 Dominic Harness Suite unified X-Ray scanner")
+    parser = argparse.ArgumentParser(description="HSO v2.1 Dominic Harness Suite unified Stage 2 empirical X-Ray scanner")
     parser.add_argument("--workspace", default=os.getcwd(), help="Workspace directory to probe")
     parser.add_argument("--json-out", help="Write full scan JSON to this path")
     parser.add_argument("--inject-html", help="Inject live scan JSON into offline Atlas HTML")
     parser.add_argument("--nda-safe", action="store_true", help="Anonymize private local paths and skill/MCP names for public demos")
+    parser.add_argument("--max-trace-files", type=int, default=300, help="Max recent trace files parsed per runtime")
     args = parser.parse_args(argv)
 
     workspace = Path(args.workspace).expanduser().resolve()
     home = Path.home().resolve()
-    report = build_scan(workspace, home)
+    report = build_scan(workspace, home, max_trace_files=max(10, args.max_trace_files))
     if args.nda_safe:
         report = apply_nda_anonymization(report)
 
@@ -1033,8 +1868,9 @@ def main(argv: list[str] | None = None) -> int:
 
     s = report["summary"]
     print(
-        f"HSO v2.0 X-Ray 완료 (nda={s['nda_safe']}) | suite={s['suite_repos_detected']}/6 | artifacts={s['total_artifacts']} | "
-        f"inline={s['total_inline_tokens']:,} tok | C3_savings={s['c3_progressive_savings_pct']}% | "
+        f"HSO v2.1 Stage 2 X-Ray 완료 ({s['scan_duration_ms']}ms, nda={s['nda_safe']}) | suite={s['suite_repos_detected']}/6 | "
+        f"artifacts={s['total_artifacts']} (S4_used={s['s4_used_artifacts_count']}, empirical={s['empirical_observed_artifacts_count']}) | "
+        f"app_binary_drift={s['app_binary_drift_count']} | inline={s['total_inline_tokens']:,} tok | "
         f"drift(linked={s['linked_shared_count']}, stub={s['stubbed_by_harnist_count']}, dup={s['duplicated_identical_count']}, drifted={s['drifted_copies_count']}, broken_stubs={s['broken_stubs_count']})"
     )
     return 0

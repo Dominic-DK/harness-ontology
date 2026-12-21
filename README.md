@@ -42,8 +42,8 @@ HSO v2.0 serves as the **Stage 0 vocabulary & X-Ray hub** unifying five companio
 - `ONTOLOGY.md`: Formal HSO v2.0 specification plus first-party CLI deep-dive (`claude` CLI, `agy` CLI, `codex` CLI).
 - `SUITE_ALIGNMENT.md`: 5-stage vertical pipeline and 1:1 Rosetta Stone mapping across every suite repository.
 - `schema/hso-v2.schema.json` & `schema/hso-v2.context.jsonld`: Machine-readable JSON Schema and JSON-LD context.
-- `harness_xray.py`: Zero-dependency Python 3.9+ scanner with Zero-Secret invariant, `--nda-safe` anonymization for public publishing, `harnist-stub` awareness (`linked_shared` / `stubbed_by_harnist` / `duplicated_identical` / `drifted_copies` / `broken_stubs`), and spawn-amputation simulation.
-- `docs/index.html`: Self-contained offline 5-view interactive Atlas with 4-language UI (`KO · EN · JA · ZH`), zero external CDN dependencies, and GitHub Pages support.
+- `harness_xray.py`: Zero-dependency Python 3.9+ Stage 2 empirical scanner (`hso-v2.1`) with macOS App-bundle vs Host CLI binary-drift dissection (`Claude.app` Chat/Cowork-VM/Code Tab, `ChatGPT.app` `com.openai.codex` bundled `codex-cli` + `cua_node`, `Antigravity.app`), live `S1 -> S2 -> S3 -> S4` telemetry mining (`lens` JSONL, Codex `state_5.sqlite` & `thread_spawn_edges`, Antigravity transcripts), cross-runtime Harnist diet ledger, Zero-Secret invariant, and `--nda-safe` anonymization.
+- `docs/index.html`: Self-contained offline 6-view interactive Atlas with 4-language UI (`KO · EN · JA · ZH`), zero external CDN dependencies, and GitHub Pages support.
 - `tests/test_harness_xray.py`: Automated contract tests covering schema completeness, drift invariants, NDA anonymization, Zero-Secret checks, and inline JS syntax verification (`node --check`).
 
 ## Quick Start
