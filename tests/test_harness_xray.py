@@ -175,6 +175,20 @@ class TestHarnessOntologyV2(unittest.TestCase):
             self.assertEqual(res["overall_status"], "broken")
             self.assertGreaterEqual(res["failures"], 3)
 
+    def test_fleet_health_multi_axis_and_nda_safe(self) -> None:
+        fh = self.scan["fleet_health"]
+        self.assertGreaterEqual(len(fh["repositories"]), 50)
+        self.assertEqual(len(fh["pipelines"]), 6)
+        self.assertEqual(len(fh["axis_space_matrix"]["cells"]), 35)
+        self.assertEqual(len(fh["spawn_matrix"]["modes"]), 7)
+        self.assertEqual(len(fh["epistemic_heatmaps"]["state_by_axis"]["all"]), 28)
+        self.assertEqual(len(fh["epistemic_heatmaps"]["state_by_axis"]["global"]), 28)
+        self.assertEqual(len(fh["epistemic_heatmaps"]["state_by_axis"]["local"]), 28)
+        self.assertEqual(len(fh["epistemic_heatmaps"]["state_by_space"]), 20)
+        raw_fh = json.dumps(fh, ensure_ascii=False)
+        for private_repo in ("erno_mobile", "daemyung", "readlate", "persona-lightsim"):
+            self.assertNotIn(private_repo, raw_fh)
+
     def test_html_has_live_data_and_valid_js(self) -> None:
         self.assertIn("/*__HSO_DATA_START__*/", self.html)
         self.assertNotIn("/*__HSO_DATA_START__*/{}/*__HSO_DATA_END__*/", self.html)

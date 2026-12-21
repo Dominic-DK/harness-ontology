@@ -1235,6 +1235,26 @@ def collect_artifacts(
 
     # C1: Vendor Core — empirical from lens / codex sessions when observed, tagged honestly if fallback
     cl_emp = empirical.get("claude") or {}
+    agy_emp = empirical.get("agy") or {}
+    cx_emp = empirical.get("codex") or {}
+    rt_live = {
+        "claude": (
+            int(cl_emp.get("lens_files_total") or 0) > 0
+            or int(cl_emp.get("first_turn_tokens_median") or 0) > 0
+            or (home / ".claude" / "history.jsonl").is_file()
+        ),
+        "agy": (
+            int(agy_emp.get("transcripts_total") or 0) > 0
+            or (home / ".gemini" / "antigravity-cli" / "history.jsonl").is_file()
+        ),
+        "codex": (
+            int(cx_emp.get("sqlite_threads_total") or 0) > 0
+            or (home / ".codex" / "logs_2.sqlite").is_file()
+        ),
+    }
+    rt_live["shared"] = any(rt_live.values())
+    rt_live["harnist"] = rt_live["claude"]
+
     cl_lens_med = int(cl_emp.get("first_turn_tokens_median") or 0)
     cl_attach_med = cl_emp.get("attachment_chars_median") or {}
     first_turn_attach_keys = (
@@ -1248,26 +1268,24 @@ def collect_artifacts(
             "C1", "claude", "vendor", "vendor_core",
             f"Claude Code Base Prefix (lens median across {cl_emp.get('lens_files_sampled', 0)} traces)",
             None, int(cl_base_tok * 3.4), "always_on", inline_tokens=cl_base_tok,
-            epistemic_state="S3", evidence_tier="empirical_observed",
+            epistemic_state="S4" if rt_live["claude"] else "S3", evidence_tier="empirical_observed",
             extra={"lens_first_turn_median": cl_lens_med, "cache_hit_pct": cl_emp.get("cache_hit_pct_median")},
         )
     else:
-        add_art("C1", "claude", "vendor", "vendor_core", "Claude Code Base Prompt + Snapshot Policy", None, 22_000, "always_on", epistemic_state="S3", evidence_tier="heuristic_fallback")
+        add_art("C1", "claude", "vendor", "vendor_core", "Claude Code Base Prompt + Snapshot Policy", None, 22_000, "always_on", epistemic_state="S4" if rt_live["claude"] else "S3", evidence_tier="heuristic_fallback")
 
-    agy_emp = empirical.get("agy") or {}
     add_art(
         "C1", "agy", "vendor", "vendor_core",
         f"Antigravity Core + Plan/Execute ({agy_emp.get('transcripts_total', 0)} brains)",
-        None, 26_000, "always_on", epistemic_state="S3",
+        None, 26_000, "always_on", epistemic_state="S4" if rt_live["agy"] else "S3",
         evidence_tier="heuristic_fallback",
         extra={"transcripts_total": agy_emp.get("transcripts_total", 0)},
     )
-    cx_emp = empirical.get("codex") or {}
     cx_tools_med = int(cx_emp.get("exposed_tools_median") or 0)
     add_art(
         "C1", "codex", "vendor", "vendor_core",
         f"Codex CLI Core ({cx_emp.get('sqlite_threads_total', 0)} threads, {cx_tools_med} tools/turn)",
-        None, 18_000, "always_on", epistemic_state="S3",
+        None, 18_000, "always_on", epistemic_state="S4" if rt_live["codex"] else "S3",
         evidence_tier="empirical_observed" if cx_emp.get("sqlite_threads_total", 0) > 0 else "heuristic_fallback",
         extra={"context_window_median": cx_emp.get("context_window_median", 0), "exposed_tools_median": cx_tools_med},
     )
@@ -1302,7 +1320,7 @@ def collect_artifacts(
             continue
         seen_real.add(rp)
         sz = p.stat().st_size
-        add_art("C2", rt, scope, "directive_rule", p.name if scope != "plugin" else f"{p.parent.parent.name}/{p.name}", p, sz, "always_on", epistemic_state="S3", extra={"exceeds_24kb_cap": sz > AGY_RULE_FILE_CAP_BYTES})
+        add_art("C2", rt, scope, "directive_rule", p.name if scope != "plugin" else f"{p.parent.parent.name}/{p.name}", p, sz, "always_on", epistemic_state="S4" if rt_live.get(rt) else "S3", extra={"exceeds_24kb_cap": sz > AGY_RULE_FILE_CAP_BYTES})
 
     # Pre-load user diet config (Claude skillOverrides + AGY skills.json exclude)
     _cl_cfg, _ = safe_read_json(home / ".claude" / "settings.json")
@@ -1548,19 +1566,27 @@ def collect_artifacts(
         if isinstance(perms, dict):
             allow_cnt = len(perms.get("allow") or []) if isinstance(perms.get("allow"), list) else 0
             def_mode = str(perms.get("defaultMode") or "default")
-            add_art("C6", "claude", "global", "permission_envelope", f"Claude Permissions (mode={def_mode}, allow={allow_cnt})", home / ".claude" / "settings.json", allow_cnt * 48 + 120, "runtime_gate", inline_tokens=0, epistemic_state="S2")
+            add_art("C6", "claude", "global", "permission_envelope", f"Claude Permissions (mode={def_mode}, allow={allow_cnt})", home / ".claude" / "settings.json", allow_cnt * 48 + 120, "runtime_gate", inline_tokens=0, epistemic_state="S4" if rt_live.get("claude") else "S2")
     harness_yaml = workspace / "harness.yaml"
     if harness_yaml.is_file():
         add_art("C6", "harnist", "workspace", "harness_manifest", "harness.yaml", harness_yaml, harness_yaml.stat().st_size, "runtime_gate", inline_tokens=0, epistemic_state="S1")
     harnist_rt = home / ".claude" / "harnist-runtime.json"
     if harnist_rt.is_file():
-        add_art("C6", "harnist", "global", "role_slimming_manifest", "harnist-runtime.json", harnist_rt, harnist_rt.stat().st_size, "runtime_gate", inline_tokens=0, epistemic_state="S2")
+        add_art("C6", "harnist", "global", "role_slimming_manifest", "harnist-runtime.json", harnist_rt, harnist_rt.stat().st_size, "runtime_gate", inline_tokens=0, epistemic_state="S4" if rt_live.get("claude") else "S2")
 
-    # C7: Hooks
+    # C7: Hooks (only enabled hooks with existing command targets earn S4 when runtime is live)
     if isinstance(claude_settings, dict) and isinstance(claude_settings.get("hooks"), dict):
         for ev, handlers in sorted(claude_settings["hooks"].items()):
             cnt = len(handlers) if isinstance(handlers, list) else 1
-            add_art("C7", "claude", "global", "lifecycle_hook", f"claude:{ev} ({cnt})", home / ".claude" / "settings.json", cnt * 180, "event_hook", inline_tokens=0, epistemic_state="S2")
+            missing_target = False
+            for grp in (handlers if isinstance(handlers, list) else []):
+                for hk in (grp.get("hooks") if isinstance(grp, dict) else []) or []:
+                    cmd = str((hk or {}).get("command") or "") if isinstance(hk, dict) else ""
+                    for cp in _extract_cmd_paths(cmd):
+                        if not Path(cp).exists():
+                            missing_target = True
+            h_state = "S2" if missing_target else ("S4" if rt_live.get("claude") else "S2")
+            add_art("C7", "claude", "global", "lifecycle_hook", f"claude:{ev} ({cnt})", home / ".claude" / "settings.json", cnt * 180, "event_hook", inline_tokens=0, epistemic_state=h_state)
 
     agy_hooks, herr = safe_read_json(home / ".gemini" / "config" / "hooks.json")
     if herr and herr != "missing":
@@ -1568,7 +1594,16 @@ def collect_artifacts(
     if isinstance(agy_hooks, dict):
         for hname, cfg in sorted(agy_hooks.items()):
             evs = [k for k in (cfg.keys() if isinstance(cfg, dict) else []) if k != "enabled"]
-            add_art("C7", "agy", "global", "lifecycle_hook", f"agy:{hname} ({','.join(evs) or 'empty'})", home / ".gemini" / "config" / "hooks.json", 240, "event_hook", inline_tokens=0, epistemic_state="S2")
+            enabled = not (isinstance(cfg, dict) and cfg.get("enabled") is False)
+            missing_target = False
+            if isinstance(cfg, dict):
+                raw_cfg = json.dumps(cfg)
+                for m_cmd in re.finditer(r'"command"\s*:\s*"([^"]+)"', raw_cfg):
+                    for cp in _extract_cmd_paths(m_cmd.group(1)):
+                        if not Path(cp).exists():
+                            missing_target = True
+            h_state = "S1" if not enabled else ("S2" if missing_target else ("S4" if rt_live.get("agy") else "S2"))
+            add_art("C7", "agy", "global", "lifecycle_hook", f"agy:{hname} ({','.join(evs) or 'empty'})", home / ".gemini" / "config" / "hooks.json", 240, "event_hook", inline_tokens=0, epistemic_state=h_state)
 
     codex_hooks, cerr = safe_read_json(home / ".codex" / "hooks.json")
     if cerr and cerr != "missing":
@@ -1576,7 +1611,14 @@ def collect_artifacts(
     if isinstance(codex_hooks, dict) and isinstance(codex_hooks.get("hooks"), dict):
         for ev, handlers in sorted(codex_hooks["hooks"].items()):
             cnt = len(handlers) if isinstance(handlers, list) else 1
-            add_art("C7", "codex", "global", "lifecycle_hook", f"codex:{ev} ({cnt})", home / ".codex" / "hooks.json", cnt * 160, "event_hook", inline_tokens=0, epistemic_state="S2")
+            missing_target = False
+            raw_h = json.dumps(handlers)
+            for m_cmd in re.finditer(r'"command"\s*:\s*"([^"]+)"', raw_h):
+                for cp in _extract_cmd_paths(m_cmd.group(1)):
+                    if not Path(cp).exists():
+                        missing_target = True
+            h_state = "S2" if missing_target else ("S4" if rt_live.get("codex") else "S2")
+            add_art("C7", "codex", "global", "lifecycle_hook", f"codex:{ev} ({cnt})", home / ".codex" / "hooks.json", cnt * 160, "event_hook", inline_tokens=0, epistemic_state=h_state)
 
     return artifacts, shadow_conflicts, skill_drift, diagnostics
 
@@ -1596,7 +1638,7 @@ def _extract_cmd_paths(cmd: str) -> list[str]:
     return out
 
 
-def probe_personal_integrity(home: Path, workspace: Path) -> PersonalIntegrityReport:
+def probe_personal_integrity(home: Path, workspace: Path, _harnist_cache_out: dict[str, Any] | None = None) -> PersonalIntegrityReport:
     """Audit 6 physical personal-harness circuits so broken paths/registries/daemons never stay silent."""
     issues: list[IntegrityIssue] = []
     circuits: list[CircuitSummary] = []
@@ -1621,7 +1663,11 @@ def probe_personal_integrity(home: Path, workspace: Path) -> PersonalIntegrityRe
     # 1. hooks_and_hub
     hk_chk = hk_w = hk_f = 0
     seen_hk: set[str] = set()
-    c_set, _ = safe_read_json(home / ".claude" / "settings.json")
+    c_set, c_set_err = safe_read_json(home / ".claude" / "settings.json")
+    if c_set_err and c_set_err != "missing":
+        hk_chk += 1
+        hk_f += 1
+        issues.append({"circuit": "hooks_and_hub", "severity": "FAIL", "item": "claude:settings.json", "detail": f"Malformed ~/.claude/settings.json ({c_set_err})", "path_display": "~/.claude/settings.json"})
     if isinstance(c_set, dict) and isinstance(c_set.get("hooks"), dict):
         for ev, groups in c_set["hooks"].items():
             for grp in (groups if isinstance(groups, list) else []):
@@ -1637,7 +1683,11 @@ def probe_personal_integrity(home: Path, workspace: Path) -> PersonalIntegrityRe
                             issues.append({"circuit": "hooks_and_hub", "severity": "FAIL", "item": f"claude:{ev}", "detail": "Hook command target missing on disk", "path_display": disp(cp)})
 
     for rt_name, hfile in (("codex", home / ".codex" / "hooks.json"), ("agy", home / ".gemini" / "config" / "hooks.json")):
-        hdata, _ = safe_read_json(hfile)
+        hdata, herr = safe_read_json(hfile)
+        if herr and herr != "missing":
+            hk_chk += 1
+            hk_f += 1
+            issues.append({"circuit": "hooks_and_hub", "severity": "FAIL", "item": f"{rt_name}:hooks.json", "detail": f"Malformed hooks config ({herr})", "path_display": disp(hfile)})
         if isinstance(hdata, dict):
             raw_str = json.dumps(hdata)
             for m in re.finditer(r'"command"\s*:\s*"([^"]+)"', raw_str):
@@ -1817,6 +1867,8 @@ def probe_personal_integrity(home: Path, workspace: Path) -> PersonalIntegrityRe
             r = subprocess.run([sys.executable, str(h_repo / "harnist.py"), "scan", "--json"], capture_output=True, text=True, timeout=15)
             if r.returncode == 0 and r.stdout.strip():
                 sd = json.loads(r.stdout)
+                if _harnist_cache_out is not None and isinstance(sd, dict):
+                    _harnist_cache_out.update(sd)
                 projs = sd.get("projects") or []
                 for pr in projs:
                     hf_chk += 1
@@ -2061,16 +2113,41 @@ def build_spawn_simulations(artifacts: list[dict[str, Any]]) -> list[dict[str, A
     ]
 
 
-def build_scan(workspace: Path, home: Path, max_trace_files: int = 300) -> dict[str, Any]:
+def build_scan(workspace: Path, home: Path, max_trace_files: int = 150) -> dict[str, Any]:
+    from concurrent.futures import ThreadPoolExecutor
+
     t0 = time.monotonic()
-    runtimes = probe_runtimes(home)
+    harnist_scan_cache: dict[str, Any] = {}
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        f_rt = pool.submit(probe_runtimes, home)
+        f_emp = pool.submit(probe_empirical_s3_s4, home, max_trace_files)
+        f_pi = pool.submit(probe_personal_integrity, home, workspace, harnist_scan_cache)
+        runtimes = f_rt.result()
+        empirical_raw = f_emp.result()
+        personal_integrity = f_pi.result()
     suite_projects = probe_suite_repos(home)
     app_vs_cli = probe_app_vs_cli_dissection(home, runtimes)
-    empirical_raw = probe_empirical_s3_s4(home, max_trace_files=max_trace_files)
     artifacts, shadow_conflicts, skill_drift, diagnostics = collect_artifacts(workspace, home, empirical_raw)
-    personal_integrity = probe_personal_integrity(home, workspace)
     epistemic_funnel = build_epistemic_funnel(artifacts)
     empirical_public = {k: v for k, v in empirical_raw.items() if not k.startswith("_")}
+
+    import harness_fleet
+
+    s4_skill_calls = {r["name"]: int(r["calls_total"]) for r in empirical_public.get("top_skills") or []}
+    for k, v in (empirical_raw.get("_skill_index") or {}).items():
+        s4_skill_calls[k] = max(s4_skill_calls.get(k, 0), int(v.get("calls_total") or 0))
+    s4_mcp_calls = {r["name"]: int(r["calls_total"]) for r in empirical_public.get("top_mcps") or []}
+    for k, v in (empirical_raw.get("_mcp_index") or {}).items():
+        s4_mcp_calls[k] = max(s4_mcp_calls.get(k, 0), int(v.get("calls_total") or 0))
+    fleet_health = harness_fleet.build_fleet_health_report(
+        home,
+        workspace,
+        global_artifacts=artifacts,
+        personal_integrity=personal_integrity,
+        harnist_scan_cache=harnist_scan_cache or None,
+        s4_skill_calls=s4_skill_calls,
+        s4_mcp_calls=s4_mcp_calls,
+    )
 
     axis_rollups: dict[str, Any] = {}
     for ax in ONTOLOGY_DEF["corpus_axes"]:
@@ -2110,6 +2187,7 @@ def build_scan(workspace: Path, home: Path, max_trace_files: int = 300) -> dict[
         "spawn_simulations": build_spawn_simulations(artifacts),
         "cli_comparison": build_cli_comparison(runtimes),
         "personal_integrity": personal_integrity,
+        "fleet_health": fleet_health,
         "diagnostics": diagnostics,
         "summary": {
             "total_artifacts": len(artifacts),
@@ -2134,6 +2212,13 @@ def build_scan(workspace: Path, home: Path, max_trace_files: int = 300) -> dict[
             "integrity_passed": personal_integrity["passed"],
             "integrity_warnings": personal_integrity["warnings"],
             "integrity_failures": personal_integrity["failures"],
+            "fleet_repos_total": fleet_health["summary"]["repos_total"],
+            "fleet_mean_health": fleet_health["summary"]["mean_health_score"],
+            "fleet_mean_decay": fleet_health["summary"]["mean_decay_score"],
+            "fleet_rotten_repos_count": fleet_health["summary"]["rotten_repos_total"],
+            "fleet_shadow_rot_count": fleet_health["summary"]["shadow_rot_collisions_total"],
+            "fleet_pipelines_healthy": fleet_health["summary"]["pipelines_healthy"],
+            "fleet_pipelines_total": fleet_health["summary"]["pipelines_total"],
             "scan_duration_ms": duration_ms,
             "zero_secret_verified": True,
             "nda_safe": False,
@@ -2263,6 +2348,9 @@ def apply_nda_anonymization(report: dict[str, Any]) -> dict[str, Any]:
         iss["path_display"] = anon_path(re.sub(r"/Users/[^/]+", "~", str(iss.get("path_display") or "")))
         iss["item"] = re.sub(r"/Users/[^/]+", "~", str(iss.get("item") or f"item-{idx}"))
         iss["detail"] = re.sub(r"/Users/[^/]+", "~", str(iss.get("detail") or ""))
+    if isinstance(report.get("fleet_health"), dict):
+        import harness_fleet
+        harness_fleet.anonymize_fleet_health(report["fleet_health"])
     return report
 
 
@@ -2283,7 +2371,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--json-out", help="Write full scan JSON to this path")
     parser.add_argument("--inject-html", help="Inject live scan JSON into offline Atlas HTML")
     parser.add_argument("--nda-safe", action="store_true", help="Anonymize private local paths and skill/MCP names for public demos")
-    parser.add_argument("--max-trace-files", type=int, default=300, help="Max recent trace files parsed per runtime")
+    parser.add_argument("--max-trace-files", type=int, default=150, help="Max recent trace files parsed per runtime")
     args = parser.parse_args(argv)
 
     workspace = Path(args.workspace).expanduser().resolve()
