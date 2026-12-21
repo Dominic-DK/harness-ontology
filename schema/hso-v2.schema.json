@@ -15,6 +15,7 @@
     "app_vs_cli",
     "empirical_s3_s4",
     "epistemic_funnel",
+    "control_plane",
     "corpus_axes",
     "artifacts",
     "shadow_conflicts",
@@ -25,7 +26,7 @@
     "summary"
   ],
   "properties": {
-    "schema_version": { "type": "string", "enum": ["hso-v2.0", "hso-v2.1"] },
+    "schema_version": { "type": "string", "enum": ["hso-v2.0", "hso-v2.1", "hso-v3.0"] },
     "generated_at": { "type": "string" },
     "workspace": { "type": "string" },
     "ontology": {

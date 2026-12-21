@@ -30,8 +30,8 @@ class TestHarnessOntologyV2(unittest.TestCase):
         cls.html = ATLAS_HTML.read_text(encoding="utf-8")
 
     def test_ontology_v2_completeness(self) -> None:
-        self.assertIn(self.scan["schema_version"], ("hso-v2.0", "hso-v2.1"))
-        self.assertEqual(self.scan["schema_version"], "hso-v2.1")
+        self.assertIn(self.scan["schema_version"], ("hso-v2.0", "hso-v2.1", "hso-v3.0"))
+        self.assertEqual(self.scan["schema_version"], "hso-v3.0")
         ont = self.scan["ontology"]
         self.assertEqual([v["id"] for v in ont["vessels"]], ["V1", "V2", "V3", "V4", "V5"])
         self.assertEqual([c["id"] for c in ont["corpus_axes"]], ["C1", "C2", "C3", "C4", "C5", "C6", "C7"])
@@ -66,6 +66,36 @@ class TestHarnessOntologyV2(unittest.TestCase):
             if art["axis"] == "C3" and art["kind"] in ("skill", "harnist_stub"):
                 self.assertIn("s4_usage", art.get("meta") or {})
         self.assertLess(self.scan["summary"]["scan_duration_ms"], 5000)
+
+    def test_stage3_control_plane_and_isolated_apply_rollback(self) -> None:
+        import sys
+        sys.path.insert(0, str(ROOT))
+        import harness_control
+
+        cp = self.scan["control_plane"]
+        dp = cp["diet_plan"]
+        self.assertIn("cross_runtime_protected", dp)
+        self.assertIn("safe_global_slim_candidates", dp)
+        self.assertEqual(set(dp["patches"].keys()), {"claude", "agy", "codex"})
+        self.assertEqual(len(cp["role_profiles"]), 3)
+        self.assertEqual(cp["telemetry_bridge"]["schema_version"], "hso-telemetry-v3.0")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            fake_home = Path(tmp) / "home"
+            bdir = Path(tmp) / "backup"
+            (fake_home / ".claude").mkdir(parents=True)
+            (fake_home / ".gemini" / "config").mkdir(parents=True)
+            orig_cl = '{"skillOverrides": {"existing": "name-only"}}\n'
+            orig_agy = '{"entries": [{"path": "~/.agents/skills"}]}\n'
+            (fake_home / ".claude" / "settings.json").write_text(orig_cl, encoding="utf-8")
+            (fake_home / ".gemini" / "config" / "skills.json").write_text(orig_agy, encoding="utf-8")
+
+            res = harness_control.apply_diet_to_home(dp, fake_home, bdir)
+            self.assertEqual(res["status"], "applied")
+            rb = harness_control.rollback_diet(Path(res["backup_manifest"]))
+            self.assertEqual(rb["status"], "rolled_back")
+            self.assertEqual((fake_home / ".claude" / "settings.json").read_text(encoding="utf-8"), orig_cl)
+            self.assertEqual((fake_home / ".gemini" / "config" / "skills.json").read_text(encoding="utf-8"), orig_agy)
 
     def test_skill_drift_and_zero_broken_stubs(self) -> None:
         drift = self.scan["skill_drift"]

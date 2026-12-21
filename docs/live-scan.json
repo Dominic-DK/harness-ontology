@@ -1,6 +1,6 @@
 {
-  "schema_version": "hso-v2.1",
-  "generated_at": "2026-12-21T02:56:09+00:00",
+  "schema_version": "hso-v3.0",
+  "generated_at": "2026-12-21T03:07:14+00:00",
   "workspace": "~/workspace",
   "ontology": {
     "vessels": [
@@ -357,7 +357,7 @@
       "exists": true,
       "path_display": "~/suite/harness-ontology",
       "git_branch": "main",
-      "git_head": "4ff2bec",
+      "git_head": "2fc9014",
       "git_date": "2026-12-21",
       "role_ko": "5대 실행 그릇(V1-V5), 7대 코퍼스 축(C1-C7), 4단계 실재성(S1-S4), 7연산자(O1-O7) 공통 표준과 실시간 엑스레이 스캐너.",
       "owns": [
@@ -1094,8 +1094,8 @@
     "agy": {
       "transcripts_total": 716,
       "transcripts_sampled": 300,
-      "planner_steps": 17359,
-      "non_planner_steps": 30200,
+      "planner_steps": 17372,
+      "non_planner_steps": 30225,
       "subagent_spawns_observed": 187,
       "workflow_runs_observed": 10,
       "swarm_steps_observed": 0
@@ -2029,7 +2029,7 @@
         "runtimes_used": [
           "agy"
         ],
-        "calls_total": 11,
+        "calls_total": 12,
         "projects_or_brains": 9,
         "inline_tokens": 12,
         "has_harnist_stub": false,
@@ -2459,8 +2459,8 @@
     },
     "C5": {
       "count": 7,
-      "total_bytes": 105030904,
-      "potential_tokens": 30891443,
+      "total_bytes": 105031108,
+      "potential_tokens": 30891503,
       "inline_tokens": 0
     },
     "C6": {
@@ -2662,6 +2662,11 @@
         "stub_valid": null,
         "s4_usage": {
           "calls_total": 125,
+          "by_runtime": {
+            "claude": 11,
+            "codex": 69,
+            "agy": 45
+          },
           "runtimes_used": [
             "agy",
             "claude",
@@ -2693,6 +2698,10 @@
         "stub_valid": null,
         "s4_usage": {
           "calls_total": 20,
+          "by_runtime": {
+            "codex": 8,
+            "agy": 12
+          },
           "runtimes_used": [
             "agy",
             "codex"
@@ -2723,6 +2732,10 @@
         "stub_valid": null,
         "s4_usage": {
           "calls_total": 35,
+          "by_runtime": {
+            "codex": 6,
+            "agy": 29
+          },
           "runtimes_used": [
             "agy",
             "codex"
@@ -2753,6 +2766,11 @@
         "stub_valid": null,
         "s4_usage": {
           "calls_total": 17,
+          "by_runtime": {
+            "claude": 2,
+            "codex": 10,
+            "agy": 5
+          },
           "runtimes_used": [
             "agy",
             "claude",
@@ -2784,6 +2802,10 @@
         "stub_valid": null,
         "s4_usage": {
           "calls_total": 23,
+          "by_runtime": {
+            "claude": 5,
+            "agy": 18
+          },
           "runtimes_used": [
             "agy",
             "claude"
@@ -2814,6 +2836,10 @@
         "stub_valid": null,
         "s4_usage": {
           "calls_total": 21,
+          "by_runtime": {
+            "codex": 8,
+            "agy": 13
+          },
           "runtimes_used": [
             "agy",
             "codex"
@@ -2844,6 +2870,9 @@
         "stub_valid": null,
         "s4_usage": {
           "calls_total": 18,
+          "by_runtime": {
+            "agy": 18
+          },
           "runtimes_used": [
             "agy"
           ],
@@ -2873,6 +2902,11 @@
         "stub_valid": null,
         "s4_usage": {
           "calls_total": 56,
+          "by_runtime": {
+            "claude": 2,
+            "codex": 12,
+            "agy": 42
+          },
           "runtimes_used": [
             "agy",
             "claude",
@@ -2904,6 +2938,10 @@
         "stub_valid": null,
         "s4_usage": {
           "calls_total": 30,
+          "by_runtime": {
+            "codex": 1,
+            "agy": 29
+          },
           "runtimes_used": [
             "agy",
             "codex"
@@ -2934,6 +2972,10 @@
         "stub_valid": null,
         "s4_usage": {
           "calls_total": 17,
+          "by_runtime": {
+            "codex": 8,
+            "agy": 9
+          },
           "runtimes_used": [
             "agy",
             "codex"
@@ -2964,6 +3006,9 @@
         "stub_valid": null,
         "s4_usage": {
           "calls_total": 13,
+          "by_runtime": {
+            "agy": 13
+          },
           "runtimes_used": [
             "agy"
           ],
@@ -2993,6 +3038,10 @@
         "stub_valid": null,
         "s4_usage": {
           "calls_total": 23,
+          "by_runtime": {
+            "codex": 8,
+            "agy": 15
+          },
           "runtimes_used": [
             "agy",
             "codex"
@@ -3023,6 +3072,10 @@
         "stub_valid": null,
         "s4_usage": {
           "calls_total": 11,
+          "by_runtime": {
+            "codex": 8,
+            "agy": 3
+          },
           "runtimes_used": [
             "agy",
             "codex"
@@ -3053,6 +3106,9 @@
         "stub_valid": null,
         "s4_usage": {
           "calls_total": 16,
+          "by_runtime": {
+            "agy": 16
+          },
           "runtimes_used": [
             "agy"
           ],
@@ -3082,6 +3138,10 @@
         "stub_valid": null,
         "s4_usage": {
           "calls_total": 34,
+          "by_runtime": {
+            "codex": 8,
+            "agy": 26
+          },
           "runtimes_used": [
             "agy",
             "codex"
@@ -3112,6 +3172,9 @@
         "stub_valid": null,
         "s4_usage": {
           "calls_total": 20,
+          "by_runtime": {
+            "agy": 20
+          },
           "runtimes_used": [
             "agy"
           ],
@@ -3141,6 +3204,9 @@
         "stub_valid": null,
         "s4_usage": {
           "calls_total": 21,
+          "by_runtime": {
+            "agy": 21
+          },
           "runtimes_used": [
             "agy"
           ],
@@ -3170,6 +3236,10 @@
         "stub_valid": null,
         "s4_usage": {
           "calls_total": 56,
+          "by_runtime": {
+            "codex": 8,
+            "agy": 48
+          },
           "runtimes_used": [
             "agy",
             "codex"
@@ -3200,6 +3270,10 @@
         "stub_valid": null,
         "s4_usage": {
           "calls_total": 34,
+          "by_runtime": {
+            "codex": 8,
+            "agy": 26
+          },
           "runtimes_used": [
             "agy",
             "codex"
@@ -3230,6 +3304,10 @@
         "stub_valid": null,
         "s4_usage": {
           "calls_total": 16,
+          "by_runtime": {
+            "codex": 8,
+            "agy": 8
+          },
           "runtimes_used": [
             "agy",
             "codex"
@@ -3260,6 +3338,10 @@
         "stub_valid": null,
         "s4_usage": {
           "calls_total": 36,
+          "by_runtime": {
+            "codex": 8,
+            "agy": 28
+          },
           "runtimes_used": [
             "agy",
             "codex"
@@ -3290,6 +3372,11 @@
         "stub_valid": null,
         "s4_usage": {
           "calls_total": 60,
+          "by_runtime": {
+            "claude": 5,
+            "codex": 11,
+            "agy": 44
+          },
           "runtimes_used": [
             "agy",
             "claude",
@@ -3321,6 +3408,11 @@
         "stub_valid": null,
         "s4_usage": {
           "calls_total": 13,
+          "by_runtime": {
+            "claude": 3,
+            "codex": 8,
+            "agy": 2
+          },
           "runtimes_used": [
             "agy",
             "claude",
@@ -3352,6 +3444,9 @@
         "stub_valid": null,
         "s4_usage": {
           "calls_total": 33,
+          "by_runtime": {
+            "agy": 33
+          },
           "runtimes_used": [
             "agy"
           ],
@@ -3381,6 +3476,11 @@
         "stub_valid": null,
         "s4_usage": {
           "calls_total": 125,
+          "by_runtime": {
+            "claude": 11,
+            "codex": 69,
+            "agy": 45
+          },
           "runtimes_used": [
             "agy",
             "claude",
@@ -3412,6 +3512,10 @@
         "stub_valid": true,
         "s4_usage": {
           "calls_total": 20,
+          "by_runtime": {
+            "codex": 8,
+            "agy": 12
+          },
           "runtimes_used": [
             "agy",
             "codex"
@@ -3442,6 +3546,10 @@
         "stub_valid": null,
         "s4_usage": {
           "calls_total": 35,
+          "by_runtime": {
+            "codex": 6,
+            "agy": 29
+          },
           "runtimes_used": [
             "agy",
             "codex"
@@ -3472,6 +3580,11 @@
         "stub_valid": null,
         "s4_usage": {
           "calls_total": 17,
+          "by_runtime": {
+            "claude": 2,
+            "codex": 10,
+            "agy": 5
+          },
           "runtimes_used": [
             "agy",
             "claude",
@@ -3503,6 +3616,10 @@
         "stub_valid": null,
         "s4_usage": {
           "calls_total": 23,
+          "by_runtime": {
+            "claude": 5,
+            "agy": 18
+          },
           "runtimes_used": [
             "agy",
             "claude"
@@ -3533,6 +3650,10 @@
         "stub_valid": true,
         "s4_usage": {
           "calls_total": 21,
+          "by_runtime": {
+            "codex": 8,
+            "agy": 13
+          },
           "runtimes_used": [
             "agy",
             "codex"
@@ -3563,6 +3684,9 @@
         "stub_valid": null,
         "s4_usage": {
           "calls_total": 18,
+          "by_runtime": {
+            "agy": 18
+          },
           "runtimes_used": [
             "agy"
           ],
@@ -3592,6 +3716,11 @@
         "stub_valid": true,
         "s4_usage": {
           "calls_total": 56,
+          "by_runtime": {
+            "claude": 2,
+            "codex": 12,
+            "agy": 42
+          },
           "runtimes_used": [
             "agy",
             "claude",
@@ -3623,6 +3752,10 @@
         "stub_valid": null,
         "s4_usage": {
           "calls_total": 30,
+          "by_runtime": {
+            "codex": 1,
+            "agy": 29
+          },
           "runtimes_used": [
             "agy",
             "codex"
@@ -3653,6 +3786,10 @@
         "stub_valid": true,
         "s4_usage": {
           "calls_total": 17,
+          "by_runtime": {
+            "codex": 8,
+            "agy": 9
+          },
           "runtimes_used": [
             "agy",
             "codex"
@@ -3683,6 +3820,9 @@
         "stub_valid": null,
         "s4_usage": {
           "calls_total": 13,
+          "by_runtime": {
+            "agy": 13
+          },
           "runtimes_used": [
             "agy"
           ],
@@ -3712,6 +3852,10 @@
         "stub_valid": true,
         "s4_usage": {
           "calls_total": 23,
+          "by_runtime": {
+            "codex": 8,
+            "agy": 15
+          },
           "runtimes_used": [
             "agy",
             "codex"
@@ -3742,6 +3886,10 @@
         "stub_valid": true,
         "s4_usage": {
           "calls_total": 11,
+          "by_runtime": {
+            "codex": 8,
+            "agy": 3
+          },
           "runtimes_used": [
             "agy",
             "codex"
@@ -3772,6 +3920,9 @@
         "stub_valid": null,
         "s4_usage": {
           "calls_total": 16,
+          "by_runtime": {
+            "agy": 16
+          },
           "runtimes_used": [
             "agy"
           ],
@@ -3801,6 +3952,10 @@
         "stub_valid": true,
         "s4_usage": {
           "calls_total": 34,
+          "by_runtime": {
+            "codex": 8,
+            "agy": 26
+          },
           "runtimes_used": [
             "agy",
             "codex"
@@ -3831,6 +3986,10 @@
         "stub_valid": true,
         "s4_usage": {
           "calls_total": 56,
+          "by_runtime": {
+            "codex": 8,
+            "agy": 48
+          },
           "runtimes_used": [
             "agy",
             "codex"
@@ -3861,6 +4020,10 @@
         "stub_valid": true,
         "s4_usage": {
           "calls_total": 34,
+          "by_runtime": {
+            "codex": 8,
+            "agy": 26
+          },
           "runtimes_used": [
             "agy",
             "codex"
@@ -3891,6 +4054,10 @@
         "stub_valid": true,
         "s4_usage": {
           "calls_total": 16,
+          "by_runtime": {
+            "codex": 8,
+            "agy": 8
+          },
           "runtimes_used": [
             "agy",
             "codex"
@@ -3921,6 +4088,10 @@
         "stub_valid": null,
         "s4_usage": {
           "calls_total": 36,
+          "by_runtime": {
+            "codex": 8,
+            "agy": 28
+          },
           "runtimes_used": [
             "agy",
             "codex"
@@ -3951,6 +4122,11 @@
         "stub_valid": null,
         "s4_usage": {
           "calls_total": 60,
+          "by_runtime": {
+            "claude": 5,
+            "codex": 11,
+            "agy": 44
+          },
           "runtimes_used": [
             "agy",
             "claude",
@@ -3982,6 +4158,11 @@
         "stub_valid": true,
         "s4_usage": {
           "calls_total": 13,
+          "by_runtime": {
+            "claude": 3,
+            "codex": 8,
+            "agy": 2
+          },
           "runtimes_used": [
             "agy",
             "claude",
@@ -4013,6 +4194,9 @@
         "stub_valid": null,
         "s4_usage": {
           "calls_total": 33,
+          "by_runtime": {
+            "agy": 33
+          },
           "runtimes_used": [
             "agy"
           ],
@@ -4042,6 +4226,9 @@
         "stub_valid": null,
         "s4_usage": {
           "calls_total": 7,
+          "by_runtime": {
+            "agy": 7
+          },
           "runtimes_used": [
             "agy"
           ],
@@ -4071,6 +4258,9 @@
         "stub_valid": null,
         "s4_usage": {
           "calls_total": 18,
+          "by_runtime": {
+            "agy": 18
+          },
           "runtimes_used": [
             "agy"
           ],
@@ -4100,6 +4290,10 @@
         "stub_valid": null,
         "s4_usage": {
           "calls_total": 30,
+          "by_runtime": {
+            "codex": 1,
+            "agy": 29
+          },
           "runtimes_used": [
             "agy",
             "codex"
@@ -4130,6 +4324,9 @@
         "stub_valid": null,
         "s4_usage": {
           "calls_total": 3,
+          "by_runtime": {
+            "agy": 3
+          },
           "runtimes_used": [
             "agy"
           ],
@@ -4159,6 +4356,9 @@
         "stub_valid": null,
         "s4_usage": {
           "calls_total": 12,
+          "by_runtime": {
+            "agy": 12
+          },
           "runtimes_used": [
             "agy"
           ],
@@ -4188,6 +4388,9 @@
         "stub_valid": null,
         "s4_usage": {
           "calls_total": 7,
+          "by_runtime": {
+            "agy": 7
+          },
           "runtimes_used": [
             "agy"
           ],
@@ -4216,7 +4419,10 @@
         "is_stub": false,
         "stub_valid": null,
         "s4_usage": {
-          "calls_total": 11,
+          "calls_total": 12,
+          "by_runtime": {
+            "agy": 12
+          },
           "runtimes_used": [
             "agy"
           ],
@@ -4246,6 +4452,7 @@
         "stub_valid": null,
         "s4_usage": {
           "calls_total": 0,
+          "by_runtime": {},
           "runtimes_used": [],
           "projects_or_brains": 0,
           "diet_verdict": "unused_observed"
@@ -4273,6 +4480,7 @@
         "stub_valid": null,
         "s4_usage": {
           "calls_total": 0,
+          "by_runtime": {},
           "runtimes_used": [],
           "projects_or_brains": 0,
           "diet_verdict": "unused_observed"
@@ -4300,6 +4508,9 @@
         "stub_valid": null,
         "s4_usage": {
           "calls_total": 3,
+          "by_runtime": {
+            "agy": 3
+          },
           "runtimes_used": [
             "agy"
           ],
@@ -4329,6 +4540,9 @@
         "stub_valid": null,
         "s4_usage": {
           "calls_total": 1,
+          "by_runtime": {
+            "agy": 1
+          },
           "runtimes_used": [
             "agy"
           ],
@@ -4358,6 +4572,9 @@
         "stub_valid": null,
         "s4_usage": {
           "calls_total": 1,
+          "by_runtime": {
+            "agy": 1
+          },
           "runtimes_used": [
             "agy"
           ],
@@ -4387,6 +4604,7 @@
         "stub_valid": null,
         "s4_usage": {
           "calls_total": 0,
+          "by_runtime": {},
           "runtimes_used": [],
           "projects_or_brains": 0,
           "diet_verdict": "unused_observed"
@@ -4414,6 +4632,7 @@
         "stub_valid": null,
         "s4_usage": {
           "calls_total": 0,
+          "by_runtime": {},
           "runtimes_used": [],
           "projects_or_brains": 0,
           "diet_verdict": "unused_observed"
@@ -4441,6 +4660,7 @@
         "stub_valid": null,
         "s4_usage": {
           "calls_total": 0,
+          "by_runtime": {},
           "runtimes_used": [],
           "projects_or_brains": 0,
           "diet_verdict": "unused_observed"
@@ -4468,6 +4688,7 @@
         "stub_valid": null,
         "s4_usage": {
           "calls_total": 0,
+          "by_runtime": {},
           "runtimes_used": [],
           "projects_or_brains": 0,
           "diet_verdict": "unused_observed"
@@ -4495,6 +4716,7 @@
         "stub_valid": null,
         "s4_usage": {
           "calls_total": 0,
+          "by_runtime": {},
           "runtimes_used": [],
           "projects_or_brains": 0,
           "diet_verdict": "unused_observed"
@@ -4522,6 +4744,7 @@
         "stub_valid": null,
         "s4_usage": {
           "calls_total": 0,
+          "by_runtime": {},
           "runtimes_used": [],
           "projects_or_brains": 0,
           "diet_verdict": "unused_observed"
@@ -4549,6 +4772,7 @@
         "stub_valid": null,
         "s4_usage": {
           "calls_total": 0,
+          "by_runtime": {},
           "runtimes_used": [],
           "projects_or_brains": 0,
           "diet_verdict": "unused_observed"
@@ -4576,6 +4800,7 @@
         "stub_valid": null,
         "s4_usage": {
           "calls_total": 0,
+          "by_runtime": {},
           "runtimes_used": [],
           "projects_or_brains": 0,
           "diet_verdict": "unused_observed"
@@ -4603,6 +4828,9 @@
         "stub_valid": null,
         "s4_usage": {
           "calls_total": 1,
+          "by_runtime": {
+            "agy": 1
+          },
           "runtimes_used": [
             "agy"
           ],
@@ -4632,6 +4860,9 @@
         "stub_valid": null,
         "s4_usage": {
           "calls_total": 1,
+          "by_runtime": {
+            "agy": 1
+          },
           "runtimes_used": [
             "agy"
           ],
@@ -4661,6 +4892,7 @@
         "stub_valid": null,
         "s4_usage": {
           "calls_total": 0,
+          "by_runtime": {},
           "runtimes_used": [],
           "projects_or_brains": 0,
           "diet_verdict": "unused_observed"
@@ -4688,6 +4920,7 @@
         "stub_valid": null,
         "s4_usage": {
           "calls_total": 0,
+          "by_runtime": {},
           "runtimes_used": [],
           "projects_or_brains": 0,
           "diet_verdict": "unused_observed"
@@ -4715,6 +4948,7 @@
         "stub_valid": null,
         "s4_usage": {
           "calls_total": 0,
+          "by_runtime": {},
           "runtimes_used": [],
           "projects_or_brains": 0,
           "diet_verdict": "unused_observed"
@@ -4742,6 +4976,7 @@
         "stub_valid": null,
         "s4_usage": {
           "calls_total": 0,
+          "by_runtime": {},
           "runtimes_used": [],
           "projects_or_brains": 0,
           "diet_verdict": "unused_observed"
@@ -4769,6 +5004,7 @@
         "stub_valid": null,
         "s4_usage": {
           "calls_total": 0,
+          "by_runtime": {},
           "runtimes_used": [],
           "projects_or_brains": 0,
           "diet_verdict": "unused_observed"
@@ -5352,8 +5588,8 @@
       "kind": "history_jsonl",
       "name": "history.jsonl",
       "path_display": "~/.gemini/antigravity-cli/history.jsonl",
-      "bytes": 530907,
-      "est_tokens": 156149,
+      "bytes": 531111,
+      "est_tokens": 156209,
       "inline_tokens": 0,
       "loading_mode": "external_ledger",
       "epistemic_state": "S4",
@@ -6646,7 +6882,7 @@
       "amputated_count": 131,
       "kept_inline_tokens": 35973,
       "amputated_inline_tokens": 25457,
-      "amputated_potential_tokens": 31160461,
+      "amputated_potential_tokens": 31160521,
       "kept_axes": [
         "C1"
       ],
@@ -6674,7 +6910,7 @@
       "amputated_count": 128,
       "kept_inline_tokens": 35973,
       "amputated_inline_tokens": 25457,
-      "amputated_potential_tokens": 31160284,
+      "amputated_potential_tokens": 31160344,
       "kept_axes": [
         "C1",
         "C6"
@@ -6703,7 +6939,7 @@
       "amputated_count": 129,
       "kept_inline_tokens": 9461,
       "amputated_inline_tokens": 51969,
-      "amputated_potential_tokens": 31186973,
+      "amputated_potential_tokens": 31187033,
       "kept_axes": [
         "C1",
         "C2"
@@ -6732,7 +6968,7 @@
       "amputated_count": 124,
       "kept_inline_tokens": 50012,
       "amputated_inline_tokens": 11418,
-      "amputated_potential_tokens": 31146245,
+      "amputated_potential_tokens": 31146305,
       "kept_axes": [
         "C1",
         "C2",
@@ -6832,7 +7068,7 @@
   "summary": {
     "total_artifacts": 132,
     "total_inline_tokens": 61430,
-    "total_potential_tokens": 31196434,
+    "total_potential_tokens": 31196494,
     "c2_rules_budget_pct": 33.8,
     "c3_progressive_savings_pct": 97.8,
     "shadow_conflict_count": 0,
@@ -6848,8 +7084,649 @@
     "diet_unused_count": 21,
     "suite_repos_detected": 6,
     "cli_installed_count": 3,
-    "scan_duration_ms": 3114,
+    "scan_duration_ms": 2805,
     "zero_secret_verified": true,
-    "nda_safe": true
+    "nda_safe": true,
+    "cross_runtime_protected_count": 21,
+    "safe_global_slim_count": 0
+  },
+  "control_plane": {
+    "diet_plan": {
+      "cross_runtime_protected": [
+        {
+          "name": "skill-private-06",
+          "claude_calls": 0,
+          "codex_calls": 8,
+          "agy_calls": 48,
+          "calls_total": 56,
+          "runtimes_used": [
+            "agy",
+            "codex"
+          ],
+          "reason": "0 calls in Claude, but actively used in Codex/Antigravity — protected from single-runtime harnist demotion"
+        },
+        {
+          "name": "reference-bench",
+          "claude_calls": 0,
+          "codex_calls": 8,
+          "agy_calls": 28,
+          "calls_total": 36,
+          "runtimes_used": [
+            "agy",
+            "codex"
+          ],
+          "reason": "0 calls in Claude, but actively used in Codex/Antigravity — protected from single-runtime harnist demotion"
+        },
+        {
+          "name": "cast-collider",
+          "claude_calls": 0,
+          "codex_calls": 6,
+          "agy_calls": 29,
+          "calls_total": 35,
+          "runtimes_used": [
+            "agy",
+            "codex"
+          ],
+          "reason": "0 calls in Claude, but actively used in Codex/Antigravity — protected from single-runtime harnist demotion"
+        },
+        {
+          "name": "skill-private-03",
+          "claude_calls": 0,
+          "codex_calls": 8,
+          "agy_calls": 26,
+          "calls_total": 34,
+          "runtimes_used": [
+            "agy",
+            "codex"
+          ],
+          "reason": "0 calls in Claude, but actively used in Codex/Antigravity — protected from single-runtime harnist demotion"
+        },
+        {
+          "name": "skill-private-07",
+          "claude_calls": 0,
+          "codex_calls": 8,
+          "agy_calls": 26,
+          "calls_total": 34,
+          "runtimes_used": [
+            "agy",
+            "codex"
+          ],
+          "reason": "0 calls in Claude, but actively used in Codex/Antigravity — protected from single-runtime harnist demotion"
+        },
+        {
+          "name": "year-in-review",
+          "claude_calls": 0,
+          "codex_calls": 0,
+          "agy_calls": 33,
+          "calls_total": 33,
+          "runtimes_used": [
+            "agy"
+          ],
+          "reason": "0 calls in Claude, but actively used in Codex/Antigravity — protected from single-runtime harnist demotion"
+        },
+        {
+          "name": "llm-assemble",
+          "claude_calls": 0,
+          "codex_calls": 1,
+          "agy_calls": 29,
+          "calls_total": 30,
+          "runtimes_used": [
+            "agy",
+            "codex"
+          ],
+          "reason": "0 calls in Claude, but actively used in Codex/Antigravity — protected from single-runtime harnist demotion"
+        },
+        {
+          "name": "ontologize",
+          "claude_calls": 0,
+          "codex_calls": 8,
+          "agy_calls": 15,
+          "calls_total": 23,
+          "runtimes_used": [
+            "agy",
+            "codex"
+          ],
+          "reason": "0 calls in Claude, but actively used in Codex/Antigravity — protected from single-runtime harnist demotion"
+        },
+        {
+          "name": "skill-private-02",
+          "claude_calls": 0,
+          "codex_calls": 8,
+          "agy_calls": 13,
+          "calls_total": 21,
+          "runtimes_used": [
+            "agy",
+            "codex"
+          ],
+          "reason": "0 calls in Claude, but actively used in Codex/Antigravity — protected from single-runtime harnist demotion"
+        },
+        {
+          "name": "skill-private-05",
+          "claude_calls": 0,
+          "codex_calls": 0,
+          "agy_calls": 21,
+          "calls_total": 21,
+          "runtimes_used": [
+            "agy"
+          ],
+          "reason": "0 calls in Claude, but actively used in Codex/Antigravity — protected from single-runtime harnist demotion"
+        },
+        {
+          "name": "astra-team",
+          "claude_calls": 0,
+          "codex_calls": 8,
+          "agy_calls": 12,
+          "calls_total": 20,
+          "runtimes_used": [
+            "agy",
+            "codex"
+          ],
+          "reason": "0 calls in Claude, but actively used in Codex/Antigravity — protected from single-runtime harnist demotion"
+        },
+        {
+          "name": "skill-private-04",
+          "claude_calls": 0,
+          "codex_calls": 0,
+          "agy_calls": 20,
+          "calls_total": 20,
+          "runtimes_used": [
+            "agy"
+          ],
+          "reason": "0 calls in Claude, but actively used in Codex/Antigravity — protected from single-runtime harnist demotion"
+        },
+        {
+          "name": "hyper-goal",
+          "claude_calls": 0,
+          "codex_calls": 0,
+          "agy_calls": 18,
+          "calls_total": 18,
+          "runtimes_used": [
+            "agy"
+          ],
+          "reason": "0 calls in Claude, but actively used in Codex/Antigravity — protected from single-runtime harnist demotion"
+        },
+        {
+          "name": "maestro",
+          "claude_calls": 0,
+          "codex_calls": 8,
+          "agy_calls": 9,
+          "calls_total": 17,
+          "runtimes_used": [
+            "agy",
+            "codex"
+          ],
+          "reason": "0 calls in Claude, but actively used in Codex/Antigravity — protected from single-runtime harnist demotion"
+        },
+        {
+          "name": "papercraft",
+          "claude_calls": 0,
+          "codex_calls": 0,
+          "agy_calls": 16,
+          "calls_total": 16,
+          "runtimes_used": [
+            "agy"
+          ],
+          "reason": "0 calls in Claude, but actively used in Codex/Antigravity — protected from single-runtime harnist demotion"
+        },
+        {
+          "name": "skill-private-08",
+          "claude_calls": 0,
+          "codex_calls": 8,
+          "agy_calls": 8,
+          "calls_total": 16,
+          "runtimes_used": [
+            "agy",
+            "codex"
+          ],
+          "reason": "0 calls in Claude, but actively used in Codex/Antigravity — protected from single-runtime harnist demotion"
+        },
+        {
+          "name": "middle-out",
+          "claude_calls": 0,
+          "codex_calls": 0,
+          "agy_calls": 13,
+          "calls_total": 13,
+          "runtimes_used": [
+            "agy"
+          ],
+          "reason": "0 calls in Claude, but actively used in Codex/Antigravity — protected from single-runtime harnist demotion"
+        },
+        {
+          "name": "agent-foundry",
+          "claude_calls": 0,
+          "codex_calls": 0,
+          "agy_calls": 12,
+          "calls_total": 12,
+          "runtimes_used": [
+            "agy"
+          ],
+          "reason": "0 calls in Claude, but actively used in Codex/Antigravity — protected from single-runtime harnist demotion"
+        },
+        {
+          "name": "ontologize-mind",
+          "claude_calls": 0,
+          "codex_calls": 8,
+          "agy_calls": 3,
+          "calls_total": 11,
+          "runtimes_used": [
+            "agy",
+            "codex"
+          ],
+          "reason": "0 calls in Claude, but actively used in Codex/Antigravity — protected from single-runtime harnist demotion"
+        },
+        {
+          "name": "foundry-doctor",
+          "claude_calls": 0,
+          "codex_calls": 0,
+          "agy_calls": 7,
+          "calls_total": 7,
+          "runtimes_used": [
+            "agy"
+          ],
+          "reason": "0 calls in Claude, but actively used in Codex/Antigravity — protected from single-runtime harnist demotion"
+        },
+        {
+          "name": "agent-doctor",
+          "claude_calls": 0,
+          "codex_calls": 0,
+          "agy_calls": 3,
+          "calls_total": 3,
+          "runtimes_used": [
+            "agy"
+          ],
+          "reason": "0 calls in Claude, but actively used in Codex/Antigravity — protected from single-runtime harnist demotion"
+        }
+      ],
+      "safe_global_slim_candidates": [],
+      "already_slimmed_stubs": [
+        "astra-team",
+        "skill-private-02",
+        "image-gen",
+        "maestro",
+        "ontologize",
+        "ontologize-mind",
+        "skill-private-03",
+        "skill-private-06",
+        "skill-private-07",
+        "skill-private-08",
+        "revenue-fit"
+      ],
+      "active_skills_count": 27,
+      "reclaimable_inline_tokens": 0,
+      "patches": {
+        "claude": {
+          "target_file": "~/.claude/settings.json",
+          "strategy": "skillOverrides: name-only (keeps /skill invocable, hides unused descriptions from 200k 8,000-char subagent budget)",
+          "skillOverrides_add": {},
+          "estimated_inline_tokens_saved": 0
+        },
+        "agy": {
+          "target_file": "~/.gemini/config/skills.json",
+          "strategy": "entries[].exclude on ~/.agents/skills (native AGY customization filter; zero file deletion)",
+          "exclude_add": [],
+          "workspace_include_only_template": {
+            "entries": [
+              {
+                "path": "~/.agents/skills",
+                "include_only": [
+                  "agent-doctor",
+                  "agent-foundry",
+                  "skill-private-01",
+                  "astra-team",
+                  "cast-collider",
+                  "critic_loop_research",
+                  "divide-and-conquer",
+                  "foundry-doctor",
+                  "skill-private-02",
+                  "hyper-goal",
+                  "image-gen",
+                  "llm-assemble",
+                  "maestro",
+                  "middle-out",
+                  "ontologize",
+                  "ontologize-mind",
+                  "papercraft",
+                  "skill-private-03",
+                  "skill-private-04",
+                  "skill-private-05",
+                  "skill-private-06",
+                  "skill-private-07",
+                  "skill-private-08",
+                  "reference-bench",
+                  "reference-research",
+                  "revenue-fit",
+                  "year-in-review"
+                ]
+              }
+            ]
+          }
+        },
+        "codex": {
+          "target_file": "~/.codex/config.toml",
+          "strategy": "skills.max_context_tokens cap + per-skill agents/openai.yaml allow_implicit_invocation: false (keeps explicit $skill)",
+          "config_toml_snippet": "[skills]\nmax_context_tokens = 6000\n",
+          "disable_implicit_invocation_skills": []
+        }
+      }
+    },
+    "role_profiles": [
+      {
+        "id": "review-readonly",
+        "name": "Review / Audit Critic (Read-Only V5)",
+        "vessel": "V5",
+        "write": "none",
+        "network": false,
+        "inherit": "project",
+        "persist": false,
+        "targets": {
+          "claude": {
+            "argv": [
+              "claude",
+              "-p",
+              "--setting-sources",
+              "project",
+              "--strict-mcp-config",
+              "--disable-slash-commands",
+              "--tools",
+              "Read,Glob,Grep",
+              "--permission-mode",
+              "dontAsk",
+              "--permission-prompts",
+              "none",
+              "--no-session-persistence",
+              "--output-format",
+              "stream-json"
+            ],
+            "env": {
+              "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1"
+            },
+            "enforcement": {
+              "write": "enforced",
+              "network": "enforced",
+              "inherit": "approx",
+              "schema": "enforced",
+              "persist": "enforced"
+            },
+            "est_inline_tokens": 37071,
+            "saved_pct_vs_full": 39.7
+          },
+          "codex": {
+            "argv": [
+              "codex",
+              "exec",
+              "-s",
+              "read-only",
+              "--ignore-user-config",
+              "-c",
+              "skills.include_instructions=false",
+              "-c",
+              "web_search=\"disabled\"",
+              "--ephemeral",
+              "--json",
+              "-"
+            ],
+            "env": {},
+            "enforcement": {
+              "write": "enforced",
+              "network": "enforced",
+              "inherit": "approx",
+              "schema": "enforced",
+              "persist": "enforced"
+            },
+            "est_inline_tokens": 6392,
+            "saved_pct_vs_full": 89.6
+          },
+          "agy": {
+            "argv": [
+              "agy",
+              "--input-format",
+              "stream-json",
+              "--output-format",
+              "stream-json",
+              "--disable-slash-commands",
+              "--sandbox",
+              "--settings",
+              "{\"allowNonWorkspaceAccess\":false,\"enableTerminalSandbox\":true,\"permissions\":{\"allow\":[\"read_file(*)\"],\"deny\":[\"write_file(*)\"]}}",
+              "--print="
+            ],
+            "env": {
+              "LLM_ASSEMBLE_WORKER": "1"
+            },
+            "enforcement": {
+              "write": "enforced",
+              "network": "approx",
+              "inherit": "approx",
+              "schema": "enforced",
+              "persist": "approx"
+            },
+            "est_inline_tokens": 8745,
+            "saved_pct_vs_full": 85.8
+          }
+        }
+      },
+      {
+        "id": "builder-workspace",
+        "name": "Isolated Builder (Workspace-Write Worktree V5)",
+        "vessel": "V5",
+        "write": "workspace",
+        "network": false,
+        "inherit": "project",
+        "persist": false,
+        "targets": {
+          "claude": {
+            "argv": [
+              "claude",
+              "-p",
+              "--worktree",
+              "--setting-sources",
+              "project",
+              "--strict-mcp-config",
+              "--disable-slash-commands",
+              "--tools",
+              "Read,Glob,Grep,Edit,Write,Bash",
+              "--permission-mode",
+              "acceptEdits",
+              "--permission-prompts",
+              "none",
+              "--no-session-persistence",
+              "--output-format",
+              "stream-json"
+            ],
+            "env": {
+              "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1"
+            },
+            "enforcement": {
+              "write": "approx",
+              "network": "approx",
+              "inherit": "approx",
+              "schema": "enforced",
+              "persist": "enforced"
+            },
+            "est_inline_tokens": 37071,
+            "saved_pct_vs_full": 39.7
+          },
+          "codex": {
+            "argv": [
+              "codex",
+              "exec",
+              "-s",
+              "workspace-write",
+              "--ignore-user-config",
+              "-c",
+              "skills.include_instructions=false",
+              "-c",
+              "web_search=\"disabled\"",
+              "--ephemeral",
+              "--json",
+              "-"
+            ],
+            "env": {},
+            "enforcement": {
+              "write": "enforced",
+              "network": "enforced",
+              "inherit": "approx",
+              "schema": "enforced",
+              "persist": "enforced"
+            },
+            "est_inline_tokens": 6392,
+            "saved_pct_vs_full": 89.6
+          },
+          "agy": {
+            "argv": [
+              "agy",
+              "--input-format",
+              "stream-json",
+              "--output-format",
+              "stream-json",
+              "--disable-slash-commands",
+              "--sandbox",
+              "--mode",
+              "accept-edits",
+              "--settings",
+              "{\"allowNonWorkspaceAccess\":false,\"enableTerminalSandbox\":true}",
+              "--print="
+            ],
+            "env": {
+              "LLM_ASSEMBLE_WORKER": "1"
+            },
+            "enforcement": {
+              "write": "approx",
+              "network": "approx",
+              "inherit": "approx",
+              "schema": "enforced",
+              "persist": "approx"
+            },
+            "est_inline_tokens": 8745,
+            "saved_pct_vs_full": 85.8
+          }
+        }
+      },
+      {
+        "id": "bare-minimal",
+        "name": "Zero-Pollution Bare Worker (O7 Full Amputation V5)",
+        "vessel": "V5",
+        "write": "none",
+        "network": false,
+        "inherit": "none",
+        "persist": false,
+        "targets": {
+          "claude": {
+            "argv": [
+              "claude",
+              "-p",
+              "--bare",
+              "--no-session-persistence",
+              "--output-format",
+              "json"
+            ],
+            "env": {
+              "CLAUDE_CODE_SIMPLE": "1"
+            },
+            "enforcement": {
+              "write": "enforced",
+              "network": "enforced",
+              "inherit": "enforced",
+              "schema": "enforced",
+              "persist": "enforced"
+            },
+            "est_inline_tokens": 35973,
+            "saved_pct_vs_full": 41.4
+          },
+          "codex": {
+            "argv": [
+              "codex",
+              "exec",
+              "-s",
+              "read-only",
+              "--ignore-user-config",
+              "-c",
+              "skills.include_instructions=false",
+              "--ephemeral",
+              "-"
+            ],
+            "env": {},
+            "enforcement": {
+              "write": "enforced",
+              "network": "enforced",
+              "inherit": "enforced",
+              "schema": "enforced",
+              "persist": "enforced"
+            },
+            "est_inline_tokens": 5294,
+            "saved_pct_vs_full": 91.4
+          },
+          "agy": {
+            "argv": [
+              "agy",
+              "--disable-slash-commands",
+              "--no-server",
+              "--sandbox",
+              "--print="
+            ],
+            "env": {
+              "LLM_ASSEMBLE_WORKER": "1"
+            },
+            "enforcement": {
+              "write": "enforced",
+              "network": "approx",
+              "inherit": "approx",
+              "schema": "enforced",
+              "persist": "approx"
+            },
+            "est_inline_tokens": 7647,
+            "saved_pct_vs_full": 87.6
+          }
+        }
+      }
+    ],
+    "telemetry_bridge": {
+      "schema_version": "hso-telemetry-v3.0",
+      "source_hso_version": "hso-v3.0",
+      "generated_at": "2026-12-21T03:07:14+00:00",
+      "app_binary_drift_count": 2,
+      "s4_used_artifacts_count": 58,
+      "cross_runtime_protected_count": 21,
+      "safe_global_slim_count": 0,
+      "codex_spawn_edges_total": 256,
+      "agy_subagent_spawns_observed": 187,
+      "skill_calls": {
+        "skill-private-01": 125,
+        "reference-research": 60,
+        "image-gen": 56,
+        "skill-private-06": 56,
+        "reference-bench": 36,
+        "cast-collider": 35,
+        "skill-private-03": 34,
+        "skill-private-07": 34,
+        "year-in-review": 33,
+        "llm-assemble": 30,
+        "divide-and-conquer": 23,
+        "ontologize": 23,
+        "skill-private-02": 21,
+        "skill-private-05": 21,
+        "astra-team": 20,
+        "skill-private-04": 20,
+        "hyper-goal": 18,
+        "critic_loop_research": 17,
+        "maestro": 17,
+        "papercraft": 16,
+        "skill-private-08": 16,
+        "middle-out": 13,
+        "revenue-fit": 13,
+        "agent-foundry": 12,
+        "agy-customizations": 12,
+        "ontologize-mind": 11,
+        "foundry-doctor": 7,
+        "conversations": 3,
+        "agent-doctor": 3,
+        "skill-private-10": 1,
+        "skill-private-11": 1,
+        "skill-private-17": 1,
+        "run-workflow": 1
+      },
+      "mcp_calls": {
+        "pencil": 85
+      }
+    }
   }
 }

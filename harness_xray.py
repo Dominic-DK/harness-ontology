@@ -28,7 +28,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 
-SCHEMA_VERSION = "hso-v2.1"
+SCHEMA_VERSION = "hso-v3.0"
 AGY_RULE_FILE_CAP_BYTES = 24_000
 AGY_RULES_BUDGET_TOKENS = 20_000
 
@@ -1315,6 +1315,7 @@ def collect_artifacts(
                     "stub_valid": stub_valid,
                     "s4_usage": {
                         "calls_total": calls_tot,
+                        "by_runtime": dict(uinfo.get("by_runtime") or {}),
                         "runtimes_used": uinfo["runtimes_used"],
                         "projects_or_brains": p_cnt,
                         "diet_verdict": verdict,
@@ -1742,6 +1743,13 @@ def build_scan(workspace: Path, home: Path, max_trace_files: int = 300) -> dict[
         },
     }
 
+    import harness_control
+
+    cp = harness_control.build_control_plane(report)
+    report["control_plane"] = cp
+    report["summary"]["cross_runtime_protected_count"] = len(cp["diet_plan"]["cross_runtime_protected"])
+    report["summary"]["safe_global_slim_count"] = len(cp["diet_plan"]["safe_global_slim_candidates"])
+
     serialized = json.dumps(report, ensure_ascii=False)
     if SECRET_KEY_PATTERNS.search(serialized):
         raise RuntimeError("Zero-Secret invariant violated: secret-like token pattern detected in scan output")
@@ -1809,6 +1817,30 @@ def apply_nda_anonymization(report: dict[str, Any]) -> dict[str, Any]:
             row["name"] = anon_skill(row["name"])
         elif row.get("category") == "mcp":
             row["name"] = anon_mcp(row["name"])
+
+    cp = report.get("control_plane") or {}
+    dp = cp.get("diet_plan") or {}
+    for item in dp.get("cross_runtime_protected", []):
+        item["name"] = anon_skill(item["name"])
+    for item in dp.get("safe_global_slim_candidates", []):
+        item["name"] = anon_skill(item["name"])
+    dp["already_slimmed_stubs"] = [anon_skill(x) for x in dp.get("already_slimmed_stubs", [])]
+    patches = dp.get("patches") or {}
+    if isinstance(patches.get("claude"), dict):
+        patches["claude"]["skillOverrides_add"] = {anon_skill(k): v for k, v in (patches["claude"].get("skillOverrides_add") or {}).items()}
+    if isinstance(patches.get("agy"), dict):
+        patches["agy"]["exclude_add"] = [anon_skill(x) for x in (patches["agy"].get("exclude_add") or [])]
+        tpl = patches["agy"].get("workspace_include_only_template") or {}
+        for ent in tpl.get("entries") or []:
+            if isinstance(ent, dict) and isinstance(ent.get("include_only"), list):
+                ent["include_only"] = [anon_skill(x) for x in ent["include_only"]]
+    if isinstance(patches.get("codex"), dict):
+        patches["codex"]["disable_implicit_invocation_skills"] = [anon_skill(x) for x in (patches["codex"].get("disable_implicit_invocation_skills") or [])]
+    tb = cp.get("telemetry_bridge") or {}
+    if isinstance(tb.get("skill_calls"), dict):
+        tb["skill_calls"] = {anon_skill(k): v for k, v in tb["skill_calls"].items()}
+    if isinstance(tb.get("mcp_calls"), dict):
+        tb["mcp_calls"] = {anon_mcp(k): v for k, v in tb["mcp_calls"].items()}
 
     for bucket in ("linked_shared", "stubbed_by_harnist", "duplicated_identical", "drifted_copies"):
         for rec in report.get("skill_drift", {}).get(bucket, []):
