@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="Harness Standard Ontology (HSO v3.0) — あなたはモデルではなく見えないハーネスと対話している" width="100%" />
+  <img src="assets/banner.svg" alt="Harness Standard Ontology (HSO v3.2) — あなたはモデルではなく見えないハーネスと対話している" width="100%" />
 </p>
 
 <p align="center">
@@ -13,7 +13,7 @@
   <a href="schema/hso-v2.schema.json">JSON Schema</a>
 </p>
 
-# Harness Standard Ontology (HSO v3.0)
+# Harness Standard Ontology (HSO v3.2)
 
 **モデルが急に劣化したのではありません。あなたはモデルではなく、見えない「ハーネス (Harness)」と対話しています。**
 
@@ -47,9 +47,20 @@ python3 harness_xray.py --workspace /path/to/your/workspace --nda-safe --json-ou
 python3 harness_control.py plan-diet --from-hso docs/live-scan.json
 python3 harness_control.py compile-roles --from-hso docs/live-scan.json
 
-# 契約ユニットテスト 10 件実行
+# HSO v3.2 多軸フリート観測所 (5空間 × 7軸 × 4態 × 7スポーン) & 0トークン常時腐敗ガード
+python3 harness_fleet.py --verify-cli
+python3 harness_guard.py refresh
+python3 harness_guard.py hook-context   # 正常時は 0 バイト出力、劣化検知時のみ警告
+
+# 契約ユニットテスト 16 件実行
 python3 -m unittest discover -s tests -v
 ```
+
+---
+
+## HSO v3.2 多軸フリート観測所 & 常時腐敗ガード
+
+`harness_fleet.py` とアトラス 7 番タブは、全ローカルリポジトリ(実機 88 件 + グローバルホーム)と 6 大運用パイプラインを **5 空間 × 7 軸 (`C1`-`C7`) × グローバル/ローカル階層 × 3 ランタイム 7 種スポーン × 4 態 (`S1`-`S4`)** で実測します。Claude メイン (`50,237` tok)・デフォルトサブエージェント (`33,937` tok, `-32.4%`)・ヘッドレスパイプ (`26,036` tok, `-48.2%`) の初回実測中央値と `O1` シャドウ腐敗検知に加え、`harness_guard.py` が `SessionStart` フックと夜間バッチで 0 トークン常時監視を行います。
 
 ---
 
@@ -57,7 +68,7 @@ python3 -m unittest discover -s tests -v
 
 | ステージ | リポジトリ | 役割 | HSO 連携 |
 | --- | --- | --- | --- |
-| **Stage 0** | **[harness-ontology](https://github.com/Dominic-DK/harness-ontology)** *(本リポジトリ)* | 標準座標 (`V1`-`V5` · `C1`-`C7` · `S1`-`S4` · `P1`-`P4` · `O1`-`O7`), App-vs-CLI 解剖, 制御盤, 7ビュー・アトラス | `harness_xray.py` · `harness_control.py` |
+| **Stage 0** | **[harness-ontology](https://github.com/Dominic-DK/harness-ontology)** *(本リポジトリ)* | 標準座標 (`V1`-`V5` · `C1`-`C7` · `S1`-`S4` · `P1`-`P4` · `O1`-`O7`), App-vs-CLI 解剖, 6回路整合性, 多軸フリート観測所, 0トークン常時ガード, 8ビュー・アトラス | `harness_xray.py` · `harness_control.py` · `harness_fleet.py` · `harness_guard.py` |
 | **Stage 1** | **[harness-map](https://github.com/Dominic-DK/harness-map)** | `--cwd`・スポーン伝播マップ、マルチランタイムドリフト、6分野スコアカード | `SPAWN_RULES` · `SCORECARD` |
 | **Stage 2** | **[harnist](https://github.com/Dominic-DK/harnist)** | 実使用ログに基づくモジュール軽量化、`harnist-stub`、4ベンダー子プロフィール | `harnist hso --scan` · `demote --hso` 保護 |
 | **Stage 3** | **[harnel](https://github.com/Dominic-DK/harnel)** | 社内マルチマシン 7 層エージェント配置アーキテクチャ | `L1`-`L7` -> `V1`-`V5`, `C5`-`C7` |

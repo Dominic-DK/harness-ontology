@@ -1,6 +1,6 @@
 {
-  "schema_version": "hso-v3.0",
-  "generated_at": "2026-12-21T06:36:59+00:00",
+  "schema_version": "hso-v3.2",
+  "generated_at": "2026-12-21T06:55:37+00:00",
   "workspace": "~/workspace",
   "ontology": {
     "vessels": [
@@ -357,7 +357,7 @@
       "exists": true,
       "path_display": "~/suite/harness-ontology",
       "git_branch": "main",
-      "git_head": "8b7ae75",
+      "git_head": "964bc59",
       "git_date": "2026-12-21",
       "role_ko": "5대 실행 그릇(V1-V5), 7대 코퍼스 축(C1-C7), 4단계 실재성(S1-S4), 7연산자(O1-O7) 공통 표준과 실시간 엑스레이 스캐너.",
       "owns": [
@@ -802,7 +802,7 @@
             "isolation": "IDE GUI + shared ~/.gemini/config + brain artifact ledger",
             "observed": {
               "app_version": "2.5.0",
-              "shared_brain_conversations": 768,
+              "shared_brain_conversations": 779,
               "shared_rules_and_hooks": true
             }
           }
@@ -1092,10 +1092,10 @@
       "exposed_tools_median": 4
     },
     "agy": {
-      "transcripts_total": 760,
+      "transcripts_total": 771,
       "transcripts_sampled": 150,
-      "planner_steps": 11738,
-      "non_planner_steps": 18836,
+      "planner_steps": 11354,
+      "non_planner_steps": 18144,
       "subagent_spawns_observed": 201,
       "workflow_runs_observed": 1,
       "swarm_steps_observed": 0
@@ -1236,9 +1236,9 @@
       },
       {
         "name": "skill-private-13",
-        "calls_total": 26,
+        "calls_total": 27,
         "by_runtime": {
-          "agy": 26
+          "agy": 27
         },
         "runtimes_used": [
           "agy"
@@ -1259,6 +1259,17 @@
           "codex"
         ],
         "projects_or_brains": 13
+      },
+      {
+        "name": "hyper-goal",
+        "calls_total": 25,
+        "by_runtime": {
+          "agy": 25
+        },
+        "runtimes_used": [
+          "agy"
+        ],
+        "projects_or_brains": 3
       },
       {
         "name": "reference-research",
@@ -1285,17 +1296,6 @@
           "agy"
         ],
         "projects_or_brains": 5
-      },
-      {
-        "name": "hyper-goal",
-        "calls_total": 22,
-        "by_runtime": {
-          "agy": 22
-        },
-        "runtimes_used": [
-          "agy"
-        ],
-        "projects_or_brains": 2
       },
       {
         "name": "llm-assemble",
@@ -1691,7 +1691,7 @@
         "runtimes_used": [
           "agy"
         ],
-        "calls_total": 26,
+        "calls_total": 27,
         "projects_or_brains": 7,
         "inline_tokens": 216,
         "has_harnist_stub": false,
@@ -1712,6 +1712,24 @@
         "calls_total": 26,
         "projects_or_brains": 13,
         "inline_tokens": 496,
+        "has_harnist_stub": false,
+        "diet_verdict": "common"
+      },
+      {
+        "category": "skill",
+        "name": "hyper-goal",
+        "runtimes_declared": [
+          "shared",
+          "codex",
+          "claude",
+          "agy"
+        ],
+        "runtimes_used": [
+          "agy"
+        ],
+        "calls_total": 25,
+        "projects_or_brains": 3,
+        "inline_tokens": 664,
         "has_harnist_stub": false,
         "diet_verdict": "common"
       },
@@ -1745,24 +1763,6 @@
         "calls_total": 24,
         "projects_or_brains": 5,
         "inline_tokens": 198,
-        "has_harnist_stub": false,
-        "diet_verdict": "common"
-      },
-      {
-        "category": "skill",
-        "name": "hyper-goal",
-        "runtimes_declared": [
-          "shared",
-          "codex",
-          "claude",
-          "agy"
-        ],
-        "runtimes_used": [
-          "agy"
-        ],
-        "calls_total": 22,
-        "projects_or_brains": 2,
-        "inline_tokens": 664,
         "has_harnist_stub": false,
         "diet_verdict": "common"
       },
@@ -1889,22 +1889,6 @@
       },
       {
         "category": "skill",
-        "name": "divide-and-conquer",
-        "runtimes_declared": [
-          "shared",
-          "claude"
-        ],
-        "runtimes_used": [
-          "agy"
-        ],
-        "calls_total": 11,
-        "projects_or_brains": 6,
-        "inline_tokens": 322,
-        "has_harnist_stub": false,
-        "diet_verdict": "common"
-      },
-      {
-        "category": "skill",
         "name": "ontologize-mind",
         "runtimes_declared": [
           "shared",
@@ -1966,6 +1950,22 @@
         "calls_total": 10,
         "projects_or_brains": 4,
         "inline_tokens": 40,
+        "has_harnist_stub": false,
+        "diet_verdict": "common"
+      },
+      {
+        "category": "skill",
+        "name": "divide-and-conquer",
+        "runtimes_declared": [
+          "shared",
+          "claude"
+        ],
+        "runtimes_used": [
+          "agy"
+        ],
+        "calls_total": 9,
+        "projects_or_brains": 5,
+        "inline_tokens": 322,
         "has_harnist_stub": false,
         "diet_verdict": "common"
       },
@@ -2361,8 +2361,8 @@
     },
     "C5": {
       "count": 7,
-      "total_bytes": 106392672,
-      "potential_tokens": 31291963,
+      "total_bytes": 106396154,
+      "potential_tokens": 31292987,
       "inline_tokens": 0
     },
     "C6": {
@@ -2373,8 +2373,8 @@
     },
     "C7": {
       "count": 15,
-      "total_bytes": 3220,
-      "potential_tokens": 948,
+      "total_bytes": 3400,
+      "potential_tokens": 1001,
       "inline_tokens": 0
     }
   },
@@ -2404,7 +2404,7 @@
       "runtime": "agy",
       "scope": "vendor",
       "kind": "vendor_core",
-      "name": "Antigravity Core + Plan/Execute (760 brains)",
+      "name": "Antigravity Core + Plan/Execute (771 brains)",
       "path_display": "(runtime-internal)",
       "bytes": 26000,
       "est_tokens": 7647,
@@ -2413,7 +2413,7 @@
       "epistemic_state": "S4",
       "evidence_tier": "heuristic_fallback",
       "meta": {
-        "transcripts_total": 760
+        "transcripts_total": 771
       }
     },
     {
@@ -2723,14 +2723,14 @@
         "is_stub": false,
         "stub_valid": null,
         "s4_usage": {
-          "calls_total": 11,
+          "calls_total": 9,
           "by_runtime": {
-            "agy": 11
+            "agy": 9
           },
           "runtimes_used": [
             "agy"
           ],
-          "projects_or_brains": 6,
+          "projects_or_brains": 5,
           "diet_verdict": "common"
         }
       }
@@ -2873,14 +2873,14 @@
         "is_stub": false,
         "stub_valid": null,
         "s4_usage": {
-          "calls_total": 22,
+          "calls_total": 25,
           "by_runtime": {
-            "agy": 22
+            "agy": 25
           },
           "runtimes_used": [
             "agy"
           ],
-          "projects_or_brains": 2,
+          "projects_or_brains": 3,
           "diet_verdict": "common"
         }
       }
@@ -3289,9 +3289,9 @@
         "is_stub": false,
         "stub_valid": null,
         "s4_usage": {
-          "calls_total": 26,
+          "calls_total": 27,
           "by_runtime": {
-            "agy": 26
+            "agy": 27
           },
           "runtimes_used": [
             "agy"
@@ -3819,14 +3819,14 @@
         "is_stub": false,
         "stub_valid": null,
         "s4_usage": {
-          "calls_total": 22,
+          "calls_total": 25,
           "by_runtime": {
-            "agy": 22
+            "agy": 25
           },
           "runtimes_used": [
             "agy"
           ],
-          "projects_or_brains": 2,
+          "projects_or_brains": 3,
           "diet_verdict": "common"
         }
       }
@@ -4221,14 +4221,14 @@
         "is_stub": false,
         "stub_valid": null,
         "s4_usage": {
-          "calls_total": 11,
+          "calls_total": 9,
           "by_runtime": {
-            "agy": 11
+            "agy": 9
           },
           "runtimes_used": [
             "agy"
           ],
-          "projects_or_brains": 6,
+          "projects_or_brains": 5,
           "diet_verdict": "common"
         }
       }
@@ -4371,14 +4371,14 @@
         "is_stub": false,
         "stub_valid": null,
         "s4_usage": {
-          "calls_total": 22,
+          "calls_total": 25,
           "by_runtime": {
-            "agy": 22
+            "agy": 25
           },
           "runtimes_used": [
             "agy"
           ],
-          "projects_or_brains": 2,
+          "projects_or_brains": 3,
           "diet_verdict": "common"
         }
       }
@@ -5083,14 +5083,14 @@
         "is_stub": false,
         "stub_valid": null,
         "s4_usage": {
-          "calls_total": 22,
+          "calls_total": 25,
           "by_runtime": {
-            "agy": 22
+            "agy": 25
           },
           "runtimes_used": [
             "agy"
           ],
-          "projects_or_brains": 2,
+          "projects_or_brains": 3,
           "diet_verdict": "common"
         }
       }
@@ -6816,8 +6816,8 @@
       "kind": "history_jsonl",
       "name": "history.jsonl",
       "path_display": "~/.gemini/antigravity-cli/history.jsonl",
-      "bytes": 540995,
-      "est_tokens": 159116,
+      "bytes": 544477,
+      "est_tokens": 160140,
       "inline_tokens": 0,
       "loading_mode": "external_ledger",
       "epistemic_state": "S4",
@@ -6934,10 +6934,10 @@
       "runtime": "claude",
       "scope": "global",
       "kind": "lifecycle_hook",
-      "name": "claude:SessionStart (3)",
+      "name": "claude:SessionStart (4)",
       "path_display": "~/.claude/settings.json",
-      "bytes": 540,
-      "est_tokens": 159,
+      "bytes": 720,
+      "est_tokens": 212,
       "inline_tokens": 0,
       "loading_mode": "event_hook",
       "epistemic_state": "S4",
@@ -8528,12 +8528,12 @@
       "amputated_count": 182,
       "kept_inline_tokens": 24769,
       "amputated_inline_tokens": 27120,
-      "amputated_potential_tokens": 31662878,
+      "amputated_potential_tokens": 31663955,
       "kept_axes": [
         "C1"
       ],
       "amputated_sample": [
-        "C1:Antigravity Core + Plan/Execute (760 brains)",
+        "C1:Antigravity Core + Plan/Execute (771 brains)",
         "C1:Codex CLI Core (2441 threads, 4 tools/turn)",
         "C2:CLAUDE.md",
         "C2:GEMINI.md",
@@ -8556,13 +8556,13 @@
       "amputated_count": 180,
       "kept_inline_tokens": 24769,
       "amputated_inline_tokens": 27120,
-      "amputated_potential_tokens": 31662747,
+      "amputated_potential_tokens": 31663824,
       "kept_axes": [
         "C1",
         "C6"
       ],
       "amputated_sample": [
-        "C1:Antigravity Core + Plan/Execute (760 brains)",
+        "C1:Antigravity Core + Plan/Execute (771 brains)",
         "C1:Codex CLI Core (2441 threads, 4 tools/turn)",
         "C2:CLAUDE.md",
         "C2:GEMINI.md",
@@ -8585,7 +8585,7 @@
       "amputated_count": 180,
       "kept_inline_tokens": 9461,
       "amputated_inline_tokens": 42428,
-      "amputated_potential_tokens": 31678186,
+      "amputated_potential_tokens": 31679263,
       "kept_axes": [
         "C1",
         "C2"
@@ -8614,7 +8614,7 @@
       "amputated_count": 178,
       "kept_inline_tokens": 37710,
       "amputated_inline_tokens": 14179,
-      "amputated_potential_tokens": 31649806,
+      "amputated_potential_tokens": 31650883,
       "kept_axes": [
         "C1",
         "C6"
@@ -8711,8 +8711,8 @@
   ],
   "personal_integrity": {
     "overall_status": "healthy",
-    "total_checks": 91,
-    "passed": 91,
+    "total_checks": 95,
+    "passed": 95,
     "warnings": 0,
     "failures": 0,
     "circuits": [
@@ -8720,8 +8720,8 @@
         "id": "hooks_and_hub",
         "label_ko": "훅·허브 실행 타겟",
         "status": "healthy",
-        "checked": 8,
-        "passed": 8,
+        "checked": 9,
+        "passed": 9,
         "warnings": 0,
         "failures": 0
       },
@@ -8756,8 +8756,8 @@
         "id": "harnist_fleet",
         "label_ko": "harnist 공유 레지스트리·레포 플릿",
         "status": "healthy",
-        "checked": 17,
-        "passed": 17,
+        "checked": 20,
+        "passed": 20,
         "warnings": 0,
         "failures": 0
       },
@@ -8774,8 +8774,8 @@
     "issues": []
   },
   "fleet_health": {
-    "generated_at": "2026-12-21T06:36:59+00:00",
-    "scan_duration_ms": 167,
+    "generated_at": "2026-12-21T06:55:37+00:00",
+    "scan_duration_ms": 150,
     "spaces": [
       {
         "id": "S_GLOBAL",
@@ -8806,16 +8806,16 @@
     "summary": {
       "repos_total": 88,
       "entities_including_global": 89,
-      "mean_health_score": 91.8,
-      "mean_decay_score": 8.2,
-      "healthy_repos": 61,
-      "aging_repos": 18,
+      "mean_health_score": 92.0,
+      "mean_decay_score": 8.0,
+      "healthy_repos": 63,
+      "aging_repos": 16,
       "decayed_repos": 0,
       "critical_rot_repos": 0,
       "unconfigured_repos": 9,
       "rotten_repos_total": 0,
-      "priority_active_rot_repos": 2,
-      "unmanaged_claude_repos": 9,
+      "priority_active_rot_repos": 0,
+      "unmanaged_claude_repos": 6,
       "shadow_rot_collisions_total": 0,
       "pipelines_total": 6,
       "pipelines_healthy": 5,
@@ -8882,13 +8882,13 @@
       },
       "local_summary": {
         "total_project_repos": 88,
-        "repos_with_local_harness": 49,
-        "repos_with_harnist_yaml": 14,
+        "repos_with_local_harness": 51,
+        "repos_with_harnist_yaml": 17,
         "repos_with_role_slimming": 2,
-        "unmanaged_claude_repos": 9,
+        "unmanaged_claude_repos": 6,
         "shadow_rot_collisions_total": 0,
-        "total_local_inline_tokens": 88403,
-        "avg_local_inline_tokens": 1005
+        "total_local_inline_tokens": 88867,
+        "avg_local_inline_tokens": 1010
       }
     },
     "axis_space_matrix": {
@@ -9019,9 +9019,9 @@
         {
           "space_id": "S_SUITE",
           "axis_id": "C7",
-          "health_score": 91.4,
-          "decay_score": 8.6,
-          "entity_count": 14,
+          "health_score": 92.0,
+          "decay_score": 8.0,
+          "entity_count": 15,
           "decayed_count": 6,
           "top_issues": [
             "missing_test_gate (repo-suite-01)",
@@ -9110,7 +9110,7 @@
           "decayed_count": 2,
           "top_issues": [
             "stale_worktree (repo-product-03)",
-            "stale_worktree (repo-product-02-1.1)"
+            "stale_worktree (repo-product-01-1.1)"
           ]
         },
         {
@@ -9129,12 +9129,11 @@
         {
           "space_id": "S_PRODUCT",
           "axis_id": "C3",
-          "health_score": 87.5,
-          "decay_score": 12.5,
+          "health_score": 91.7,
+          "decay_score": 8.3,
           "entity_count": 6,
-          "decayed_count": 3,
+          "decayed_count": 2,
           "top_issues": [
-            "unmanaged_local_claude (repo-product-01)",
             "unmanaged_local_claude (repo-product-06)",
             "unmanaged_local_claude (repo-product-07)"
           ]
@@ -9162,21 +9161,21 @@
           "axis_id": "C6",
           "health_score": 100.0,
           "decay_score": 0.0,
-          "entity_count": 3,
+          "entity_count": 4,
           "decayed_count": 0,
           "top_issues": []
         },
         {
           "space_id": "S_PRODUCT",
           "axis_id": "C7",
-          "health_score": 96.0,
-          "decay_score": 4.0,
-          "entity_count": 15,
-          "decayed_count": 3,
+          "health_score": 95.0,
+          "decay_score": 5.0,
+          "entity_count": 16,
+          "decayed_count": 4,
           "top_issues": [
+            "missing_test_gate (repo-product-01)",
             "missing_test_gate (repo-product-02)",
-            "missing_test_gate (repo-product-04)",
-            "missing_test_gate (repo-product-02-1.1)"
+            "missing_test_gate (repo-product-04)"
           ]
         },
         {
@@ -9196,22 +9195,22 @@
           "entity_count": 31,
           "decayed_count": 13,
           "top_issues": [
-            "directive_stale_lag (repo-lab-08)",
-            "missing_directives_dormant (repo-lab-09)",
-            "missing_directives_dormant (repo-lab-12)"
+            "directive_stale_lag (repo-lab-07)",
+            "missing_directives_dormant (repo-lab-08)",
+            "missing_directives_dormant (repo-lab-11)"
           ]
         },
         {
           "space_id": "S_RESEARCH_LAB",
           "axis_id": "C3",
-          "health_score": 90.4,
-          "decay_score": 9.6,
+          "health_score": 94.2,
+          "decay_score": 5.8,
           "entity_count": 13,
-          "decayed_count": 5,
+          "decayed_count": 3,
           "top_issues": [
-            "unmanaged_local_claude (repo-lab-01)",
-            "unmanaged_local_claude (repo-lab-02)",
-            "unmanaged_local_claude (repo-lab-06)"
+            "unmanaged_local_claude (repo-lab-06)",
+            "unmanaged_local_claude (repo-lab-08)",
+            "unmanaged_local_claude (repo-lab-09)"
           ]
         },
         {
@@ -9226,32 +9225,34 @@
         {
           "space_id": "S_RESEARCH_LAB",
           "axis_id": "C5",
-          "health_score": 100.0,
-          "decay_score": 0.0,
+          "health_score": 91.7,
+          "decay_score": 8.3,
           "entity_count": 3,
-          "decayed_count": 0,
-          "top_issues": []
+          "decayed_count": 1,
+          "top_issues": [
+            "unprocessed_trail_backlog (repo-lab-04)"
+          ]
         },
         {
           "space_id": "S_RESEARCH_LAB",
           "axis_id": "C6",
           "health_score": 100.0,
           "decay_score": 0.0,
-          "entity_count": 10,
+          "entity_count": 11,
           "decayed_count": 0,
           "top_issues": []
         },
         {
           "space_id": "S_RESEARCH_LAB",
           "axis_id": "C7",
-          "health_score": 95.7,
-          "decay_score": 4.3,
-          "entity_count": 23,
-          "decayed_count": 5,
+          "health_score": 95.0,
+          "decay_score": 5.0,
+          "entity_count": 24,
+          "decayed_count": 6,
           "top_issues": [
-            "missing_test_gate (repo-lab-03)",
-            "missing_test_gate (repo-lab-04)",
-            "missing_test_gate (repo-lab-05)"
+            "missing_test_gate (repo-lab-01)",
+            "missing_test_gate (repo-lab-02)",
+            "missing_test_gate (repo-lab-03)"
           ]
         }
       ],
@@ -9274,11 +9275,11 @@
           "label_en": "Harness System Suite",
           "repo_count": 12,
           "pipeline_count": 2,
-          "health_score": 95.8,
-          "decay_score": 4.2,
+          "health_score": 95.9,
+          "decay_score": 4.1,
           "rotten_repos": 0,
           "aging_repos": 7,
-          "worst_axis": "C7"
+          "worst_axis": "C3"
         },
         {
           "space_id": "S_ENTERPRISE",
@@ -9298,10 +9299,10 @@
           "label_en": "Products & Apps",
           "repo_count": 22,
           "pipeline_count": 1,
-          "health_score": 89.8,
-          "decay_score": 10.2,
+          "health_score": 90.3,
+          "decay_score": 9.7,
           "rotten_repos": 0,
-          "aging_repos": 5,
+          "aging_repos": 4,
           "worst_axis": "C1"
         },
         {
@@ -9310,11 +9311,11 @@
           "label_en": "Research & Media Lab",
           "repo_count": 43,
           "pipeline_count": 1,
-          "health_score": 97.3,
-          "decay_score": 2.7,
+          "health_score": 96.6,
+          "decay_score": 3.4,
           "rotten_repos": 0,
-          "aging_repos": 4,
-          "worst_axis": "C3"
+          "aging_repos": 3,
+          "worst_axis": "C5"
         }
       ],
       "by_axis": [
@@ -9334,10 +9335,10 @@
         },
         {
           "axis_id": "C3",
-          "health_score": 93.9,
-          "decay_score": 6.1,
-          "decayed_entities": 9,
-          "worst_space": "S_PRODUCT"
+          "health_score": 95.5,
+          "decay_score": 4.5,
+          "decayed_entities": 6,
+          "worst_space": "S_SUITE"
         },
         {
           "axis_id": "C4",
@@ -9348,10 +9349,10 @@
         },
         {
           "axis_id": "C5",
-          "health_score": 100.0,
-          "decay_score": 0.0,
-          "decayed_entities": 0,
-          "worst_space": "S_GLOBAL"
+          "health_score": 97.9,
+          "decay_score": 2.1,
+          "decayed_entities": 1,
+          "worst_space": "S_RESEARCH_LAB"
         },
         {
           "axis_id": "C6",
@@ -9362,9 +9363,9 @@
         },
         {
           "axis_id": "C7",
-          "health_score": 93.2,
-          "decay_score": 6.8,
-          "decayed_entities": 17,
+          "health_score": 93.0,
+          "decay_score": 7.0,
+          "decayed_entities": 19,
           "worst_space": "S_ENTERPRISE"
         }
       ]
@@ -9408,7 +9409,7 @@
             "state_id": "S1",
             "axis_id": "C2",
             "count": 73,
-            "inline_tokens": 50131,
+            "inline_tokens": 50595,
             "pct_of_s1": 100.0,
             "zombie_gap": 28
           },
@@ -9416,7 +9417,7 @@
             "state_id": "S2",
             "axis_id": "C2",
             "count": 73,
-            "inline_tokens": 50131,
+            "inline_tokens": 50595,
             "pct_of_s1": 100.0,
             "zombie_gap": 28
           },
@@ -9424,7 +9425,7 @@
             "state_id": "S3",
             "axis_id": "C2",
             "count": 73,
-            "inline_tokens": 50131,
+            "inline_tokens": 50595,
             "pct_of_s1": 100.0,
             "zombie_gap": 28
           },
@@ -9432,7 +9433,7 @@
             "state_id": "S4",
             "axis_id": "C2",
             "count": 45,
-            "inline_tokens": 36571,
+            "inline_tokens": 36879,
             "pct_of_s1": 61.6,
             "zombie_gap": 28
           },
@@ -9535,7 +9536,7 @@
           {
             "state_id": "S1",
             "axis_id": "C6",
-            "count": 17,
+            "count": 20,
             "inline_tokens": 0,
             "pct_of_s1": 100.0,
             "zombie_gap": 2
@@ -9543,7 +9544,7 @@
           {
             "state_id": "S2",
             "axis_id": "C6",
-            "count": 17,
+            "count": 20,
             "inline_tokens": 0,
             "pct_of_s1": 100.0,
             "zombie_gap": 2
@@ -9551,17 +9552,17 @@
           {
             "state_id": "S3",
             "axis_id": "C6",
-            "count": 15,
+            "count": 18,
             "inline_tokens": 0,
-            "pct_of_s1": 88.2,
+            "pct_of_s1": 90.0,
             "zombie_gap": 2
           },
           {
             "state_id": "S4",
             "axis_id": "C6",
-            "count": 15,
+            "count": 18,
             "inline_tokens": 0,
-            "pct_of_s1": 88.2,
+            "pct_of_s1": 90.0,
             "zombie_gap": 2
           },
           {
@@ -9860,7 +9861,7 @@
             "state_id": "S1",
             "axis_id": "C2",
             "count": 69,
-            "inline_tokens": 44460,
+            "inline_tokens": 44924,
             "pct_of_s1": 100.0,
             "zombie_gap": 28
           },
@@ -9868,7 +9869,7 @@
             "state_id": "S2",
             "axis_id": "C2",
             "count": 69,
-            "inline_tokens": 44460,
+            "inline_tokens": 44924,
             "pct_of_s1": 100.0,
             "zombie_gap": 28
           },
@@ -9876,7 +9877,7 @@
             "state_id": "S3",
             "axis_id": "C2",
             "count": 69,
-            "inline_tokens": 44460,
+            "inline_tokens": 44924,
             "pct_of_s1": 100.0,
             "zombie_gap": 28
           },
@@ -9884,7 +9885,7 @@
             "state_id": "S4",
             "axis_id": "C2",
             "count": 41,
-            "inline_tokens": 30900,
+            "inline_tokens": 31208,
             "pct_of_s1": 59.4,
             "zombie_gap": 28
           },
@@ -9987,7 +9988,7 @@
           {
             "state_id": "S1",
             "axis_id": "C6",
-            "count": 15,
+            "count": 18,
             "inline_tokens": 0,
             "pct_of_s1": 100.0,
             "zombie_gap": 2
@@ -9995,7 +9996,7 @@
           {
             "state_id": "S2",
             "axis_id": "C6",
-            "count": 15,
+            "count": 18,
             "inline_tokens": 0,
             "pct_of_s1": 100.0,
             "zombie_gap": 2
@@ -10003,17 +10004,17 @@
           {
             "state_id": "S3",
             "axis_id": "C6",
-            "count": 13,
+            "count": 16,
             "inline_tokens": 0,
-            "pct_of_s1": 86.7,
+            "pct_of_s1": 88.9,
             "zombie_gap": 2
           },
           {
             "state_id": "S4",
             "axis_id": "C6",
-            "count": 13,
+            "count": 16,
             "inline_tokens": 0,
-            "pct_of_s1": 86.7,
+            "pct_of_s1": 88.9,
             "zombie_gap": 2
           },
           {
@@ -10150,66 +10151,66 @@
         {
           "space_id": "S_PRODUCT",
           "state_id": "S1",
-          "count": 100,
-          "inline_tokens": 35980,
+          "count": 101,
+          "inline_tokens": 36136,
           "pct_of_s1": 100.0,
-          "s4_conversion_pct": 19.0
+          "s4_conversion_pct": 19.8
         },
         {
           "space_id": "S_PRODUCT",
           "state_id": "S2",
-          "count": 100,
-          "inline_tokens": 35980,
+          "count": 101,
+          "inline_tokens": 36136,
           "pct_of_s1": 100.0,
-          "s4_conversion_pct": 19.0
+          "s4_conversion_pct": 19.8
         },
         {
           "space_id": "S_PRODUCT",
           "state_id": "S3",
-          "count": 76,
-          "inline_tokens": 35540,
-          "pct_of_s1": 76.0,
-          "s4_conversion_pct": 19.0
+          "count": 77,
+          "inline_tokens": 35696,
+          "pct_of_s1": 76.2,
+          "s4_conversion_pct": 19.8
         },
         {
           "space_id": "S_PRODUCT",
           "state_id": "S4",
-          "count": 19,
-          "inline_tokens": 11894,
-          "pct_of_s1": 19.0,
-          "s4_conversion_pct": 19.0
+          "count": 20,
+          "inline_tokens": 11972,
+          "pct_of_s1": 19.8,
+          "s4_conversion_pct": 19.8
         },
         {
           "space_id": "S_RESEARCH_LAB",
           "state_id": "S1",
-          "count": 138,
-          "inline_tokens": 33829,
+          "count": 140,
+          "inline_tokens": 34137,
           "pct_of_s1": 100.0,
-          "s4_conversion_pct": 39.1
+          "s4_conversion_pct": 40.0
         },
         {
           "space_id": "S_RESEARCH_LAB",
           "state_id": "S2",
-          "count": 138,
-          "inline_tokens": 33829,
+          "count": 140,
+          "inline_tokens": 34137,
           "pct_of_s1": 100.0,
-          "s4_conversion_pct": 39.1
+          "s4_conversion_pct": 40.0
         },
         {
           "space_id": "S_RESEARCH_LAB",
           "state_id": "S3",
-          "count": 104,
-          "inline_tokens": 33149,
-          "pct_of_s1": 75.4,
-          "s4_conversion_pct": 39.1
+          "count": 106,
+          "inline_tokens": 33457,
+          "pct_of_s1": 75.7,
+          "s4_conversion_pct": 40.0
         },
         {
           "space_id": "S_RESEARCH_LAB",
           "state_id": "S4",
-          "count": 54,
-          "inline_tokens": 16972,
-          "pct_of_s1": 39.1,
-          "s4_conversion_pct": 39.1
+          "count": 56,
+          "inline_tokens": 17202,
+          "pct_of_s1": 40.0,
+          "s4_conversion_pct": 40.0
         }
       ]
     },
@@ -10255,15 +10256,15 @@
       },
       "avg_local_axis_tokens": {
         "C1": 0,
-        "C2": 907,
-        "C3": 893,
+        "C2": 881,
+        "C3": 858,
         "C4": 4,
         "C5": 0,
         "C6": 0,
         "C7": 0
       },
       "repos_with_role_slimming": 2,
-      "repos_with_local_harness": 49,
+      "repos_with_local_harness": 51,
       "repos_with_shadow_rot": 0,
       "observed_spawns_summary": {
         "claude_main": 149,
@@ -10272,7 +10273,7 @@
         "med_claude_main": 50237,
         "med_claude_subagent": 33937,
         "med_claude_exec": 26036,
-        "agy_main": 768,
+        "agy_main": 779,
         "agy_subagent": 3,
         "codex_main": 813,
         "codex_exec": 1372,
@@ -10293,7 +10294,7 @@
           "health_score": 85.0,
           "decay_score": 15.0,
           "global_tokens": 33085,
-          "local_tokens": 1804,
+          "local_tokens": 1743,
           "history_overhead": 0,
           "effective_inline_tokens": 50237,
           "saved_pct_vs_main": 0.0,
@@ -10309,13 +10310,13 @@
               "axis_id": "C2",
               "propagation": "carry",
               "global_tokens": 2372,
-              "local_tokens": 907
+              "local_tokens": 881
             },
             {
               "axis_id": "C3",
               "propagation": "carry",
               "global_tokens": 5784,
-              "local_tokens": 893
+              "local_tokens": 858
             },
             {
               "axis_id": "C4",
@@ -10357,10 +10358,10 @@
           "health_score": 100.0,
           "decay_score": 0.0,
           "global_tokens": 33085,
-          "local_tokens": 1804,
+          "local_tokens": 1743,
           "history_overhead": 12000,
-          "effective_inline_tokens": 46889,
-          "saved_pct_vs_main": 6.7,
+          "effective_inline_tokens": 46828,
+          "saved_pct_vs_main": 6.8,
           "rot_exposure": "exposed",
           "axes": [
             {
@@ -10373,13 +10374,13 @@
               "axis_id": "C2",
               "propagation": "carry",
               "global_tokens": 2372,
-              "local_tokens": 907
+              "local_tokens": 881
             },
             {
               "axis_id": "C3",
               "propagation": "carry",
               "global_tokens": 5784,
-              "local_tokens": 893
+              "local_tokens": 858
             },
             {
               "axis_id": "C4",
@@ -10421,7 +10422,7 @@
           "health_score": 100.0,
           "decay_score": 0.0,
           "global_tokens": 30994,
-          "local_tokens": 1804,
+          "local_tokens": 1743,
           "history_overhead": 0,
           "effective_inline_tokens": 33937,
           "saved_pct_vs_main": 32.4,
@@ -10437,13 +10438,13 @@
               "axis_id": "C2",
               "propagation": "reload",
               "global_tokens": 2016,
-              "local_tokens": 907
+              "local_tokens": 881
             },
             {
               "axis_id": "C3",
               "propagation": "cond",
               "global_tokens": 4049,
-              "local_tokens": 893
+              "local_tokens": 858
             },
             {
               "axis_id": "C4",
@@ -10485,10 +10486,10 @@
           "health_score": 66.4,
           "decay_score": 33.6,
           "global_tokens": 26230,
-          "local_tokens": 677,
+          "local_tokens": 654,
           "history_overhead": 0,
-          "effective_inline_tokens": 26907,
-          "saved_pct_vs_main": 46.4,
+          "effective_inline_tokens": 26884,
+          "saved_pct_vs_main": 46.5,
           "rot_exposure": "slimmed",
           "axes": [
             {
@@ -10501,13 +10502,13 @@
               "axis_id": "C2",
               "propagation": "cond",
               "global_tokens": 593,
-              "local_tokens": 454
+              "local_tokens": 440
             },
             {
               "axis_id": "C3",
               "propagation": "cond",
               "global_tokens": 868,
-              "local_tokens": 223
+              "local_tokens": 214
             },
             {
               "axis_id": "C4",
@@ -10549,10 +10550,10 @@
           "health_score": 100.0,
           "decay_score": 0.0,
           "global_tokens": 28546,
-          "local_tokens": 1804,
+          "local_tokens": 1743,
           "history_overhead": 0,
-          "effective_inline_tokens": 30350,
-          "saved_pct_vs_main": 39.6,
+          "effective_inline_tokens": 30289,
+          "saved_pct_vs_main": 39.7,
           "rot_exposure": "exposed",
           "axes": [
             {
@@ -10565,13 +10566,13 @@
               "axis_id": "C2",
               "propagation": "reload",
               "global_tokens": 1423,
-              "local_tokens": 907
+              "local_tokens": 881
             },
             {
               "axis_id": "C3",
               "propagation": "reload",
               "global_tokens": 2314,
-              "local_tokens": 893
+              "local_tokens": 858
             },
             {
               "axis_id": "C4",
@@ -10613,7 +10614,7 @@
           "health_score": 100.0,
           "decay_score": 0.0,
           "global_tokens": 25243,
-          "local_tokens": 1623,
+          "local_tokens": 1569,
           "history_overhead": 0,
           "effective_inline_tokens": 26036,
           "saved_pct_vs_main": 48.2,
@@ -10629,13 +10630,13 @@
               "axis_id": "C2",
               "propagation": "reload",
               "global_tokens": 474,
-              "local_tokens": 907
+              "local_tokens": 881
             },
             {
               "axis_id": "C3",
               "propagation": "cond",
               "global_tokens": 0,
-              "local_tokens": 714
+              "local_tokens": 686
             },
             {
               "axis_id": "C4",
@@ -10754,7 +10755,7 @@
               "health_score": 85.0,
               "decay_score": 15.0,
               "global_tokens": 33085,
-              "local_tokens": 1804,
+              "local_tokens": 1743,
               "history_overhead": 0,
               "effective_inline_tokens": 50237,
               "saved_pct_vs_main": 0.0,
@@ -10770,13 +10771,13 @@
                   "axis_id": "C2",
                   "propagation": "carry",
                   "global_tokens": 2372,
-                  "local_tokens": 907
+                  "local_tokens": 881
                 },
                 {
                   "axis_id": "C3",
                   "propagation": "carry",
                   "global_tokens": 5784,
-                  "local_tokens": 893
+                  "local_tokens": 858
                 },
                 {
                   "axis_id": "C4",
@@ -10818,10 +10819,10 @@
               "health_score": 100.0,
               "decay_score": 0.0,
               "global_tokens": 33085,
-              "local_tokens": 1804,
+              "local_tokens": 1743,
               "history_overhead": 12000,
-              "effective_inline_tokens": 46889,
-              "saved_pct_vs_main": 6.7,
+              "effective_inline_tokens": 46828,
+              "saved_pct_vs_main": 6.8,
               "rot_exposure": "exposed",
               "axes": [
                 {
@@ -10834,13 +10835,13 @@
                   "axis_id": "C2",
                   "propagation": "carry",
                   "global_tokens": 2372,
-                  "local_tokens": 907
+                  "local_tokens": 881
                 },
                 {
                   "axis_id": "C3",
                   "propagation": "carry",
                   "global_tokens": 5784,
-                  "local_tokens": 893
+                  "local_tokens": 858
                 },
                 {
                   "axis_id": "C4",
@@ -10882,7 +10883,7 @@
               "health_score": 100.0,
               "decay_score": 0.0,
               "global_tokens": 30994,
-              "local_tokens": 1804,
+              "local_tokens": 1743,
               "history_overhead": 0,
               "effective_inline_tokens": 33937,
               "saved_pct_vs_main": 32.4,
@@ -10898,13 +10899,13 @@
                   "axis_id": "C2",
                   "propagation": "reload",
                   "global_tokens": 2016,
-                  "local_tokens": 907
+                  "local_tokens": 881
                 },
                 {
                   "axis_id": "C3",
                   "propagation": "cond",
                   "global_tokens": 4049,
-                  "local_tokens": 893
+                  "local_tokens": 858
                 },
                 {
                   "axis_id": "C4",
@@ -10946,10 +10947,10 @@
               "health_score": 66.4,
               "decay_score": 33.6,
               "global_tokens": 26230,
-              "local_tokens": 677,
+              "local_tokens": 654,
               "history_overhead": 0,
-              "effective_inline_tokens": 26907,
-              "saved_pct_vs_main": 46.4,
+              "effective_inline_tokens": 26884,
+              "saved_pct_vs_main": 46.5,
               "rot_exposure": "slimmed",
               "axes": [
                 {
@@ -10962,13 +10963,13 @@
                   "axis_id": "C2",
                   "propagation": "cond",
                   "global_tokens": 593,
-                  "local_tokens": 454
+                  "local_tokens": 440
                 },
                 {
                   "axis_id": "C3",
                   "propagation": "cond",
                   "global_tokens": 868,
-                  "local_tokens": 223
+                  "local_tokens": 214
                 },
                 {
                   "axis_id": "C4",
@@ -11010,10 +11011,10 @@
               "health_score": 100.0,
               "decay_score": 0.0,
               "global_tokens": 28546,
-              "local_tokens": 1804,
+              "local_tokens": 1743,
               "history_overhead": 0,
-              "effective_inline_tokens": 30350,
-              "saved_pct_vs_main": 39.6,
+              "effective_inline_tokens": 30289,
+              "saved_pct_vs_main": 39.7,
               "rot_exposure": "exposed",
               "axes": [
                 {
@@ -11026,13 +11027,13 @@
                   "axis_id": "C2",
                   "propagation": "reload",
                   "global_tokens": 1423,
-                  "local_tokens": 907
+                  "local_tokens": 881
                 },
                 {
                   "axis_id": "C3",
                   "propagation": "reload",
                   "global_tokens": 2314,
-                  "local_tokens": 893
+                  "local_tokens": 858
                 },
                 {
                   "axis_id": "C4",
@@ -11074,7 +11075,7 @@
               "health_score": 100.0,
               "decay_score": 0.0,
               "global_tokens": 25243,
-              "local_tokens": 1623,
+              "local_tokens": 1569,
               "history_overhead": 0,
               "effective_inline_tokens": 26036,
               "saved_pct_vs_main": 48.2,
@@ -11090,13 +11091,13 @@
                   "axis_id": "C2",
                   "propagation": "reload",
                   "global_tokens": 474,
-                  "local_tokens": 907
+                  "local_tokens": 881
                 },
                 {
                   "axis_id": "C3",
                   "propagation": "cond",
                   "global_tokens": 0,
-                  "local_tokens": 714
+                  "local_tokens": 686
                 },
                 {
                   "axis_id": "C4",
@@ -11215,9 +11216,9 @@
               "health_score": 100.0,
               "decay_score": 0.0,
               "global_tokens": 11071,
-              "local_tokens": 1804,
+              "local_tokens": 1743,
               "history_overhead": 0,
-              "effective_inline_tokens": 12875,
+              "effective_inline_tokens": 12814,
               "saved_pct_vs_main": 0.0,
               "rot_exposure": "exposed",
               "axes": [
@@ -11231,13 +11232,13 @@
                   "axis_id": "C2",
                   "propagation": "carry",
                   "global_tokens": 1485,
-                  "local_tokens": 907
+                  "local_tokens": 881
                 },
                 {
                   "axis_id": "C3",
                   "propagation": "carry",
                   "global_tokens": 4012,
-                  "local_tokens": 893
+                  "local_tokens": 858
                 },
                 {
                   "axis_id": "C4",
@@ -11279,10 +11280,10 @@
               "health_score": 100.0,
               "decay_score": 0.0,
               "global_tokens": 11071,
-              "local_tokens": 1804,
+              "local_tokens": 1743,
               "history_overhead": 12000,
-              "effective_inline_tokens": 24875,
-              "saved_pct_vs_main": -93.2,
+              "effective_inline_tokens": 24814,
+              "saved_pct_vs_main": -93.6,
               "rot_exposure": "exposed",
               "axes": [
                 {
@@ -11295,13 +11296,13 @@
                   "axis_id": "C2",
                   "propagation": "carry",
                   "global_tokens": 1485,
-                  "local_tokens": 907
+                  "local_tokens": 881
                 },
                 {
                   "axis_id": "C3",
                   "propagation": "carry",
                   "global_tokens": 4012,
-                  "local_tokens": 893
+                  "local_tokens": 858
                 },
                 {
                   "axis_id": "C4",
@@ -11343,9 +11344,9 @@
               "health_score": 100.0,
               "decay_score": 0.0,
               "global_tokens": 9644,
-              "local_tokens": 1804,
+              "local_tokens": 1743,
               "history_overhead": 0,
-              "effective_inline_tokens": 11448,
+              "effective_inline_tokens": 11387,
               "saved_pct_vs_main": 11.1,
               "rot_exposure": "exposed",
               "axes": [
@@ -11359,13 +11360,13 @@
                   "axis_id": "C2",
                   "propagation": "reload",
                   "global_tokens": 1262,
-                  "local_tokens": 907
+                  "local_tokens": 881
                 },
                 {
                   "axis_id": "C3",
                   "propagation": "cond",
                   "global_tokens": 2808,
-                  "local_tokens": 893
+                  "local_tokens": 858
                 },
                 {
                   "axis_id": "C4",
@@ -11407,10 +11408,10 @@
               "health_score": 66.4,
               "decay_score": 33.6,
               "global_tokens": 6267,
-              "local_tokens": 677,
+              "local_tokens": 654,
               "history_overhead": 0,
-              "effective_inline_tokens": 6944,
-              "saved_pct_vs_main": 46.1,
+              "effective_inline_tokens": 6921,
+              "saved_pct_vs_main": 46.0,
               "rot_exposure": "slimmed",
               "axes": [
                 {
@@ -11423,13 +11424,13 @@
                   "axis_id": "C2",
                   "propagation": "cond",
                   "global_tokens": 371,
-                  "local_tokens": 454
+                  "local_tokens": 440
                 },
                 {
                   "axis_id": "C3",
                   "propagation": "cond",
                   "global_tokens": 602,
-                  "local_tokens": 223
+                  "local_tokens": 214
                 },
                 {
                   "axis_id": "C4",
@@ -11471,10 +11472,10 @@
               "health_score": 100.0,
               "decay_score": 0.0,
               "global_tokens": 7860,
-              "local_tokens": 1804,
+              "local_tokens": 1743,
               "history_overhead": 0,
-              "effective_inline_tokens": 9664,
-              "saved_pct_vs_main": 24.9,
+              "effective_inline_tokens": 9603,
+              "saved_pct_vs_main": 25.1,
               "rot_exposure": "exposed",
               "axes": [
                 {
@@ -11487,13 +11488,13 @@
                   "axis_id": "C2",
                   "propagation": "reload",
                   "global_tokens": 891,
-                  "local_tokens": 907
+                  "local_tokens": 881
                 },
                 {
                   "axis_id": "C3",
                   "propagation": "reload",
                   "global_tokens": 1605,
-                  "local_tokens": 893
+                  "local_tokens": 858
                 },
                 {
                   "axis_id": "C4",
@@ -11535,10 +11536,10 @@
               "health_score": 100.0,
               "decay_score": 0.0,
               "global_tokens": 5591,
-              "local_tokens": 1623,
+              "local_tokens": 1569,
               "history_overhead": 0,
-              "effective_inline_tokens": 7214,
-              "saved_pct_vs_main": 44.0,
+              "effective_inline_tokens": 7160,
+              "saved_pct_vs_main": 44.1,
               "rot_exposure": "exposed",
               "axes": [
                 {
@@ -11551,13 +11552,13 @@
                   "axis_id": "C2",
                   "propagation": "reload",
                   "global_tokens": 297,
-                  "local_tokens": 907
+                  "local_tokens": 881
                 },
                 {
                   "axis_id": "C3",
                   "propagation": "cond",
                   "global_tokens": 0,
-                  "local_tokens": 714
+                  "local_tokens": 686
                 },
                 {
                   "axis_id": "C4",
@@ -11602,7 +11603,7 @@
               "local_tokens": 0,
               "history_overhead": 0,
               "effective_inline_tokens": 5294,
-              "saved_pct_vs_main": 58.9,
+              "saved_pct_vs_main": 58.7,
               "rot_exposure": "blocked",
               "axes": [
                 {
@@ -11670,15 +11671,15 @@
               "code": "P1",
               "summary_ko": "전역(~/)과 프로젝트 로컬(R/)의 C1-C7 전체를 승계. 전역 토큰세와 로컬 O1 섀도 부패를 그대로 노출.",
               "runtime": "agy",
-              "observed_spawns": 768,
+              "observed_spawns": 779,
               "token_basis": "model_estimate",
               "empirical_first_turn_tokens": null,
               "health_score": 100.0,
               "decay_score": 0.0,
               "global_tokens": 13747,
-              "local_tokens": 1804,
+              "local_tokens": 1743,
               "history_overhead": 0,
-              "effective_inline_tokens": 15551,
+              "effective_inline_tokens": 15490,
               "saved_pct_vs_main": 0.0,
               "rot_exposure": "exposed",
               "axes": [
@@ -11692,13 +11693,13 @@
                   "axis_id": "C2",
                   "propagation": "carry",
                   "global_tokens": 1814,
-                  "local_tokens": 907
+                  "local_tokens": 881
                 },
                 {
                   "axis_id": "C3",
                   "propagation": "carry",
                   "global_tokens": 4158,
-                  "local_tokens": 893
+                  "local_tokens": 858
                 },
                 {
                   "axis_id": "C4",
@@ -11740,10 +11741,10 @@
               "health_score": 100.0,
               "decay_score": 0.0,
               "global_tokens": 13747,
-              "local_tokens": 1804,
+              "local_tokens": 1743,
               "history_overhead": 12000,
-              "effective_inline_tokens": 27551,
-              "saved_pct_vs_main": -77.2,
+              "effective_inline_tokens": 27490,
+              "saved_pct_vs_main": -77.5,
               "rot_exposure": "exposed",
               "axes": [
                 {
@@ -11756,13 +11757,13 @@
                   "axis_id": "C2",
                   "propagation": "carry",
                   "global_tokens": 1814,
-                  "local_tokens": 907
+                  "local_tokens": 881
                 },
                 {
                   "axis_id": "C3",
                   "propagation": "carry",
                   "global_tokens": 4158,
-                  "local_tokens": 893
+                  "local_tokens": 858
                 },
                 {
                   "axis_id": "C4",
@@ -11804,9 +11805,9 @@
               "health_score": 100.0,
               "decay_score": 0.0,
               "global_tokens": 12228,
-              "local_tokens": 1804,
+              "local_tokens": 1743,
               "history_overhead": 0,
-              "effective_inline_tokens": 14032,
+              "effective_inline_tokens": 13971,
               "saved_pct_vs_main": 9.8,
               "rot_exposure": "exposed",
               "axes": [
@@ -11820,13 +11821,13 @@
                   "axis_id": "C2",
                   "propagation": "reload",
                   "global_tokens": 1542,
-                  "local_tokens": 907
+                  "local_tokens": 881
                 },
                 {
                   "axis_id": "C3",
                   "propagation": "cond",
                   "global_tokens": 2911,
-                  "local_tokens": 893
+                  "local_tokens": 858
                 },
                 {
                   "axis_id": "C4",
@@ -11868,9 +11869,9 @@
               "health_score": 66.4,
               "decay_score": 33.6,
               "global_tokens": 8725,
-              "local_tokens": 677,
+              "local_tokens": 654,
               "history_overhead": 0,
-              "effective_inline_tokens": 9402,
+              "effective_inline_tokens": 9379,
               "saved_pct_vs_main": 39.5,
               "rot_exposure": "slimmed",
               "axes": [
@@ -11884,13 +11885,13 @@
                   "axis_id": "C2",
                   "propagation": "cond",
                   "global_tokens": 454,
-                  "local_tokens": 454
+                  "local_tokens": 440
                 },
                 {
                   "axis_id": "C3",
                   "propagation": "cond",
                   "global_tokens": 624,
-                  "local_tokens": 223
+                  "local_tokens": 214
                 },
                 {
                   "axis_id": "C4",
@@ -11932,10 +11933,10 @@
               "health_score": 100.0,
               "decay_score": 0.0,
               "global_tokens": 10430,
-              "local_tokens": 1804,
+              "local_tokens": 1743,
               "history_overhead": 0,
-              "effective_inline_tokens": 12234,
-              "saved_pct_vs_main": 21.3,
+              "effective_inline_tokens": 12173,
+              "saved_pct_vs_main": 21.4,
               "rot_exposure": "exposed",
               "axes": [
                 {
@@ -11948,13 +11949,13 @@
                   "axis_id": "C2",
                   "propagation": "reload",
                   "global_tokens": 1088,
-                  "local_tokens": 907
+                  "local_tokens": 881
                 },
                 {
                   "axis_id": "C3",
                   "propagation": "reload",
                   "global_tokens": 1663,
-                  "local_tokens": 893
+                  "local_tokens": 858
                 },
                 {
                   "axis_id": "C4",
@@ -11996,10 +11997,10 @@
               "health_score": 100.0,
               "decay_score": 0.0,
               "global_tokens": 8010,
-              "local_tokens": 1623,
+              "local_tokens": 1569,
               "history_overhead": 0,
-              "effective_inline_tokens": 9633,
-              "saved_pct_vs_main": 38.1,
+              "effective_inline_tokens": 9579,
+              "saved_pct_vs_main": 38.2,
               "rot_exposure": "exposed",
               "axes": [
                 {
@@ -12012,13 +12013,13 @@
                   "axis_id": "C2",
                   "propagation": "reload",
                   "global_tokens": 363,
-                  "local_tokens": 907
+                  "local_tokens": 881
                 },
                 {
                   "axis_id": "C3",
                   "propagation": "cond",
                   "global_tokens": 0,
-                  "local_tokens": 714
+                  "local_tokens": 686
                 },
                 {
                   "axis_id": "C4",
@@ -12063,7 +12064,7 @@
               "local_tokens": 0,
               "history_overhead": 0,
               "effective_inline_tokens": 7647,
-              "saved_pct_vs_main": 50.8,
+              "saved_pct_vs_main": 50.6,
               "rot_exposure": "blocked",
               "axes": [
                 {
@@ -12185,7 +12186,8 @@
         "axes_touched": [
           "C3",
           "C5",
-          "C6"
+          "C6",
+          "C7"
         ],
         "status": "healthy",
         "health_score": 100.0,
@@ -12206,7 +12208,7 @@
             "label_ko": "매니페스트 플릿 · O1 섀도",
             "axis": "C3",
             "status": "healthy",
-            "detail": "관리 레포 14개(오류 0, 드리프트 0) · 미관리 .claude 9개 · O1 섀도 부패 0건",
+            "detail": "관리 레포 17개(오류 0, 드리프트 0) · 미관리 .claude 6개 · O1 섀도 부패 0건",
             "path_display": "~/Documents/github",
             "id": "harnist_fleet"
           },
@@ -12227,6 +12229,15 @@
             "detail": "비파괴 exclude 11건 적용 · 롤백 매니페스트=보유",
             "path_display": "~/.gemini/config/skills.json",
             "id": "stage3_diet"
+          },
+          {
+            "stage_id": "continuous_rot_guard",
+            "label_ko": "상시 부패 경보 훅·배치",
+            "axis": "C7",
+            "status": "healthy",
+            "detail": "0-토큰 SessionStart·04:30 드림 경보 활성",
+            "path_display": "~/workspace/repo/harness_guard.py",
+            "id": "continuous_rot_guard"
           }
         ]
       },
@@ -12362,7 +12373,7 @@
           },
           {
             "stage_id": "app-02_aso",
-            "label_ko": "repo-product-02 ASO 순위 수집",
+            "label_ko": "repo-product-01 ASO 순위 수집",
             "axis": "C7",
             "status": "healthy",
             "detail": "plist=존재, launchctl=exit=0",
@@ -12409,7 +12420,7 @@
             "label_ko": "mcp-relay-01 · mcp-corp-01 MCP 브리지",
             "axis": "C4",
             "status": "healthy",
-            "detail": "repo-lab-01 및 halo 브리지 스크립트 정상",
+            "detail": "repo-lab-05 및 halo 브리지 스크립트 정상",
             "path_display": "~/workspace/repo/connector/dist/cli.js",
             "id": "mcp_relays"
           },
@@ -12430,323 +12441,6 @@
         "id": "~/repos/repo-product-01",
         "name": "repo-product-01",
         "path_display": "~/repos/repo-product-01",
-        "space_id": "S_PRODUCT",
-        "is_git": false,
-        "is_worktree": false,
-        "last_commit_days_ago": null,
-        "has_harness_yaml": false,
-        "harnist_status": "unmanaged",
-        "claude_sessions": 0,
-        "subagent_sessions": 0,
-        "codex_threads": 176,
-        "s4_sessions": 176,
-        "activity_tier": "high",
-        "health_score": 83.1,
-        "decay_score": 16.9,
-        "priority_urgency": 50.7,
-        "grade": "aging",
-        "configured_axes_count": 2,
-        "axis_scores": {
-          "C1": {
-            "health": null,
-            "decay": null,
-            "configured": false,
-            "signals": 0
-          },
-          "C2": {
-            "health": 100,
-            "decay": 0,
-            "configured": true,
-            "signals": 0
-          },
-          "C3": {
-            "health": 75,
-            "decay": 25,
-            "configured": true,
-            "signals": 1
-          },
-          "C4": {
-            "health": null,
-            "decay": null,
-            "configured": false,
-            "signals": 0
-          },
-          "C5": {
-            "health": null,
-            "decay": null,
-            "configured": false,
-            "signals": 0
-          },
-          "C6": {
-            "health": null,
-            "decay": null,
-            "configured": false,
-            "signals": 0
-          },
-          "C7": {
-            "health": null,
-            "decay": null,
-            "configured": false,
-            "signals": 0
-          }
-        },
-        "local_layer": {
-          "has_local_harness": true,
-          "local_inline_tokens": 8180,
-          "local_axis_tokens": {
-            "C1": 0,
-            "C2": 4788,
-            "C3": 3392,
-            "C4": 0,
-            "C5": 0,
-            "C6": 0,
-            "C7": 0
-          },
-          "local_axes_present": [
-            "C2",
-            "C3"
-          ],
-          "has_role_slimming": false,
-          "role_names": [],
-          "shadow_rot_count": 0,
-          "shadow_rot_collisions": [],
-          "unmanaged_claude": true
-        },
-        "epistemic_counts": {
-          "S1": 16,
-          "S2": 16,
-          "S3": 10,
-          "S4": 1,
-          "s4_conversion_pct": 6.2
-        },
-        "decay_signals": [
-          {
-            "axis": "C3",
-            "severity": "moderate",
-            "code": "unmanaged_local_claude",
-            "penalty": 25,
-            "target": ".claude/",
-            "detail": "harness.yaml 없이 로컬 스킬 8개·에이전트 6개를 수동 복제 관리 중",
-            "prescription": "cd repo-product-01 && harnist init 으로 선언형 전환"
-          }
-        ]
-      },
-      {
-        "id": "~/repos/repo-lab-01",
-        "name": "repo-lab-01",
-        "path_display": "~/repos/repo-lab-01",
-        "space_id": "S_RESEARCH_LAB",
-        "is_git": true,
-        "is_worktree": false,
-        "last_commit_days_ago": 24,
-        "has_harness_yaml": false,
-        "harnist_status": "unmanaged",
-        "claude_sessions": 8,
-        "subagent_sessions": 10,
-        "codex_threads": 22,
-        "s4_sessions": 40,
-        "activity_tier": "high",
-        "health_score": 83.1,
-        "decay_score": 16.9,
-        "priority_urgency": 44.2,
-        "grade": "aging",
-        "configured_axes_count": 2,
-        "axis_scores": {
-          "C1": {
-            "health": null,
-            "decay": null,
-            "configured": false,
-            "signals": 0
-          },
-          "C2": {
-            "health": 100,
-            "decay": 0,
-            "configured": true,
-            "signals": 0
-          },
-          "C3": {
-            "health": 75,
-            "decay": 25,
-            "configured": true,
-            "signals": 1
-          },
-          "C4": {
-            "health": null,
-            "decay": null,
-            "configured": false,
-            "signals": 0
-          },
-          "C5": {
-            "health": null,
-            "decay": null,
-            "configured": false,
-            "signals": 0
-          },
-          "C6": {
-            "health": null,
-            "decay": null,
-            "configured": false,
-            "signals": 0
-          },
-          "C7": {
-            "health": null,
-            "decay": null,
-            "configured": false,
-            "signals": 0
-          }
-        },
-        "local_layer": {
-          "has_local_harness": true,
-          "local_inline_tokens": 700,
-          "local_axis_tokens": {
-            "C1": 0,
-            "C2": 300,
-            "C3": 400,
-            "C4": 0,
-            "C5": 0,
-            "C6": 0,
-            "C7": 0
-          },
-          "local_axes_present": [
-            "C2",
-            "C3"
-          ],
-          "has_role_slimming": false,
-          "role_names": [],
-          "shadow_rot_count": 0,
-          "shadow_rot_collisions": [],
-          "unmanaged_claude": true
-        },
-        "epistemic_counts": {
-          "S1": 3,
-          "S2": 3,
-          "S3": 3,
-          "S4": 3,
-          "s4_conversion_pct": 100.0
-        },
-        "decay_signals": [
-          {
-            "axis": "C3",
-            "severity": "moderate",
-            "code": "unmanaged_local_claude",
-            "penalty": 25,
-            "target": ".claude/",
-            "detail": "harness.yaml 없이 로컬 스킬 1개·에이전트 0개를 수동 복제 관리 중",
-            "prescription": "cd repo-lab-01 && harnist init 으로 선언형 전환"
-          }
-        ]
-      },
-      {
-        "id": "~/repos/repo-lab-02",
-        "name": "repo-lab-02",
-        "path_display": "~/repos/repo-lab-02",
-        "space_id": "S_RESEARCH_LAB",
-        "is_git": true,
-        "is_worktree": false,
-        "last_commit_days_ago": 97,
-        "has_harness_yaml": false,
-        "harnist_status": "unmanaged",
-        "claude_sessions": 0,
-        "subagent_sessions": 0,
-        "codex_threads": 507,
-        "s4_sessions": 507,
-        "activity_tier": "high",
-        "health_score": 87.2,
-        "decay_score": 12.8,
-        "priority_urgency": 38.4,
-        "grade": "healthy",
-        "configured_axes_count": 4,
-        "axis_scores": {
-          "C1": {
-            "health": null,
-            "decay": null,
-            "configured": false,
-            "signals": 0
-          },
-          "C2": {
-            "health": 100,
-            "decay": 0,
-            "configured": true,
-            "signals": 0
-          },
-          "C3": {
-            "health": 75,
-            "decay": 25,
-            "configured": true,
-            "signals": 1
-          },
-          "C4": {
-            "health": null,
-            "decay": null,
-            "configured": false,
-            "signals": 0
-          },
-          "C5": {
-            "health": null,
-            "decay": null,
-            "configured": false,
-            "signals": 0
-          },
-          "C6": {
-            "health": 100,
-            "decay": 0,
-            "configured": true,
-            "signals": 0
-          },
-          "C7": {
-            "health": 100,
-            "decay": 0,
-            "configured": true,
-            "signals": 0
-          }
-        },
-        "local_layer": {
-          "has_local_harness": true,
-          "local_inline_tokens": 3600,
-          "local_axis_tokens": {
-            "C1": 0,
-            "C2": 1344,
-            "C3": 2256,
-            "C4": 0,
-            "C5": 0,
-            "C6": 0,
-            "C7": 0
-          },
-          "local_axes_present": [
-            "C2",
-            "C3",
-            "C6",
-            "C7"
-          ],
-          "has_role_slimming": false,
-          "role_names": [],
-          "shadow_rot_count": 0,
-          "shadow_rot_collisions": [],
-          "unmanaged_claude": true
-        },
-        "epistemic_counts": {
-          "S1": 16,
-          "S2": 16,
-          "S3": 8,
-          "S4": 7,
-          "s4_conversion_pct": 43.8
-        },
-        "decay_signals": [
-          {
-            "axis": "C3",
-            "severity": "moderate",
-            "code": "unmanaged_local_claude",
-            "penalty": 25,
-            "target": ".claude/",
-            "detail": "harness.yaml 없이 로컬 스킬 5개·에이전트 8개를 수동 복제 관리 중",
-            "prescription": "cd repo-lab-02 && harnist init 으로 선언형 전환"
-          }
-        ]
-      },
-      {
-        "id": "~/repos/repo-product-02",
-        "name": "repo-product-02",
-        "path_display": "~/repos/repo-product-02",
         "space_id": "S_PRODUCT",
         "is_git": true,
         "is_worktree": false,
@@ -12851,9 +12545,116 @@
         ]
       },
       {
-        "id": "~/repos/repo-lab-03",
-        "name": "repo-lab-03",
-        "path_display": "~/repos/repo-lab-03",
+        "id": "~/repos/repo-product-02",
+        "name": "repo-product-02",
+        "path_display": "~/repos/repo-product-02",
+        "space_id": "S_PRODUCT",
+        "is_git": false,
+        "is_worktree": false,
+        "last_commit_days_ago": null,
+        "has_harness_yaml": true,
+        "harnist_status": "clean",
+        "claude_sessions": 0,
+        "subagent_sessions": 0,
+        "codex_threads": 176,
+        "s4_sessions": 176,
+        "activity_tier": "high",
+        "health_score": 89.8,
+        "decay_score": 10.2,
+        "priority_urgency": 30.6,
+        "grade": "healthy",
+        "configured_axes_count": 4,
+        "axis_scores": {
+          "C1": {
+            "health": null,
+            "decay": null,
+            "configured": false,
+            "signals": 0
+          },
+          "C2": {
+            "health": 100,
+            "decay": 0,
+            "configured": true,
+            "signals": 0
+          },
+          "C3": {
+            "health": 100,
+            "decay": 0,
+            "configured": true,
+            "signals": 0
+          },
+          "C4": {
+            "health": null,
+            "decay": null,
+            "configured": false,
+            "signals": 0
+          },
+          "C5": {
+            "health": null,
+            "decay": null,
+            "configured": false,
+            "signals": 0
+          },
+          "C6": {
+            "health": 100,
+            "decay": 0,
+            "configured": true,
+            "signals": 0
+          },
+          "C7": {
+            "health": 80,
+            "decay": 20,
+            "configured": true,
+            "signals": 1
+          }
+        },
+        "local_layer": {
+          "has_local_harness": true,
+          "local_inline_tokens": 8336,
+          "local_axis_tokens": {
+            "C1": 0,
+            "C2": 4944,
+            "C3": 3392,
+            "C4": 0,
+            "C5": 0,
+            "C6": 0,
+            "C7": 0
+          },
+          "local_axes_present": [
+            "C2",
+            "C3",
+            "C6",
+            "C7"
+          ],
+          "has_role_slimming": false,
+          "role_names": [],
+          "shadow_rot_count": 0,
+          "shadow_rot_collisions": [],
+          "unmanaged_claude": false
+        },
+        "epistemic_counts": {
+          "S1": 17,
+          "S2": 17,
+          "S3": 11,
+          "S4": 2,
+          "s4_conversion_pct": 11.8
+        },
+        "decay_signals": [
+          {
+            "axis": "C7",
+            "severity": "minor",
+            "code": "missing_test_gate",
+            "penalty": 20,
+            "target": "tests/",
+            "detail": "하네스/관리 저장소에 자동 테스트 디렉터리 부재",
+            "prescription": "최소 계약 테스트(tests/) 추가"
+          }
+        ]
+      },
+      {
+        "id": "~/repos/repo-lab-01",
+        "name": "repo-lab-01",
+        "path_display": "~/repos/repo-lab-01",
         "space_id": "S_RESEARCH_LAB",
         "is_git": false,
         "is_worktree": false,
@@ -13062,9 +12863,9 @@
         ]
       },
       {
-        "id": "~/repos/repo-lab-04",
-        "name": "repo-lab-04",
-        "path_display": "~/repos/repo-lab-04",
+        "id": "~/repos/repo-lab-02",
+        "name": "repo-lab-02",
+        "path_display": "~/repos/repo-lab-02",
         "space_id": "S_RESEARCH_LAB",
         "is_git": false,
         "is_worktree": false,
@@ -13170,9 +12971,9 @@
         ]
       },
       {
-        "id": "~/repos/repo-lab-05",
-        "name": "repo-lab-05",
-        "path_display": "~/repos/repo-lab-05",
+        "id": "~/repos/repo-lab-03",
+        "name": "repo-lab-03",
+        "path_display": "~/repos/repo-lab-03",
         "space_id": "S_RESEARCH_LAB",
         "is_git": false,
         "is_worktree": false,
@@ -13484,6 +13285,230 @@
             "target": ".git",
             "detail": "파생 Git 워크트리가 45일째 방치됨",
             "prescription": "병합 완료 시 git worktree remove repo-enterprise-02"
+          }
+        ]
+      },
+      {
+        "id": "~/repos/repo-lab-04",
+        "name": "repo-lab-04",
+        "path_display": "~/repos/repo-lab-04",
+        "space_id": "S_RESEARCH_LAB",
+        "is_git": false,
+        "is_worktree": false,
+        "last_commit_days_ago": null,
+        "has_harness_yaml": true,
+        "harnist_status": "clean",
+        "claude_sessions": 4,
+        "subagent_sessions": 2,
+        "codex_threads": 0,
+        "s4_sessions": 6,
+        "activity_tier": "active",
+        "health_score": 85.4,
+        "decay_score": 14.6,
+        "priority_urgency": 26.9,
+        "grade": "healthy",
+        "configured_axes_count": 5,
+        "axis_scores": {
+          "C1": {
+            "health": null,
+            "decay": null,
+            "configured": false,
+            "signals": 0
+          },
+          "C2": {
+            "health": 100,
+            "decay": 0,
+            "configured": true,
+            "signals": 0
+          },
+          "C3": {
+            "health": 100,
+            "decay": 0,
+            "configured": true,
+            "signals": 0
+          },
+          "C4": {
+            "health": null,
+            "decay": null,
+            "configured": false,
+            "signals": 0
+          },
+          "C5": {
+            "health": 75,
+            "decay": 25,
+            "configured": true,
+            "signals": 1
+          },
+          "C6": {
+            "health": 100,
+            "decay": 0,
+            "configured": true,
+            "signals": 0
+          },
+          "C7": {
+            "health": 80,
+            "decay": 20,
+            "configured": true,
+            "signals": 1
+          }
+        },
+        "local_layer": {
+          "has_local_harness": true,
+          "local_inline_tokens": 2076,
+          "local_axis_tokens": {
+            "C1": 0,
+            "C2": 410,
+            "C3": 1666,
+            "C4": 0,
+            "C5": 0,
+            "C6": 0,
+            "C7": 0
+          },
+          "local_axes_present": [
+            "C2",
+            "C3",
+            "C5",
+            "C6",
+            "C7"
+          ],
+          "has_role_slimming": false,
+          "role_names": [],
+          "shadow_rot_count": 0,
+          "shadow_rot_collisions": [],
+          "unmanaged_claude": false
+        },
+        "epistemic_counts": {
+          "S1": 9,
+          "S2": 9,
+          "S3": 9,
+          "S4": 8,
+          "s4_conversion_pct": 88.9
+        },
+        "decay_signals": [
+          {
+            "axis": "C5",
+            "severity": "moderate",
+            "code": "unprocessed_trail_backlog",
+            "penalty": 25,
+            "target": "wiki/inbox/_trail/questions.jsonl",
+            "detail": "미소화 위키 트레일 대기열 508줄 누적",
+            "prescription": "tools/dream.py 실행으로 위키 소화"
+          },
+          {
+            "axis": "C7",
+            "severity": "minor",
+            "code": "missing_test_gate",
+            "penalty": 20,
+            "target": "tests/",
+            "detail": "하네스/관리 저장소에 자동 테스트 디렉터리 부재",
+            "prescription": "최소 계약 테스트(tests/) 추가"
+          }
+        ]
+      },
+      {
+        "id": "~/repos/repo-lab-05",
+        "name": "repo-lab-05",
+        "path_display": "~/repos/repo-lab-05",
+        "space_id": "S_RESEARCH_LAB",
+        "is_git": true,
+        "is_worktree": false,
+        "last_commit_days_ago": 24,
+        "has_harness_yaml": true,
+        "harnist_status": "clean",
+        "claude_sessions": 8,
+        "subagent_sessions": 10,
+        "codex_threads": 22,
+        "s4_sessions": 40,
+        "activity_tier": "high",
+        "health_score": 89.8,
+        "decay_score": 10.2,
+        "priority_urgency": 26.7,
+        "grade": "healthy",
+        "configured_axes_count": 4,
+        "axis_scores": {
+          "C1": {
+            "health": null,
+            "decay": null,
+            "configured": false,
+            "signals": 0
+          },
+          "C2": {
+            "health": 100,
+            "decay": 0,
+            "configured": true,
+            "signals": 0
+          },
+          "C3": {
+            "health": 100,
+            "decay": 0,
+            "configured": true,
+            "signals": 0
+          },
+          "C4": {
+            "health": null,
+            "decay": null,
+            "configured": false,
+            "signals": 0
+          },
+          "C5": {
+            "health": null,
+            "decay": null,
+            "configured": false,
+            "signals": 0
+          },
+          "C6": {
+            "health": 100,
+            "decay": 0,
+            "configured": true,
+            "signals": 0
+          },
+          "C7": {
+            "health": 80,
+            "decay": 20,
+            "configured": true,
+            "signals": 1
+          }
+        },
+        "local_layer": {
+          "has_local_harness": true,
+          "local_inline_tokens": 852,
+          "local_axis_tokens": {
+            "C1": 0,
+            "C2": 452,
+            "C3": 400,
+            "C4": 0,
+            "C5": 0,
+            "C6": 0,
+            "C7": 0
+          },
+          "local_axes_present": [
+            "C2",
+            "C3",
+            "C6",
+            "C7"
+          ],
+          "has_role_slimming": false,
+          "role_names": [],
+          "shadow_rot_count": 0,
+          "shadow_rot_collisions": [],
+          "unmanaged_claude": false
+        },
+        "epistemic_counts": {
+          "S1": 4,
+          "S2": 4,
+          "S3": 4,
+          "S4": 4,
+          "s4_conversion_pct": 100.0
+        },
+        "decay_signals": [
+          {
+            "axis": "C7",
+            "severity": "minor",
+            "code": "missing_test_gate",
+            "penalty": 20,
+            "target": "tests/",
+            "detail": "하네스/관리 저장소에 자동 테스트 디렉터리 부재",
+            "prescription": "최소 계약 테스트(tests/) 추가"
           }
         ]
       },
@@ -14024,7 +14049,7 @@
             "penalty": 40,
             "target": ".git",
             "detail": "파생 Git 워크트리가 48일째 방치됨",
-            "prescription": "병합 완료 시 git worktree remove repo-product-02-1.1"
+            "prescription": "병합 완료 시 git worktree remove repo-product-01-1.1"
           },
           {
             "axis": "C7",
@@ -14148,114 +14173,6 @@
         "id": "~/repos/repo-lab-07",
         "name": "repo-lab-07",
         "path_display": "~/repos/repo-lab-07",
-        "space_id": "S_RESEARCH_LAB",
-        "is_git": false,
-        "is_worktree": false,
-        "last_commit_days_ago": null,
-        "has_harness_yaml": true,
-        "harnist_status": "clean",
-        "claude_sessions": 4,
-        "subagent_sessions": 2,
-        "codex_threads": 0,
-        "s4_sessions": 6,
-        "activity_tier": "active",
-        "health_score": 90.4,
-        "decay_score": 9.6,
-        "priority_urgency": 17.7,
-        "grade": "healthy",
-        "configured_axes_count": 5,
-        "axis_scores": {
-          "C1": {
-            "health": null,
-            "decay": null,
-            "configured": false,
-            "signals": 0
-          },
-          "C2": {
-            "health": 100,
-            "decay": 0,
-            "configured": true,
-            "signals": 0
-          },
-          "C3": {
-            "health": 100,
-            "decay": 0,
-            "configured": true,
-            "signals": 0
-          },
-          "C4": {
-            "health": null,
-            "decay": null,
-            "configured": false,
-            "signals": 0
-          },
-          "C5": {
-            "health": 100,
-            "decay": 0,
-            "configured": true,
-            "signals": 0
-          },
-          "C6": {
-            "health": 100,
-            "decay": 0,
-            "configured": true,
-            "signals": 0
-          },
-          "C7": {
-            "health": 80,
-            "decay": 20,
-            "configured": true,
-            "signals": 1
-          }
-        },
-        "local_layer": {
-          "has_local_harness": true,
-          "local_inline_tokens": 2076,
-          "local_axis_tokens": {
-            "C1": 0,
-            "C2": 410,
-            "C3": 1666,
-            "C4": 0,
-            "C5": 0,
-            "C6": 0,
-            "C7": 0
-          },
-          "local_axes_present": [
-            "C2",
-            "C3",
-            "C5",
-            "C6",
-            "C7"
-          ],
-          "has_role_slimming": false,
-          "role_names": [],
-          "shadow_rot_count": 0,
-          "shadow_rot_collisions": [],
-          "unmanaged_claude": false
-        },
-        "epistemic_counts": {
-          "S1": 9,
-          "S2": 9,
-          "S3": 9,
-          "S4": 8,
-          "s4_conversion_pct": 88.9
-        },
-        "decay_signals": [
-          {
-            "axis": "C7",
-            "severity": "minor",
-            "code": "missing_test_gate",
-            "penalty": 20,
-            "target": "tests/",
-            "detail": "하네스/관리 저장소에 자동 테스트 디렉터리 부재",
-            "prescription": "최소 계약 테스트(tests/) 추가"
-          }
-        ]
-      },
-      {
-        "id": "~/repos/repo-lab-08",
-        "name": "repo-lab-08",
-        "path_display": "~/repos/repo-lab-08",
         "space_id": "S_RESEARCH_LAB",
         "is_git": true,
         "is_worktree": false,
@@ -15037,9 +14954,9 @@
         ]
       },
       {
-        "id": "~/repos/repo-lab-09",
-        "name": "repo-lab-09",
-        "path_display": "~/repos/repo-lab-09",
+        "id": "~/repos/repo-lab-08",
+        "name": "repo-lab-08",
+        "path_display": "~/repos/repo-lab-08",
         "space_id": "S_RESEARCH_LAB",
         "is_git": true,
         "is_worktree": false,
@@ -15146,7 +15063,7 @@
             "penalty": 25,
             "target": ".claude/",
             "detail": "harness.yaml 없이 로컬 스킬 3개·에이전트 4개를 수동 복제 관리 중",
-            "prescription": "cd repo-lab-09 && harnist init 으로 선언형 전환"
+            "prescription": "cd repo-lab-08 && harnist init 으로 선언형 전환"
           }
         ]
       },
@@ -15481,9 +15398,9 @@
         ]
       },
       {
-        "id": "~/repos/repo-lab-10",
-        "name": "repo-lab-10",
-        "path_display": "~/repos/repo-lab-10",
+        "id": "~/repos/repo-lab-09",
+        "name": "repo-lab-09",
+        "path_display": "~/repos/repo-lab-09",
         "space_id": "S_RESEARCH_LAB",
         "is_git": true,
         "is_worktree": false,
@@ -15582,14 +15499,14 @@
             "penalty": 25,
             "target": ".claude/",
             "detail": "harness.yaml 없이 로컬 스킬 5개·에이전트 8개를 수동 복제 관리 중",
-            "prescription": "cd repo-lab-10 && harnist init 으로 선언형 전환"
+            "prescription": "cd repo-lab-09 && harnist init 으로 선언형 전환"
           }
         ]
       },
       {
-        "id": "~/repos/repo-lab-11",
-        "name": "repo-lab-11",
-        "path_display": "~/repos/repo-lab-11",
+        "id": "~/repos/repo-lab-10",
+        "name": "repo-lab-10",
+        "path_display": "~/repos/repo-lab-10",
         "space_id": "S_RESEARCH_LAB",
         "is_git": false,
         "is_worktree": false,
@@ -15796,9 +15713,9 @@
         ]
       },
       {
-        "id": "~/repos/repo-lab-12",
-        "name": "repo-lab-12",
-        "path_display": "~/repos/repo-lab-12",
+        "id": "~/repos/repo-lab-11",
+        "name": "repo-lab-11",
+        "path_display": "~/repos/repo-lab-11",
         "space_id": "S_RESEARCH_LAB",
         "is_git": true,
         "is_worktree": false,
@@ -16000,13 +15917,115 @@
         ]
       },
       {
+        "id": "~/repos/repo-lab-12",
+        "name": "repo-lab-12",
+        "path_display": "~/repos/repo-lab-12",
+        "space_id": "S_RESEARCH_LAB",
+        "is_git": true,
+        "is_worktree": false,
+        "last_commit_days_ago": 112,
+        "has_harness_yaml": false,
+        "harnist_status": "unmanaged",
+        "claude_sessions": 0,
+        "subagent_sessions": 0,
+        "codex_threads": 0,
+        "s4_sessions": 0,
+        "activity_tier": "dormant",
+        "health_score": 90.0,
+        "decay_score": 10.0,
+        "priority_urgency": 10.0,
+        "grade": "healthy",
+        "configured_axes_count": 0,
+        "axis_scores": {
+          "C1": {
+            "health": null,
+            "decay": null,
+            "configured": false,
+            "signals": 0
+          },
+          "C2": {
+            "health": 90,
+            "decay": 10,
+            "configured": false,
+            "signals": 1
+          },
+          "C3": {
+            "health": null,
+            "decay": null,
+            "configured": false,
+            "signals": 0
+          },
+          "C4": {
+            "health": null,
+            "decay": null,
+            "configured": false,
+            "signals": 0
+          },
+          "C5": {
+            "health": null,
+            "decay": null,
+            "configured": false,
+            "signals": 0
+          },
+          "C6": {
+            "health": null,
+            "decay": null,
+            "configured": false,
+            "signals": 0
+          },
+          "C7": {
+            "health": null,
+            "decay": null,
+            "configured": false,
+            "signals": 0
+          }
+        },
+        "local_layer": {
+          "has_local_harness": false,
+          "local_inline_tokens": 0,
+          "local_axis_tokens": {
+            "C1": 0,
+            "C2": 0,
+            "C3": 0,
+            "C4": 0,
+            "C5": 0,
+            "C6": 0,
+            "C7": 0
+          },
+          "local_axes_present": [],
+          "has_role_slimming": false,
+          "role_names": [],
+          "shadow_rot_count": 0,
+          "shadow_rot_collisions": [],
+          "unmanaged_claude": false
+        },
+        "epistemic_counts": {
+          "S1": 0,
+          "S2": 0,
+          "S3": 0,
+          "S4": 0,
+          "s4_conversion_pct": 0.0
+        },
+        "decay_signals": [
+          {
+            "axis": "C2",
+            "severity": "minor",
+            "code": "missing_directives_dormant",
+            "penalty": 10,
+            "target": "CLAUDE.md",
+            "detail": "프로젝트 로컬 지시 파일 미선언 (전역 규칙에만 의존)",
+            "prescription": "작업 재개 시 CLAUDE.md 초기화"
+          }
+        ]
+      },
+      {
         "id": "~/repos/repo-lab-13",
         "name": "repo-lab-13",
         "path_display": "~/repos/repo-lab-13",
         "space_id": "S_RESEARCH_LAB",
         "is_git": true,
         "is_worktree": false,
-        "last_commit_days_ago": 112,
+        "last_commit_days_ago": 133,
         "has_harness_yaml": false,
         "harnist_status": "unmanaged",
         "claude_sessions": 0,
@@ -16108,7 +16127,7 @@
         "space_id": "S_RESEARCH_LAB",
         "is_git": true,
         "is_worktree": false,
-        "last_commit_days_ago": 133,
+        "last_commit_days_ago": 5,
         "has_harness_yaml": false,
         "harnist_status": "unmanaged",
         "claude_sessions": 0,
@@ -16210,7 +16229,7 @@
         "space_id": "S_RESEARCH_LAB",
         "is_git": true,
         "is_worktree": false,
-        "last_commit_days_ago": 5,
+        "last_commit_days_ago": 26,
         "has_harness_yaml": false,
         "harnist_status": "unmanaged",
         "claude_sessions": 0,
@@ -16309,108 +16328,6 @@
         "id": "~/repos/repo-lab-16",
         "name": "repo-lab-16",
         "path_display": "~/repos/repo-lab-16",
-        "space_id": "S_RESEARCH_LAB",
-        "is_git": true,
-        "is_worktree": false,
-        "last_commit_days_ago": 26,
-        "has_harness_yaml": false,
-        "harnist_status": "unmanaged",
-        "claude_sessions": 0,
-        "subagent_sessions": 0,
-        "codex_threads": 0,
-        "s4_sessions": 0,
-        "activity_tier": "dormant",
-        "health_score": 90.0,
-        "decay_score": 10.0,
-        "priority_urgency": 10.0,
-        "grade": "healthy",
-        "configured_axes_count": 0,
-        "axis_scores": {
-          "C1": {
-            "health": null,
-            "decay": null,
-            "configured": false,
-            "signals": 0
-          },
-          "C2": {
-            "health": 90,
-            "decay": 10,
-            "configured": false,
-            "signals": 1
-          },
-          "C3": {
-            "health": null,
-            "decay": null,
-            "configured": false,
-            "signals": 0
-          },
-          "C4": {
-            "health": null,
-            "decay": null,
-            "configured": false,
-            "signals": 0
-          },
-          "C5": {
-            "health": null,
-            "decay": null,
-            "configured": false,
-            "signals": 0
-          },
-          "C6": {
-            "health": null,
-            "decay": null,
-            "configured": false,
-            "signals": 0
-          },
-          "C7": {
-            "health": null,
-            "decay": null,
-            "configured": false,
-            "signals": 0
-          }
-        },
-        "local_layer": {
-          "has_local_harness": false,
-          "local_inline_tokens": 0,
-          "local_axis_tokens": {
-            "C1": 0,
-            "C2": 0,
-            "C3": 0,
-            "C4": 0,
-            "C5": 0,
-            "C6": 0,
-            "C7": 0
-          },
-          "local_axes_present": [],
-          "has_role_slimming": false,
-          "role_names": [],
-          "shadow_rot_count": 0,
-          "shadow_rot_collisions": [],
-          "unmanaged_claude": false
-        },
-        "epistemic_counts": {
-          "S1": 0,
-          "S2": 0,
-          "S3": 0,
-          "S4": 0,
-          "s4_conversion_pct": 0.0
-        },
-        "decay_signals": [
-          {
-            "axis": "C2",
-            "severity": "minor",
-            "code": "missing_directives_dormant",
-            "penalty": 10,
-            "target": "CLAUDE.md",
-            "detail": "프로젝트 로컬 지시 파일 미선언 (전역 규칙에만 의존)",
-            "prescription": "작업 재개 시 CLAUDE.md 초기화"
-          }
-        ]
-      },
-      {
-        "id": "~/repos/repo-lab-17",
-        "name": "repo-lab-17",
-        "path_display": "~/repos/repo-lab-17",
         "space_id": "S_RESEARCH_LAB",
         "is_git": true,
         "is_worktree": false,
@@ -16574,7 +16491,7 @@
           }
         },
         "local_layer": {
-          "has_local_harness": false,
+          "has_local_harness": true,
           "local_inline_tokens": 0,
           "local_axis_tokens": {
             "C1": 0,
@@ -16676,7 +16593,7 @@
           }
         },
         "local_layer": {
-          "has_local_harness": false,
+          "has_local_harness": true,
           "local_inline_tokens": 0,
           "local_axis_tokens": {
             "C1": 0,
@@ -16818,9 +16735,9 @@
         ]
       },
       {
-        "id": "~/repos/repo-lab-18",
-        "name": "repo-lab-18",
-        "path_display": "~/repos/repo-lab-18",
+        "id": "~/repos/repo-lab-17",
+        "name": "repo-lab-17",
+        "path_display": "~/repos/repo-lab-17",
         "space_id": "S_RESEARCH_LAB",
         "is_git": true,
         "is_worktree": false,
@@ -17338,9 +17255,9 @@
         ]
       },
       {
-        "id": "~/repos/repo-lab-19",
-        "name": "repo-lab-19",
-        "path_display": "~/repos/repo-lab-19",
+        "id": "~/repos/repo-lab-18",
+        "name": "repo-lab-18",
+        "path_display": "~/repos/repo-lab-18",
         "space_id": "S_RESEARCH_LAB",
         "is_git": true,
         "is_worktree": false,
@@ -17546,9 +17463,9 @@
         ]
       },
       {
-        "id": "~/repos/repo-lab-20",
-        "name": "repo-lab-20",
-        "path_display": "~/repos/repo-lab-20",
+        "id": "~/repos/repo-lab-19",
+        "name": "repo-lab-19",
+        "path_display": "~/repos/repo-lab-19",
         "space_id": "S_RESEARCH_LAB",
         "is_git": true,
         "is_worktree": false,
@@ -17650,9 +17567,9 @@
         ]
       },
       {
-        "id": "~/repos/repo-lab-21",
-        "name": "repo-lab-21",
-        "path_display": "~/repos/repo-lab-21",
+        "id": "~/repos/repo-lab-20",
+        "name": "repo-lab-20",
+        "path_display": "~/repos/repo-lab-20",
         "space_id": "S_RESEARCH_LAB",
         "is_git": true,
         "is_worktree": false,
@@ -17754,9 +17671,9 @@
         ]
       },
       {
-        "id": "~/repos/repo-lab-22",
-        "name": "repo-lab-22",
-        "path_display": "~/repos/repo-lab-22",
+        "id": "~/repos/repo-lab-21",
+        "name": "repo-lab-21",
+        "path_display": "~/repos/repo-lab-21",
         "space_id": "S_RESEARCH_LAB",
         "is_git": true,
         "is_worktree": false,
@@ -17963,9 +17880,9 @@
         ]
       },
       {
-        "id": "~/repos/repo-lab-23",
-        "name": "repo-lab-23",
-        "path_display": "~/repos/repo-lab-23",
+        "id": "~/repos/repo-lab-22",
+        "name": "repo-lab-22",
+        "path_display": "~/repos/repo-lab-22",
         "space_id": "S_RESEARCH_LAB",
         "is_git": false,
         "is_worktree": false,
@@ -18055,9 +17972,9 @@
         "decay_signals": []
       },
       {
-        "id": "~/repos/repo-lab-24",
-        "name": "repo-lab-24",
-        "path_display": "~/repos/repo-lab-24",
+        "id": "~/repos/repo-lab-23",
+        "name": "repo-lab-23",
+        "path_display": "~/repos/repo-lab-23",
         "space_id": "S_RESEARCH_LAB",
         "is_git": false,
         "is_worktree": false,
@@ -18149,9 +18066,9 @@
         "decay_signals": []
       },
       {
-        "id": "~/repos/repo-lab-25",
-        "name": "repo-lab-25",
-        "path_display": "~/repos/repo-lab-25",
+        "id": "~/repos/repo-lab-24",
+        "name": "repo-lab-24",
+        "path_display": "~/repos/repo-lab-24",
         "space_id": "S_RESEARCH_LAB",
         "is_git": true,
         "is_worktree": false,
@@ -18243,9 +18160,9 @@
         "decay_signals": []
       },
       {
-        "id": "~/repos/repo-lab-26",
-        "name": "repo-lab-26",
-        "path_display": "~/repos/repo-lab-26",
+        "id": "~/repos/repo-lab-25",
+        "name": "repo-lab-25",
+        "path_display": "~/repos/repo-lab-25",
         "space_id": "S_RESEARCH_LAB",
         "is_git": false,
         "is_worktree": false,
@@ -18335,9 +18252,9 @@
         "decay_signals": []
       },
       {
-        "id": "~/repos/repo-lab-27",
-        "name": "repo-lab-27",
-        "path_display": "~/repos/repo-lab-27",
+        "id": "~/repos/repo-lab-26",
+        "name": "repo-lab-26",
+        "path_display": "~/repos/repo-lab-26",
         "space_id": "S_RESEARCH_LAB",
         "is_git": false,
         "is_worktree": false,
@@ -18432,9 +18349,9 @@
         "decay_signals": []
       },
       {
-        "id": "~/repos/repo-lab-28",
-        "name": "repo-lab-28",
-        "path_display": "~/repos/repo-lab-28",
+        "id": "~/repos/repo-lab-27",
+        "name": "repo-lab-27",
+        "path_display": "~/repos/repo-lab-27",
         "space_id": "S_RESEARCH_LAB",
         "is_git": false,
         "is_worktree": false,
@@ -18524,9 +18441,9 @@
         "decay_signals": []
       },
       {
-        "id": "~/repos/repo-lab-29",
-        "name": "repo-lab-29",
-        "path_display": "~/repos/repo-lab-29",
+        "id": "~/repos/repo-lab-28",
+        "name": "repo-lab-28",
+        "path_display": "~/repos/repo-lab-28",
         "space_id": "S_RESEARCH_LAB",
         "is_git": true,
         "is_worktree": false,
@@ -18619,9 +18536,9 @@
         "decay_signals": []
       },
       {
-        "id": "~/repos/repo-lab-30",
-        "name": "repo-lab-30",
-        "path_display": "~/repos/repo-lab-30",
+        "id": "~/repos/repo-lab-29",
+        "name": "repo-lab-29",
+        "path_display": "~/repos/repo-lab-29",
         "space_id": "S_RESEARCH_LAB",
         "is_git": false,
         "is_worktree": false,
@@ -18711,9 +18628,9 @@
         "decay_signals": []
       },
       {
-        "id": "~/repos/repo-lab-31",
-        "name": "repo-lab-31",
-        "path_display": "~/repos/repo-lab-31",
+        "id": "~/repos/repo-lab-30",
+        "name": "repo-lab-30",
+        "path_display": "~/repos/repo-lab-30",
         "space_id": "S_RESEARCH_LAB",
         "is_git": true,
         "is_worktree": false,
@@ -18901,9 +18818,9 @@
         "decay_signals": []
       },
       {
-        "id": "~/repos/repo-lab-32",
-        "name": "repo-lab-32",
-        "path_display": "~/repos/repo-lab-32",
+        "id": "~/repos/repo-lab-31",
+        "name": "repo-lab-31",
+        "path_display": "~/repos/repo-lab-31",
         "space_id": "S_RESEARCH_LAB",
         "is_git": false,
         "is_worktree": false,
@@ -18993,9 +18910,9 @@
         "decay_signals": []
       },
       {
-        "id": "~/repos/repo-lab-33",
-        "name": "repo-lab-33",
-        "path_display": "~/repos/repo-lab-33",
+        "id": "~/repos/repo-lab-32",
+        "name": "repo-lab-32",
+        "path_display": "~/repos/repo-lab-32",
         "space_id": "S_RESEARCH_LAB",
         "is_git": true,
         "is_worktree": false,
@@ -19182,9 +19099,9 @@
         "decay_signals": []
       },
       {
-        "id": "~/repos/repo-lab-34",
-        "name": "repo-lab-34",
-        "path_display": "~/repos/repo-lab-34",
+        "id": "~/repos/repo-lab-33",
+        "name": "repo-lab-33",
+        "path_display": "~/repos/repo-lab-33",
         "space_id": "S_RESEARCH_LAB",
         "is_git": false,
         "is_worktree": false,
@@ -19561,9 +19478,9 @@
         "decay_signals": []
       },
       {
-        "id": "~/repos/repo-lab-35",
-        "name": "repo-lab-35",
-        "path_display": "~/repos/repo-lab-35",
+        "id": "~/repos/repo-lab-34",
+        "name": "repo-lab-34",
+        "path_display": "~/repos/repo-lab-34",
         "space_id": "S_RESEARCH_LAB",
         "is_git": false,
         "is_worktree": false,
@@ -20128,9 +20045,9 @@
         "decay_signals": []
       },
       {
-        "id": "~/repos/repo-lab-36",
-        "name": "repo-lab-36",
-        "path_display": "~/repos/repo-lab-36",
+        "id": "~/repos/repo-lab-35",
+        "name": "repo-lab-35",
+        "path_display": "~/repos/repo-lab-35",
         "space_id": "S_RESEARCH_LAB",
         "is_git": false,
         "is_worktree": false,
@@ -20216,6 +20133,103 @@
           "S3": 0,
           "S4": 0,
           "s4_conversion_pct": 0.0
+        },
+        "decay_signals": []
+      },
+      {
+        "id": "~/repos/repo-lab-36",
+        "name": "repo-lab-36",
+        "path_display": "~/repos/repo-lab-36",
+        "space_id": "S_RESEARCH_LAB",
+        "is_git": true,
+        "is_worktree": false,
+        "last_commit_days_ago": 97,
+        "has_harness_yaml": true,
+        "harnist_status": "clean",
+        "claude_sessions": 0,
+        "subagent_sessions": 0,
+        "codex_threads": 507,
+        "s4_sessions": 507,
+        "activity_tier": "high",
+        "health_score": 100.0,
+        "decay_score": 0.0,
+        "priority_urgency": 0.0,
+        "grade": "healthy",
+        "configured_axes_count": 4,
+        "axis_scores": {
+          "C1": {
+            "health": null,
+            "decay": null,
+            "configured": false,
+            "signals": 0
+          },
+          "C2": {
+            "health": 100,
+            "decay": 0,
+            "configured": true,
+            "signals": 0
+          },
+          "C3": {
+            "health": 100,
+            "decay": 0,
+            "configured": true,
+            "signals": 0
+          },
+          "C4": {
+            "health": null,
+            "decay": null,
+            "configured": false,
+            "signals": 0
+          },
+          "C5": {
+            "health": null,
+            "decay": null,
+            "configured": false,
+            "signals": 0
+          },
+          "C6": {
+            "health": 100,
+            "decay": 0,
+            "configured": true,
+            "signals": 0
+          },
+          "C7": {
+            "health": 100,
+            "decay": 0,
+            "configured": true,
+            "signals": 0
+          }
+        },
+        "local_layer": {
+          "has_local_harness": true,
+          "local_inline_tokens": 3756,
+          "local_axis_tokens": {
+            "C1": 0,
+            "C2": 1500,
+            "C3": 2256,
+            "C4": 0,
+            "C5": 0,
+            "C6": 0,
+            "C7": 0
+          },
+          "local_axes_present": [
+            "C2",
+            "C3",
+            "C6",
+            "C7"
+          ],
+          "has_role_slimming": false,
+          "role_names": [],
+          "shadow_rot_count": 0,
+          "shadow_rot_collisions": [],
+          "unmanaged_claude": false
+        },
+        "epistemic_counts": {
+          "S1": 17,
+          "S2": 17,
+          "S3": 9,
+          "S4": 8,
+          "s4_conversion_pct": 47.1
         },
         "decay_signals": []
       },
@@ -21464,7 +21478,7 @@
   "summary": {
     "total_artifacts": 183,
     "total_inline_tokens": 51889,
-    "total_potential_tokens": 31687647,
+    "total_potential_tokens": 31688724,
     "c2_rules_budget_pct": 28.4,
     "c3_progressive_savings_pct": 97.7,
     "shadow_conflict_count": 0,
@@ -21481,17 +21495,17 @@
     "suite_repos_detected": 6,
     "cli_installed_count": 3,
     "integrity_status": "healthy",
-    "integrity_passed": 91,
+    "integrity_passed": 95,
     "integrity_warnings": 0,
     "integrity_failures": 0,
     "fleet_repos_total": 88,
-    "fleet_mean_health": 91.8,
-    "fleet_mean_decay": 8.2,
+    "fleet_mean_health": 92.0,
+    "fleet_mean_decay": 8.0,
     "fleet_rotten_repos_count": 0,
     "fleet_shadow_rot_count": 0,
     "fleet_pipelines_healthy": 5,
     "fleet_pipelines_total": 6,
-    "scan_duration_ms": 1728,
+    "scan_duration_ms": 1627,
     "zero_secret_verified": true,
     "nda_safe": true,
     "cross_runtime_protected_count": 23,
@@ -21552,8 +21566,19 @@
           "name": "skill-private-13",
           "claude_calls": 0,
           "codex_calls": 0,
-          "agy_calls": 26,
-          "calls_total": 26,
+          "agy_calls": 27,
+          "calls_total": 27,
+          "runtimes_used": [
+            "agy"
+          ],
+          "reason": "0 calls in Claude, but actively used in Codex/Antigravity — protected from single-runtime harnist demotion"
+        },
+        {
+          "name": "hyper-goal",
+          "claude_calls": 0,
+          "codex_calls": 0,
+          "agy_calls": 25,
+          "calls_total": 25,
           "runtimes_used": [
             "agy"
           ],
@@ -21565,17 +21590,6 @@
           "codex_calls": 0,
           "agy_calls": 24,
           "calls_total": 24,
-          "runtimes_used": [
-            "agy"
-          ],
-          "reason": "0 calls in Claude, but actively used in Codex/Antigravity — protected from single-runtime harnist demotion"
-        },
-        {
-          "name": "hyper-goal",
-          "claude_calls": 0,
-          "codex_calls": 0,
-          "agy_calls": 22,
-          "calls_total": 22,
           "runtimes_used": [
             "agy"
           ],
@@ -21653,17 +21667,6 @@
           "reason": "0 calls in Claude, but actively used in Codex/Antigravity — protected from single-runtime harnist demotion"
         },
         {
-          "name": "divide-and-conquer",
-          "claude_calls": 0,
-          "codex_calls": 0,
-          "agy_calls": 11,
-          "calls_total": 11,
-          "runtimes_used": [
-            "agy"
-          ],
-          "reason": "0 calls in Claude, but actively used in Codex/Antigravity — protected from single-runtime harnist demotion"
-        },
-        {
           "name": "ontologize-mind",
           "claude_calls": 0,
           "codex_calls": 8,
@@ -21696,6 +21699,17 @@
           "runtimes_used": [
             "agy",
             "codex"
+          ],
+          "reason": "0 calls in Claude, but actively used in Codex/Antigravity — protected from single-runtime harnist demotion"
+        },
+        {
+          "name": "divide-and-conquer",
+          "claude_calls": 0,
+          "codex_calls": 0,
+          "agy_calls": 9,
+          "calls_total": 9,
+          "runtimes_used": [
+            "agy"
           ],
           "reason": "0 calls in Claude, but actively used in Codex/Antigravity — protected from single-runtime harnist demotion"
         },
@@ -22244,8 +22258,8 @@
     ],
     "telemetry_bridge": {
       "schema_version": "hso-telemetry-v3.0",
-      "source_hso_version": "hso-v3.0",
-      "generated_at": "2026-12-21T06:36:59+00:00",
+      "source_hso_version": "hso-v3.2",
+      "generated_at": "2026-12-21T06:55:37+00:00",
       "app_binary_drift_count": 2,
       "s4_used_artifacts_count": 87,
       "cross_runtime_protected_count": 23,
@@ -22258,11 +22272,11 @@
         "image-gen": 54,
         "skill-private-15": 42,
         "skill-private-11": 41,
-        "skill-private-13": 26,
+        "skill-private-13": 27,
         "revenue-fit": 26,
+        "hyper-goal": 25,
         "reference-research": 25,
         "skill-private-12": 24,
-        "hyper-goal": 22,
         "llm-assemble": 19,
         "critic_loop_research": 17,
         "skill-private-07": 14,
@@ -22270,10 +22284,10 @@
         "maestro": 13,
         "agent-foundry": 12,
         "ontologize": 12,
-        "divide-and-conquer": 11,
         "ontologize-mind": 11,
         "skill-private-16": 11,
         "reference-bench": 11,
+        "divide-and-conquer": 9,
         "cast-collider": 7,
         "foundry-doctor": 7,
         "year-in-review": 4,

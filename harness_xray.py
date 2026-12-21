@@ -28,7 +28,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any, TypedDict
 
-SCHEMA_VERSION = "hso-v3.0"
+SCHEMA_VERSION = "hso-v3.2"
 AGY_RULE_FILE_CAP_BYTES = 24_000
 AGY_RULES_BUDGET_TOKENS = 20_000
 

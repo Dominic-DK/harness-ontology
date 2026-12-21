@@ -30,8 +30,8 @@ class TestHarnessOntologyV2(unittest.TestCase):
         cls.html = ATLAS_HTML.read_text(encoding="utf-8")
 
     def test_ontology_v2_completeness(self) -> None:
-        self.assertIn(self.scan["schema_version"], ("hso-v2.0", "hso-v2.1", "hso-v3.0"))
-        self.assertEqual(self.scan["schema_version"], "hso-v3.0")
+        self.assertIn(self.scan["schema_version"], ("hso-v2.0", "hso-v2.1", "hso-v3.0", "hso-v3.2"))
+        self.assertEqual(self.scan["schema_version"], "hso-v3.2")
         ont = self.scan["ontology"]
         self.assertEqual([v["id"] for v in ont["vessels"]], ["V1", "V2", "V3", "V4", "V5"])
         self.assertEqual([c["id"] for c in ont["corpus_axes"]], ["C1", "C2", "C3", "C4", "C5", "C6", "C7"])

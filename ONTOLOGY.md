@@ -1,10 +1,10 @@
-# Harness Standard Ontology (HSO v2.0) — 공식 표준 명세서
+# Harness Standard Ontology (HSO v3.2) — 공식 표준 명세서
 
-- **표준 버전**: `hso-v2.1` (Stage 2 동적 앱-번들 해부 · 멀티런타임 `S1`-`S4` 실측 엔진)
+- **표준 버전**: `hso-v3.2` (Stage 3 교차 런타임 제어판 · 6대 물리 무결성 회로 · 5공간 × 7축 × 4태 × 7스폰 다축 플릿 관측소 · 0-토큰 상시 부패 경보)
 - **작성일**: 2026-12-21
-- **기계 가독 스키마**: `schema/hso-v2.schema.json`, `schema/hso-v2.context.jsonld` (`hso-v2.0` / `hso-v2.1` 호환)
+- **기계 가독 스키마**: `schema/hso-v2.schema.json`, `schema/hso-v2.context.jsonld` (`hso-v2.0` / `hso-v2.1` / `hso-v3.0` / `hso-v3.2` 호환)
 - **스위트 통합 매핑**: `SUITE_ALIGNMENT.md` (`harness-ontology` · `harness-map` · `harnist` · `harnel` · `foundry-doctor`)
-- **실측 엔진**: `harness_xray.py` (Python 3.9+ 표준 라이브러리 전용, Zero-Secret)
+- **실측·제어·관측 엔진**: `harness_xray.py`, `harness_control.py`, `harness_fleet.py`, `harness_guard.py` (Python 3.9+ 표준 라이브러리 전용, Zero-Secret)
 
 ---
 
@@ -174,3 +174,23 @@ flowchart TB
 
 1. **macOS 앱 번들 대 호스트 CLI 물리 해부 (`app_vs_cli`)**: `plistlib`로 `Claude.app`, `ChatGPT.app`, `Antigravity.app` 번들과 내부 리소스를 직접 판독해, Claude 앱의 3대 하위 그릇(`Chat` · `Cowork claude-code-vm` · `Desktop Code Tab`)과 ChatGPT 앱(`com.openai.codex`) 내부 번들 `codex-cli`·`cua_node`·`codex-browser-app`를 호스트 CLI 버전과 대조해 실제 **바이너리 드리프트(`binary_drift`)**를 판정한다.
 2. **3대 런타임 `S3`/`S4` 실측 원장 채굴 (`empirical_s3_s4` & `epistemic_funnel`)**: Claude `lens` JSONL 트레이스(첫 턴 토큰 중앙값/p90, 캐시 적중률, TTFT, 섹션별 `attachment` 문자 수) 및 프로젝트 세션 `tool_use` 호출, Codex `state_5.sqlite` 읽기 전용 스레드·샌드박스 정책·`thread_spawn_edges` 및 롤아웃 `model_context_window`(2% 스킬 예산), Antigravity `transcript.jsonl`의 Plan/Execute 스텝과 `SKILL.md`·`call_mcp_tool`·`invoke_subagent` 호출을 통합해 `S1 Declared -> S2 Applied -> S3 Exposed -> S4 Used` 전환 퍼널과 크로스런타임 Harnist 감량 판정(`common` / `narrow` / `unused_observed`)을 산출한다. 모든 아티팩트에는 `evidence_tier`(`empirical_observed` / `static_derived` / `heuristic_fallback`)를 정직하게 표기한다.
+
+---
+
+## 6. Stage 3 교차 런타임 제어판 및 6대 물리 무결성 회로 (`hso-v3.0` · `hso-v3.1`)
+
+단일 런타임 로그만으로 감량을 수행하면 다른 런타임에서 매일 쓰는 공유 스킬을 오판 삭제하는 아군 오폭이 발생한다. Stage 3 제어판(`harness_control.py`)은 Claude·Codex·Antigravity 3대 런타임의 `S4` 합집합을 보호(`cross_runtime_protected`)한 뒤 비파괴 감량 패치(`skillOverrides`, `skills.json exclude`)와 SHA-256 롤백 매니페스트, `V5` 역할별 서브에이전트 인자(`compile-roles`)를 생성한다.
+
+`hso-v3.1`에서 추가된 6대 물리 무결성 회로(`probe_personal_integrity`)는 (1) 훅·허브 실행 타겟(`hooks_and_hub`), (2) 플러그인·마켓플레이스 정합성(`plugins_and_marketplaces`), (3) 개인·회사 LLM Wiki 회로(`wiki_circuit`), (4) MCP 바이너리·스크립트 경로(`mcp_binaries`), (5) `harnist` 공유 레지스트리·레포 플릿(`harnist_fleet`), (6) `launchd` 스케줄·상시 데몬(`launchd_daemons`)의 물리적 실존과 실행 가능성을 매 스캔마다 결정론적으로 검증한다.
+
+---
+
+## 7. HSO v3.2 다축 플릿 관측 텐서 및 0-토큰 상시 부패 경보 (`harness_fleet.py` · `harness_guard.py`)
+
+단일 워크스페이스 시야를 넘어 전체 로컬 저장소 플릿과 멀티스테이지 운영 파이프라인의 건강·부패를 한눈에 추적하기 위해 `hso-v3.2`는 다음 5개 직교 관측 축을 도입한다.
+
+1. **5개 공간(`Space`) × 7대 축(`C1`-`C7`) 35셀 매트릭스**: 전역 홈(`S_GLOBAL`), 하네스 시스템 엔진(`S_SUITE`), 회사·엔터프라이즈(`S_ENTERPRISE`), 프로덕트·수익 서비스(`S_PRODUCT`), 리서치·미디어·실험실(`S_RESEARCH_LAB`)의 각 저장소와 6대 운영 파이프라인을 점검한다. 저장소 건강도는 구성된 축의 점수만으로 `0.65 * 평균 + 0.35 * 최저` 공식을 적용하며, 미구성 축은 `null`(`N/A 미구성`)로 분리해 빈 축이 평균 건강도를 부풀리지 않도록 차단한다. 전역 홈에도 로컬과 동일한 지시·권한·에이전트 부패 잣대를 적용한다.
+2. **전역(`~/`) 대 프로젝트 로컬(`R/`) 계층 분리 및 `O1` 로컬 섀도 부패 검출**: 모든 저장소에 대해 전역 상속 부담과 프로젝트 로컬 자체 선언·부패를 분리 측정하고, 로컬 `.claude/skills/`에 방치된 낡은 사본이 전역 정본(`~/.agents/skills/`)을 `O1` 덮어쓰기로 오염시키는 섀도 부패를 SHA-256 해시 대조로 적발한다.
+3. **3대 런타임 × 7종 스폰 토폴로지(`main_cli`, `fork_session`, `subagent_default`, `subagent_roled`, `teammate_worktree`, `headless_exec`, `bare_amputated`)**: Claude·Codex·AGY 각 런타임별로 단일 세션 기준 생존 토큰·절단율·부패 승계·모드 건강도를 산출한다. Claude 메인(`50,237` 토큰), 기본 서브에이전트(`33,937` 토큰, `-32.4%`), 비대화형 파이프(`26,036` 토큰, `-48.2%`)는 디스크 JSONL 첫 턴 `usage` 실측 중앙값(`empirical_median`)으로 산출하고 나머지는 모델 추정(`model_estimate`)으로 구분 표기한다.
+4. **4태(`S1`-`S4`) 다축 히트맵**: 전체·전역·로컬 스코프 전환을 지원하는 `4태 × C1-C7` 히트맵, `4태 × 5공간` 전환율, 저장소별 드릴다운을 제공하며 `S1 >= S2 >= S3 >= S4` 단조 불변식을 강제한다. 깨진 훅이나 비활성 훅, 교차 런타임 미실행 자산은 `S4`로 과대 계상하지 않는다.
+5. **0-토큰 상시 부패 경보(`harness_guard.py`)**: Claude Code·Antigravity `SessionStart` 훅에서는 O(1) 캐시(`~/.agents/.state/hso-guard-state.json`)만 15ms 이내에 읽어 정상 상태일 때 0바이트(0토큰)를 출력하고, 실제 회귀(물리 무결성 `FAIL`, `O1` 섀도 부패, 파이프라인 중단, 우선 수리 활성 저장소)가 생겼을 때만 `[HSO v3.2 상시 부패 경보]`를 띄운다. 새벽 04:30 위키 드림 배치(`dream.py`) 1단계와 TTL 초과 백그라운드 갱신이 캐시를 자동 최신화한다.

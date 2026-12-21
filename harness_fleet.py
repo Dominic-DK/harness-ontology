@@ -676,6 +676,10 @@ def _probe_pipelines(
     agy_sk = agy_sk_data if isinstance(agy_sk_data, dict) else {}
     ex_cnt = sum(len(e.get("exclude") or []) for e in (agy_sk.get("entries") or []) if isinstance(e, dict))
     p2_stages.append({"stage_id": "stage3_diet", "label_ko": "Stage 3 크로스런타임 감량", "axis": "C6", "status": "healthy" if ex_cnt > 0 and diet_bak.is_file() else "degraded", "detail": f"비파괴 exclude {ex_cnt}건 적용 · 롤백 매니페스트={'보유' if diet_bak.is_file() else '없음'}", "path_display": "~/.gemini/config/skills.json"})
+    guard_py = gh / "new-idea/Projects/harness-ontology/harness_guard.py"
+    guard_ok, guard_why = _valid_py_file(guard_py)
+    guard_st_f = home / ".agents/.state/hso-guard-state.json"
+    p2_stages.append({"stage_id": "continuous_rot_guard", "label_ko": "상시 부패 경보 훅·배치", "axis": "C7", "status": "healthy" if guard_ok and guard_st_f.is_file() else "degraded", "detail": "0-토큰 SessionStart·04:30 드림 경보 활성" if (guard_ok and guard_st_f.is_file()) else f"경보기 미초기화 ({guard_why})", "path_display": _disp(guard_py, home)})
     pipelines.append(finalize_pipe("P_HARNIST_DIET", "Harnist 모듈 합성 · Stage 3 감량 파이프라인", "Harnist Synthesis & Stage 3 Diet Pipeline", "S_SUITE", p2_stages))
 
     # 3. P_MULTIMODEL_FOUNDRY

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="Harness Standard Ontology (HSO v3.0) — 你对话的从来不是裸模型，而是看不见的 Harness" width="100%" />
+  <img src="assets/banner.svg" alt="Harness Standard Ontology (HSO v3.2) — 你对话的从来不是裸模型，而是看不见的 Harness" width="100%" />
 </p>
 
 <p align="center">
@@ -13,7 +13,7 @@
   <a href="schema/hso-v2.schema.json">JSON Schema</a>
 </p>
 
-# Harness Standard Ontology (HSO v3.0)
+# Harness Standard Ontology (HSO v3.2)
 
 **不是模型突然变笨了。你对话的从来不是裸模型，而是套在模型外面看不见的“Harness（执行束缚层）”。**
 
@@ -47,9 +47,20 @@ python3 harness_xray.py --workspace /path/to/your/workspace --nda-safe --json-ou
 python3 harness_control.py plan-diet --from-hso docs/live-scan.json
 python3 harness_control.py compile-roles --from-hso docs/live-scan.json
 
-# 运行全部 10 项离线契约测试
+# HSO v3.2 多轴仓库舰队观测台 (5空间 × 7轴 × 4态 × 7派生) 与 0-Token 常驻腐化守卫
+python3 harness_fleet.py --verify-cli
+python3 harness_guard.py refresh
+python3 harness_guard.py hook-context   # 健康时输出 0 字节，仅在检出腐化时告警
+
+# 运行全部 16 项离线契约测试
 python3 -m unittest discover -s tests -v
 ```
+
+---
+
+## HSO v3.2 多轴舰队观测台与 0-Token 常驻守卫
+
+`harness_fleet.py` 与图谱第 7 标签页将本机全部仓库（实测 88 个仓库 + 全局主目录）与 6 条运行流水线投影到 **5 空间 × 7 轴 (`C1`-`C7`) × 全局/本地层 × 3 运行时 7 种派生拓扑 × 4 态 (`S1`-`S4`)** 矩阵中。系统以磁盘真实首轮用量中位数度量 Claude 主会话 (`50,237` tok)、默认子智能体 (`33,937` tok, `-32.4%`) 与无头管道 (`26,036` tok, `-48.2%`)，检出 `O1` 本地影子腐化，并通过 `harness_guard.py` 接入 `SessionStart` 钩子与夜间批处理实现健康时零开销的持续告警。
 
 ---
 
@@ -57,7 +68,7 @@ python3 -m unittest discover -s tests -v
 
 | 阶段 | 仓库 | 闭环职责 | 代码级 HSO 集成 |
 | --- | --- | --- | --- |
-| **Stage 0** | **[harness-ontology](https://github.com/Dominic-DK/harness-ontology)** *(本仓库)* | 标准坐标系 (`V1`-`V5` · `C1`-`C7` · `S1`-`S4` · `P1`-`P4` · `O1`-`O7`)、App-vs-CLI 剖析、控制面与 7 视图离线图谱 | `harness_xray.py` · `harness_control.py` |
+| **Stage 0** | **[harness-ontology](https://github.com/Dominic-DK/harness-ontology)** *(本仓库)* | 标准坐标系 (`V1`-`V5` · `C1`-`C7` · `S1`-`S4` · `P1`-`P4` · `O1`-`O7`)、App-vs-CLI 剖析、6回路完整性、多轴舰队观测台、0-Token 守卫与 8 视图离线图谱 | `harness_xray.py` · `harness_control.py` · `harness_fleet.py` · `harness_guard.py` |
 | **Stage 1** | **[harness-map](https://github.com/Dominic-DK/harness-map)** | 目录 (`--cwd`) 与派生传播图谱、跨运行时漂移、6 维度成熟度评分 | `SPAWN_RULES` · `SCORECARD` |
 | **Stage 2** | **[harnist](https://github.com/Dominic-DK/harnist)** | 基于实测日志的模块瘦身、`harnist-stub` 与 4 厂商子配置编译器 | `harnist hso --scan` · `demote --hso` 保护 |
 | **Stage 3** | **[harnel](https://github.com/Dominic-DK/harnel)** | 企业多机 7 层智能体部署拓扑 | `L1`-`L7` -> `V1`-`V5`, `C5`-`C7` |

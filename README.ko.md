@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="Harness Standard Ontology (HSO v3.0) — 당신은 모델이 아니라 보이지 않는 하네스와 대화하고 있습니다" width="100%" />
+  <img src="assets/banner.svg" alt="Harness Standard Ontology (HSO v3.2) — 당신은 모델이 아니라 보이지 않는 하네스와 대화하고 있습니다" width="100%" />
 </p>
 
 <p align="center">
@@ -13,7 +13,7 @@
   <a href="schema/hso-v2.schema.json">JSON Schema</a>
 </p>
 
-# Harness Standard Ontology (HSO v3.0)
+# Harness Standard Ontology (HSO v3.2)
 
 **모델이 갑자기 멍청해진 게 아닙니다. 당신은 모델이 아니라 보이지 않는 '하네스(Harness)'와 대화하고 있습니다.**
 
@@ -21,7 +21,7 @@ Claude, ChatGPT/Codex, Cursor, Antigravity를 매일 쓰는 실무자라면 누�
 
 그런데 시중의 수많은 에이전트 오케스트레이션 오픈소스는 이 근본 원인을 외면한 채, 에이전트가 마크다운과 코드를 더 많이 쏟아내게 만드는 시끄러운 래퍼 루프만 한 겹 더 얹고 있습니다. 정작 **지금 이 턴에 모델 컨텍스트 창에 실제로 무엇이 몇 토큰 들어갔는지, 앱과 터미널 중 어떤 바이너리와 가상머신이 실행됐는지, 내가 깔아 둔 규칙·스킬·MCP 중 절반 이상이 예산에 잘리거나 썩고 있지는 않은지**는 아무도 측정하지 못했습니다.
 
-**`harness-ontology` (HSO v3.0)**는 추상적 유행어에 머물던 *"하네스"*를 측정 가능하고 제어 가능한 공학적 물리학으로 끌어내린 프로젝트입니다. **외부 패키지 설치 제로, LLM API 호출 제로, 단 2.3초의 로컬 스캔**으로 **Claude · Codex · Antigravity** 3대 런타임과 macOS 데스크톱 앱 번들을 동시에 해부하고, 선언(`S1`)부터 실사용(`S4`)까지 증명한 뒤, 교차 런타임 오판 방지 감량 패치와 `V5` 역할별 서브에이전트 인자까지 컴파일합니다.
+**`harness-ontology` (HSO v3.2)**는 추상적 유행어에 머물던 *"하네스"*를 측정 가능하고 제어 가능한 공학적 물리학으로 끌어내린 프로젝트입니다. **외부 패키지 설치 제로, LLM API 호출 제로, 약 2.5초의 로컬 스캔**으로 **Claude · Codex · Antigravity** 3대 런타임, macOS 데스크톱 앱 번들, 전체 로컬 저장소 플릿과 6대 운영 파이프라인을 동시에 해부하고, 선언(`S1`)부터 실사용(`S4`)까지 증명한 뒤, 교차 런타임 감량 패치·`V5` 역할 컴파일러·0-토큰 상시 부패 경보(`harness_guard.py`)까지 닫힌 제어 루프로 연결합니다.
 
 ---
 
@@ -74,9 +74,24 @@ open _workspace/local-atlas.html
 python3 harness_control.py plan-diet --from-hso _workspace/local-scan.json
 python3 harness_control.py compile-roles --from-hso _workspace/local-scan.json
 
-# 4. 오프라인 계약 테스트 10건 실행 (임시 홈 격리 적용 + SHA-256 롤백 검증 포함)
+# 4. HSO v3.2 다축 플릿 관측소(5공간 × 7축 × 4태 × 7스폰) 및 0-토큰 상시 부패 경보기
+python3 harness_fleet.py --verify-cli
+python3 harness_guard.py refresh
+python3 harness_guard.py hook-context   # 정상이면 0바이트 출력, 부패 감지 시에만 경보 출력
+
+# 5. 오프라인 계약 테스트 16건 실행 (임시 홈 격리 적용 + SHA-256 롤백 + 경보기 검증 포함)
 python3 -m unittest discover -s tests -v
 ```
+
+---
+
+## HSO v3.2 다축 플릿 관측소 & 0-토큰 상시 부패 경보
+
+`harness_fleet.py`와 아틀라스 7번 탭은 단일 워크스페이스 진단을 넘어 로컬 저장소 전체(실측 88개 저장소 + 전역 홈)와 6대 운영 파이프라인을 **5개 공간 × 7대 축(`C1`-`C7`) × 전역/로컬 계층 × 3런타임 7종 스폰 토폴로지 × 4태(`S1`-`S4`)** 텐서로 실측합니다.
+
+- **전역 vs 로컬 & `O1` 섀도 부패 감시**: 로컬 `.claude/skills/`의 낡은 복제본이 전역 정본(`~/.agents/skills/`)을 덮어쓰는 `O1` 섀도 부패를 SHA-256으로 검출하고, 미구성 축은 `N/A 미구성`으로 분리해 평균 건강도 부풀림을 차단합니다.
+- **실측 기반 7종 스폰 토폴로지**: Claude 메인(`50,237` 토큰), 기본 서브에이전트(`33,937` 토큰, `-32.4%`), 비대화형 파이프(`26,036` 토큰, `-48.2%`)는 디스크 트랜스크립트 첫 턴 `usage` 중앙값으로 산출하고 나머지는 모델 추정으로 구분 표기합니다.
+- **6대 물리 무결성 회로 & 0-토큰 상시 경보**: `harness_xray.py`의 6대 회로 점검(91/91 통과)과 `harness_guard.py`의 `SessionStart` 캐시 훅(정상 시 0바이트 출력, 15ms 미만) 및 새벽 04:30 위키 드림 배치 연동을 통해 새 `O1` 섀도 부패나 깨진 훅·MCP가 생기는 즉시 경보를 띄웁니다.
 
 ---
 
@@ -107,7 +122,7 @@ flowchart LR
 
 | 단계 | 저장소 | 닫힌 파이프라인 역할 | 코드 레벨 HSO 연동 |
 | --- | --- | --- | --- |
-| **Stage 0** | **[harness-ontology](https://github.com/Dominic-DK/harness-ontology)** *(현재 저장소)* | 공통 표준 어휘, App-vs-CLI 해부, `S1`-`S4` 실측 스캐너, 교차 런타임 패치·`V5` 역할 컴파일러, 7대 뷰 아틀라스 | `harness_xray.py` · `harness_control.py` |
+| **Stage 0** | **[harness-ontology](https://github.com/Dominic-DK/harness-ontology)** *(현재 저장소)* | 공통 표준 어휘, App-vs-CLI 해부, `S1`-`S4` 실측 스캐너, 6대 무결성 회로, 다축 플릿 관측소, 0-토큰 상시 경보기, 8대 뷰 아틀라스 | `harness_xray.py` · `harness_control.py` · `harness_fleet.py` · `harness_guard.py` |
 | **Stage 1** | **[harness-map](https://github.com/Dominic-DK/harness-map)** | 시작 폴더(`--cwd`)·스폰 전달 지도(`P1`-`P4`), 멀티런타임 드리프트, 6분야 성숙도 자가진단 | `SPAWN_RULES` · `SCORECARD` |
 | **Stage 2** | **[harnist](https://github.com/Dominic-DK/harnist)** | 실사용 기반 스킬 감량, `base`/`domain`/`project` 모듈, `harnist-stub`, 4벤더 자식 프로필 컴파일러 | `harnist hso --scan` · `demote --hso` 보호 가드 |
 | **Stage 3** | **[harnel](https://github.com/Dominic-DK/harnel)** | 사내 멀티머신 7계층 배치 구조 (사용자 접점, 게이트웨이, 관측, 감독 프로세스, 격리 호스트, 지식 위키) | `L1`-`L7` -> `V1`-`V5`, `C5`-`C7` |

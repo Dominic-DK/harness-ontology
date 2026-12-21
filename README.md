@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="Harness Standard Ontology (HSO v3.0) — You Are Not Talking to the Model. You Are Talking Through a Harness." width="100%" />
+  <img src="assets/banner.svg" alt="Harness Standard Ontology (HSO v3.2) — You Are Not Talking to the Model. You Are Talking Through a Harness." width="100%" />
 </p>
 
 <p align="center">
@@ -13,7 +13,7 @@
   <a href="schema/hso-v2.schema.json">JSON Schema</a>
 </p>
 
-# Harness Standard Ontology (HSO v3.0)
+# Harness Standard Ontology (HSO v3.2)
 
 **You are not talking to the model. You are talking through an invisible Harness.**
 
@@ -21,7 +21,7 @@ Every power user of Claude, ChatGPT/Codex, Cursor, or Antigravity has hit the ex
 
 Meanwhile, most open-source "agent orchestration" repos just pile another noisy wrapper loop on top so agents spew more output faster — without ever answering the foundational engineering question: **what actually entered the model's context window, which binary and sandbox executed it, and which half of your rules, skills, and MCP servers is silently rotting or truncating?**
 
-**`harness-ontology` (HSO v3.0)** pulls the overloaded buzzword *"Harness"* out of folklore into deterministic physics. With **zero external dependencies, zero LLM API calls, and a 2.3-second local scan**, it X-rays your real machine across **Claude, Codex, and Antigravity**, dissects Desktop App bundles vs Host CLIs, mines real session traces (`S1 Declared -> S4 Used`), and compiles reversible cross-runtime diet patches and `V5` subagent flags.
+**`harness-ontology` (HSO v3.2)** pulls the overloaded buzzword *"Harness"* out of folklore into deterministic physics. With **zero external dependencies, zero LLM API calls, and a 2.5-second local scan**, it X-rays your real machine across **Claude, Codex, and Antigravity**, dissects Desktop App bundles vs Host CLIs, audits every local repository and operational pipeline across a 5-Space × 7-Axis × 4-State × 7-Spawn tensor, compiles reversible cross-runtime diet patches and `V5` subagent flags, and runs a zero-token-tax `SessionStart` rot guard (`harness_guard.py`).
 
 ---
 
@@ -74,9 +74,24 @@ open _workspace/local-atlas.html
 python3 harness_control.py plan-diet --from-hso _workspace/local-scan.json
 python3 harness_control.py compile-roles --from-hso _workspace/local-scan.json
 
-# 4. Run all 10 offline contract tests (includes isolated temp-home apply + SHA-256 rollback)
+# 4. HSO v3.2 Multi-Axis Fleet Observatory & Zero-Token Continuous Rot Guard
+python3 harness_fleet.py --verify-cli
+python3 harness_guard.py refresh
+python3 harness_guard.py hook-context   # emits 0 bytes when healthy; alerts only on real rot
+
+# 5. Run all 16 offline contract tests (isolated apply/rollback, NDA-safe, fleet, and rot guard)
 python3 -m unittest discover -s tests -v
 ```
+
+---
+
+## HSO v3.2 Multi-Axis Fleet Observatory & Zero-Token Rot Guard
+
+Beyond single-workspace X-Rays, `harness_fleet.py` and Atlas Tab 7 audit every local repository (88 repos + global home on the reference machine) and 6 operational pipelines across **5 Spaces × 7 Axes (`C1`-`C7`) × Global vs Local Layers × 3-Runtime 7 Spawn Topologies × 4 Epistemic States (`S1`-`S4`)**.
+
+- **Global vs Local & `O1` Shadow-Rot Detection**: Detects stale local `.claude/skills/` copies shadowing canonical `~/.agents/skills/` via SHA-256 comparison, separates unconfigured axes as `N/A` so empty axes never inflate health scores, and applies the same directive/permission/agent standards to global home as local repos.
+- **Empirical Spawn Topology Matrix**: Measures real disk Turn-1 usage medians for Claude Main (`50,237` tok), Default Subagent (`33,937` tok, `-32.4%`), and Headless Pipe (`26,036` tok, `-48.2%`), explicitly tagging empirical medians vs model estimates across Claude, Codex, and Antigravity.
+- **6-Circuit Physical Integrity & Zero-Token Guard**: `harness_xray.py` audits 6 physical circuits (hooks/hub, plugins, wiki, MCP binaries, `harnist` fleet, `launchd` daemons), while `harness_guard.py` hooks into `SessionStart` (0 bytes when healthy, under 15ms cached read) and nightly `dream.py` runs to surface regressions immediately.
 
 ---
 
@@ -107,7 +122,7 @@ flowchart LR
 
 | Stage | Repository | Role in the Closed Loop | HSO Bridge |
 | --- | --- | --- | --- |
-| **Stage 0** | **[harness-ontology](https://github.com/Dominic-DK/harness-ontology)** *(this repo)* | Standard vocabulary, App-vs-CLI dissection, `S1`-`S4` live X-Ray, cross-runtime patch & `V5` role compiler, 7-view offline Atlas | `harness_xray.py` · `harness_control.py` |
+| **Stage 0** | **[harness-ontology](https://github.com/Dominic-DK/harness-ontology)** *(this repo)* | Standard vocabulary, App-vs-CLI dissection, `S1`-`S4` live X-Ray, 6-circuit integrity, multi-axis fleet observatory, zero-token rot guard, 8-view offline Atlas | `harness_xray.py` · `harness_control.py` · `harness_fleet.py` · `harness_guard.py` |
 | **Stage 1** | **[harness-map](https://github.com/Dominic-DK/harness-map)** | Directory (`--cwd`) & spawn propagation map (`P1`-`P4`), cross-runtime drift, 6-area scorecard | `SPAWN_RULES` · `SCORECARD` |
 | **Stage 2** | **[harnist](https://github.com/Dominic-DK/harnist)** | Usage-driven skill diet, `base`/`domain`/`project` modules, `harnist-stub`, 4-vendor child profile compiler | `harnist hso --scan` · `demote --hso` guard |
 | **Stage 3** | **[harnel](https://github.com/Dominic-DK/harnel)** | 7-layer enterprise multi-machine topology (entry, gateways, observability, supervisor, isolated host, knowledge wiki) | `L1`-`L7` -> `V1`-`V5`, `C5`-`C7` |
