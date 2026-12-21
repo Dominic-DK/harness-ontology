@@ -1,6 +1,6 @@
 {
   "schema_version": "hso-v3.0",
-  "generated_at": "2026-12-21T03:50:20+00:00",
+  "generated_at": "2026-12-21T03:53:24+00:00",
   "workspace": "~/workspace",
   "ontology": {
     "vessels": [
@@ -357,7 +357,7 @@
       "exists": true,
       "path_display": "~/suite/harness-ontology",
       "git_branch": "main",
-      "git_head": "0c59fa0",
+      "git_head": "516573f",
       "git_date": "2026-12-21",
       "role_ko": "5대 실행 그릇(V1-V5), 7대 코퍼스 축(C1-C7), 4단계 실재성(S1-S4), 7연산자(O1-O7) 공통 표준과 실시간 엑스레이 스캐너.",
       "owns": [
@@ -466,7 +466,7 @@
       "exists": true,
       "path_display": "~/suite/foundry-doctor",
       "git_branch": "main",
-      "git_head": "b4d2009",
+      "git_head": "74ee92b",
       "git_date": "2026-12-21",
       "role_ko": "배타적 소유 경로(C6)와 이종 모델 교차 비평(C7)으로 에이전트 팀을 주조하고 설계 80 + 성숙도 20 5축으로 상시 감리·수리.",
       "owns": [
@@ -802,7 +802,7 @@
             "isolation": "IDE GUI + shared ~/.gemini/config + brain artifact ledger",
             "observed": {
               "app_version": "2.5.0",
-              "shared_brain_conversations": 739,
+              "shared_brain_conversations": 747,
               "shared_rules_and_hooks": true
             }
           }
@@ -1092,11 +1092,11 @@
       "exposed_tools_median": 4
     },
     "agy": {
-      "transcripts_total": 731,
+      "transcripts_total": 739,
       "transcripts_sampled": 300,
-      "planner_steps": 17601,
-      "non_planner_steps": 30645,
-      "subagent_spawns_observed": 203,
+      "planner_steps": 17633,
+      "non_planner_steps": 30700,
+      "subagent_spawns_observed": 211,
       "workflow_runs_observed": 10,
       "swarm_steps_observed": 0
     },
@@ -2729,8 +2729,8 @@
     },
     "C5": {
       "count": 7,
-      "total_bytes": 105904437,
-      "potential_tokens": 31148365,
+      "total_bytes": 106388633,
+      "potential_tokens": 31290775,
       "inline_tokens": 0
     },
     "C6": {
@@ -2772,7 +2772,7 @@
       "runtime": "agy",
       "scope": "vendor",
       "kind": "vendor_core",
-      "name": "Antigravity Core + Plan/Execute (731 brains)",
+      "name": "Antigravity Core + Plan/Execute (739 brains)",
       "path_display": "(runtime-internal)",
       "bytes": 26000,
       "est_tokens": 7647,
@@ -2781,7 +2781,7 @@
       "epistemic_state": "S3",
       "evidence_tier": "heuristic_fallback",
       "meta": {
-        "transcripts_total": 731
+        "transcripts_total": 739
       }
     },
     {
@@ -7240,8 +7240,8 @@
       "kind": "sqlite_summaries",
       "name": "conversation_summaries.db",
       "path_display": "~/.gemini/antigravity-cli/conversation_summaries.db",
-      "bytes": 33996800,
-      "est_tokens": 9999059,
+      "bytes": 34480128,
+      "est_tokens": 10141214,
       "inline_tokens": 0,
       "loading_mode": "external_ledger",
       "epistemic_state": "S4",
@@ -7255,8 +7255,8 @@
       "kind": "history_jsonl",
       "name": "history.jsonl",
       "path_display": "~/.gemini/antigravity-cli/history.jsonl",
-      "bytes": 536088,
-      "est_tokens": 157673,
+      "bytes": 536956,
+      "est_tokens": 157928,
       "inline_tokens": 0,
       "loading_mode": "external_ledger",
       "epistemic_state": "S4",
@@ -8982,12 +8982,12 @@
       "amputated_count": 186,
       "kept_inline_tokens": 35973,
       "amputated_inline_tokens": 29142,
-      "amputated_potential_tokens": 31520953,
+      "amputated_potential_tokens": 31663363,
       "kept_axes": [
         "C1"
       ],
       "amputated_sample": [
-        "C1:Antigravity Core + Plan/Execute (731 brains)",
+        "C1:Antigravity Core + Plan/Execute (739 brains)",
         "C1:Codex CLI Core (2441 threads, 4 tools/turn)",
         "C2:CLAUDE.md",
         "C2:GEMINI.md",
@@ -9010,13 +9010,13 @@
       "amputated_count": 183,
       "kept_inline_tokens": 35973,
       "amputated_inline_tokens": 29142,
-      "amputated_potential_tokens": 31520776,
+      "amputated_potential_tokens": 31663186,
       "kept_axes": [
         "C1",
         "C6"
       ],
       "amputated_sample": [
-        "C1:Antigravity Core + Plan/Execute (731 brains)",
+        "C1:Antigravity Core + Plan/Execute (739 brains)",
         "C1:Codex CLI Core (2441 threads, 4 tools/turn)",
         "C2:CLAUDE.md",
         "C2:GEMINI.md",
@@ -9039,7 +9039,7 @@
       "amputated_count": 184,
       "kept_inline_tokens": 9461,
       "amputated_inline_tokens": 55654,
-      "amputated_potential_tokens": 31547465,
+      "amputated_potential_tokens": 31689875,
       "kept_axes": [
         "C1",
         "C2"
@@ -9068,7 +9068,7 @@
       "amputated_count": 179,
       "kept_inline_tokens": 50012,
       "amputated_inline_tokens": 15103,
-      "amputated_potential_tokens": 31506737,
+      "amputated_potential_tokens": 31649147,
       "kept_axes": [
         "C1",
         "C2",
@@ -9165,10 +9165,10 @@
     }
   ],
   "personal_integrity": {
-    "overall_status": "degraded",
-    "total_checks": 92,
+    "overall_status": "healthy",
+    "total_checks": 91,
     "passed": 91,
-    "warnings": 1,
+    "warnings": 0,
     "failures": 0,
     "circuits": [
       {
@@ -9219,28 +9219,20 @@
       {
         "id": "launchd_daemons",
         "label_ko": "launchd 스케줄·상시 데몬 건강도",
-        "status": "degraded",
-        "checked": 7,
+        "status": "healthy",
+        "checked": 6,
         "passed": 6,
-        "warnings": 1,
+        "warnings": 0,
         "failures": 0
       }
     ],
-    "issues": [
-      {
-        "circuit": "launchd_daemons",
-        "severity": "WARN",
-        "item": "com.scrum-master.daily",
-        "detail": "exit=1: [transitions] 중단: 관측시작 54건 (>5) — 캐시 유실/복원 실패 의심. | 진짜 신규 대량 유입이면 SM_ALLOW_MASS_BASELINE=1 로 재실행.",
-        "path_display": "~/Library/LaunchAgents/com.scrum-master.daily.plist"
-      }
-    ]
+    "issues": []
   },
   "diagnostics": [],
   "summary": {
     "total_artifacts": 187,
     "total_inline_tokens": 65115,
-    "total_potential_tokens": 31556926,
+    "total_potential_tokens": 31699336,
     "c2_rules_budget_pct": 33.8,
     "c3_progressive_savings_pct": 97.4,
     "shadow_conflict_count": 0,
@@ -9256,11 +9248,11 @@
     "diet_unused_count": 38,
     "suite_repos_detected": 6,
     "cli_installed_count": 3,
-    "integrity_status": "degraded",
+    "integrity_status": "healthy",
     "integrity_passed": 91,
-    "integrity_warnings": 1,
+    "integrity_warnings": 0,
     "integrity_failures": 0,
-    "scan_duration_ms": 2556,
+    "scan_duration_ms": 2614,
     "zero_secret_verified": true,
     "nda_safe": true,
     "cross_runtime_protected_count": 21,
@@ -10051,13 +10043,13 @@
     "telemetry_bridge": {
       "schema_version": "hso-telemetry-v3.0",
       "source_hso_version": "hso-v3.0",
-      "generated_at": "2026-12-21T03:50:20+00:00",
+      "generated_at": "2026-12-21T03:53:24+00:00",
       "app_binary_drift_count": 2,
       "s4_used_artifacts_count": 64,
       "cross_runtime_protected_count": 21,
       "safe_global_slim_count": 17,
       "codex_spawn_edges_total": 256,
-      "agy_subagent_spawns_observed": 203,
+      "agy_subagent_spawns_observed": 211,
       "skill_calls": {
         "skill-private-02": 125,
         "reference-research": 60,
