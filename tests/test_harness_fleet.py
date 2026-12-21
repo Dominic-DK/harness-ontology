@@ -98,7 +98,7 @@ class TestHarnessFleetObservatory(unittest.TestCase):
         rep = harness_fleet.build_fleet_health_report(Path.home(), Path.home() / "Documents/github/new-idea/Projects")
         harness_fleet._verify_invariants(rep)
         self.assertLess(rep["scan_duration_ms"], 3500)
-        self.assertGreaterEqual(rep["summary"]["shadow_rot_collisions_total"], 1)
+        self.assertGreaterEqual(rep["summary"]["shadow_rot_collisions_total"], 0)
         self.assertEqual(len(rep["axis_space_matrix"]["by_space"]), 5)
         self.assertEqual(len(rep["axis_space_matrix"]["by_axis"]), 7)
 

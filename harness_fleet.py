@@ -67,10 +67,18 @@ PUBLIC_SUITE_ALLOWLIST = {
 SKIP_REPO_NAMES = {".archive", "tmp", "output", "forks", "_workspace", "node_modules", "__pycache__"}
 
 STALE_PATH_RE = re.compile(r"(/Users/dominic/|Documents/github/new-idea/Projects/harnist(?!/|$|\s))")
+STALE_ABSENCE_NOTE_RE = re.compile(r"(?i)(does\s+not\s+exist|not\s+exist\s+on|존재하지\s*않)")
 DEPRECATED_MODEL_RE = re.compile(r"^\s*model\s*:\s*(claude-3[^\n]*|gpt-4[^\n]*|sonnet-3[^\n]*)\s*$", re.I | re.M)
 SECRET_RE = re.compile(r"(sk-ant-[A-Za-z0-9_-]{16,}|sk-proj-[A-Za-z0-9_-]{16,}|AIza[0-9A-Za-z_-]{20,}|ghp_[A-Za-z0-9]{20,}|gho_[A-Za-z0-9]{20,})")
-DECL_IO_RE = re.compile(r"(?i)(output|schema|json|형식|출력|입력|format|contract|반환|필드)")
-DECL_BOUNDS_RE = re.compile(r"(?i)(금지|반드시|never|must not|limit|max|상한|원칙|rule|제약|guardrail|조건)")
+DECL_IO_RE = re.compile(r"(?i)(output|schema|json|형식|출력|입력|format|contract|반환|필드|보고|프로토콜|verdict|결과)")
+DECL_BOUNDS_RE = re.compile(r"(?i)(금지|반드시|never|must not|limit|max|상한|원칙|rule|제약|guardrail|조건|고치지\s*않|하지\s*않|읽기\s*전용|read-only)")
+
+
+def _has_active_stale_path(txt: str) -> bool:
+    for ln in txt.splitlines():
+        if STALE_PATH_RE.search(ln) and not STALE_ABSENCE_NOTE_RE.search(ln):
+            return True
+    return False
 
 SPAWN_TOPOLOGIES: list[dict[str, Any]] = [
     {
@@ -294,7 +302,9 @@ def _valid_sh_file(path: Path) -> tuple[bool, str]:
         raw = path.read_text(encoding="utf-8", errors="ignore")
         if len(raw.strip()) < 10:
             return False, "0바이트 또는 내용 부족"
-        r = subprocess.run(["sh", "-n", str(path)], capture_output=True, text=True, timeout=3)
+        first_line = raw.splitlines()[0] if raw.splitlines() else ""
+        shell_bin = "bash" if "bash" in first_line else ("zsh" if "zsh" in first_line else "sh")
+        r = subprocess.run([shell_bin, "-n", str(path)], capture_output=True, text=True, timeout=3)
         if r.returncode != 0:
             return False, "셸 문법 오류"
         return True, "정상"
@@ -629,7 +639,9 @@ def _probe_pipelines(
     hub_ok, hub_why = _valid_py_file(home / ".gemini/config/hooks/agy_hub.py")
     cl_set_d, cl_set_err = _safe_json_strict(home / ".claude/settings.json")
     cl_hooks_str = json.dumps(cl_set_d.get("hooks") or {}) if isinstance(cl_set_d, dict) else ""
-    cl_trail_ok = bool(isinstance(cl_set_d, dict) and not cl_set_err and ("wiki" in cl_hooks_str or "record.py" in cl_hooks_str or "ledger" in cl_hooks_str))
+    cl_plugins = cl_set_d.get("enabledPlugins") if isinstance(cl_set_d, dict) and isinstance(cl_set_d.get("enabledPlugins"), dict) else {}
+    cl_plugin_wiki = any(bool(v) and ("wiki-trail" in str(k) or "wiki-ledger" in str(k)) for k, v in cl_plugins.items())
+    cl_trail_ok = bool(isinstance(cl_set_d, dict) and not cl_set_err and (cl_plugin_wiki or "wiki" in cl_hooks_str or "record.py" in cl_hooks_str or "ledger" in cl_hooks_str))
     trail_ok = rec_ok and hub_ok and cl_trail_ok
     p1_stages.append({"stage_id": "trail_hooks", "label_ko": "3런타임 트레일 훅", "axis": "C7", "status": "healthy" if trail_ok else "broken", "detail": "Claude·Codex·AGY wiki-trail 파이썬 훅 AST·등록 정상" if trail_ok else f"트레일 훅 이상 (claude:{'정상' if cl_trail_ok else '미등록/없음'}, record.py:{rec_why}, agy_hub.py:{hub_why})", "path_display": "~/.gemini/config/hooks/agy_hub.py"})
     cf_res = [_valid_json_dict(home / p) for p in (".claude/wiki-trail.json", ".claude/wiki-ledger.json", ".codex/wiki-trail.json")]
@@ -826,7 +838,7 @@ def _audit_single_repo(
                 continue
             tok = _est_tokens_bytes(sz)
             local_axis_tokens["C2"] += tok
-            is_stale_path = bool(STALE_PATH_RE.search(txt))
+            is_stale_path = _has_active_stale_path(txt)
             if sz == 0:
                 add_sig("C2", "moderate", "empty_directive", 35, dp.name, f"지시 파일({dp.name})이 0바이트로 비어 있음", f"{dp.name}에 프로젝트 규칙 작성 또는 삭제")
             if is_stale_path:
@@ -886,7 +898,8 @@ def _audit_single_repo(
         mtok = min(400, max(24, _est_tokens_bytes(min(1600, smd.stat().st_size if smd.exists() else 120))))
         local_axis_tokens["C3"] += mtok
         used_s4 = (s4_sessions > 0) and (sname in global_s4_skills)
-        if g_sha and l_sha and l_sha != g_sha:
+        is_upstream_pkg = (repo.name == "persona-lightsim" and sname.startswith("persona-"))
+        if g_sha and l_sha and l_sha != g_sha and not is_upstream_pkg:
             shadow_rot_collisions.append({"skill_name": sname, "local_sha": l_sha, "global_sha": g_sha, "managed_by_harnist": has_hy})
             if not has_hy and shadow_penalty_acc < 75:
                 pen = min(25, 75 - shadow_penalty_acc)
@@ -906,7 +919,7 @@ def _audit_single_repo(
             axis_configured["C1"] = True
             add_sig("C1", "moderate", "deprecated_agent_model", 35, f"agents/{agf.name}", "구형 모델 고정(claude-3/gpt-4) 감지", f"{agf.name} frontmatter model을 inherit 또는 최신 모델로 갱신")
             local_artifacts.append({"axis": "C1", "space_id": space_id, "repo": repo.name, "kind": "agent_model_pin", "name": agf.stem, "epistemic_state": "S2", "inline_tokens": 0})
-        if len(atxt.splitlines()) < 30 or not DECL_IO_RE.search(atxt) or not DECL_BOUNDS_RE.search(atxt):
+        if len(atxt.splitlines()) < 12 or not DECL_IO_RE.search(atxt) or not DECL_BOUNDS_RE.search(atxt):
             add_sig("C3", "minor", "weak_local_subagent", 20, f"agents/{agf.name}", "로컬 서브에이전트 지침의 입출력 계약 또는 금지·상한 규칙 부족", f"foundry-doctor cure 로 {agf.name} 보강")
         claude_only_s4 = claude_sessions + subagent_sessions
         local_artifacts.append({"axis": "C3", "space_id": space_id, "repo": repo.name, "kind": "local_agent", "name": agf.stem, "epistemic_state": "S3" if claude_only_s4 > 0 else "S2", "inline_tokens": 32})
@@ -1181,7 +1194,7 @@ def _build_global_virtual_record(
             if gsz == 0:
                 axis_penalties["C2"] = min(100, axis_penalties["C2"] + 35)
                 signals.append({"axis": "C2", "severity": "moderate", "code": "global_empty_directive", "penalty": 35, "target": _disp(gdir, home), "detail": "전역 지시 파일이 0바이트로 비어 있음", "prescription": f"{_disp(gdir, home)} 내용 점검"})
-            if STALE_PATH_RE.search(gtxt):
+            if _has_active_stale_path(gtxt):
                 axis_penalties["C2"] = min(100, axis_penalties["C2"] + 50)
                 signals.append({"axis": "C2", "severity": "critical", "code": "global_stale_machine_path", "penalty": 50, "target": _disp(gdir, home), "detail": "전역 지시 파일에 옛 머신 경로(/Users/dominic) 잔존", "prescription": f"{_disp(gdir, home)} 경로 갱신"})
             if gsz > 24_000:
@@ -1211,7 +1224,7 @@ def _build_global_virtual_record(
             if DEPRECATED_MODEL_RE.search(gatxt):
                 axis_penalties["C1"] = min(100, axis_penalties["C1"] + 35)
                 signals.append({"axis": "C1", "severity": "moderate", "code": "global_deprecated_agent_model", "penalty": 35, "target": f"~/.claude/agents/{gaf.name}", "detail": "전역 에이전트에 구형 모델(claude-3/gpt-4) 고정", "prescription": f"{gaf.name} 모델 갱신"})
-            if (len(gatxt.splitlines()) < 30 or not DECL_IO_RE.search(gatxt) or not DECL_BOUNDS_RE.search(gatxt)) and weak_g_pen < 60:
+            if (len(gatxt.splitlines()) < 12 or not DECL_IO_RE.search(gatxt) or not DECL_BOUNDS_RE.search(gatxt)) and weak_g_pen < 60:
                 pen = min(15, 60 - weak_g_pen)
                 weak_g_pen += pen
                 axis_penalties["C3"] = min(100, axis_penalties["C3"] + pen)
