@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="Harness Standard Ontology (HSO v2.0) — Dominic Harness Suite 統合ハブ" width="100%" />
+  <img src="assets/banner.svg" alt="Harness Standard Ontology (HSO v3.0) — あなたはモデルではなく見えないハーネスと対話している" width="100%" />
 </p>
 
 <p align="center">
@@ -7,47 +7,61 @@
 </p>
 
 <p align="center">
-  <a href="https://dominic-dk.github.io/harness-ontology/">ライブ・インタラクティブ・アトラス (GitHub Pages)</a> ·
-  <a href="ONTOLOGY.md">HSO v2.0 仕様書</a> ·
-  <a href="SUITE_ALIGNMENT.md">スイート統合 &amp; ロゼッタストーン</a> ·
+  <a href="https://dominic-dk.github.io/harness-ontology/"><strong>ライブ・インタラクティブ・アトラス (GitHub Pages)</strong></a> ·
+  <a href="ONTOLOGY.md">HSO 仕様書</a> ·
+  <a href="SUITE_ALIGNMENT.md">5プロジェクト・ロゼッタストーン</a> ·
   <a href="schema/hso-v2.schema.json">JSON Schema</a>
 </p>
 
-# Harness Standard Ontology (HSO v2.1)
+# Harness Standard Ontology (HSO v3.0)
 
-**Harness Standard Ontology (HSO v2.1)** は、曖昧で捉えにくかった **「AIエージェント・ハーネス (Harness)」** という概念を抽象論から引き下ろし、決定論的な直交オントロジーと Stage 2 動的実測 X-Ray スキャナー（macOS アプリバンドル対ホスト CLI バイナリドリフト解剖・Claude `lens` / Codex `state_5.sqlite` / Antigravity ログによる `S1`-`S4` 実測）として標準化したプロジェクトです。
+**モデルが急に劣化したのではありません。あなたはモデルではなく、見えない「ハーネス (Harness)」と対話しています。**
 
-同じモデルであっても、コンシューマー向けデスクトップアプリ（ChatGPT / Claude Desktop）、エージェンティック IDE（Antigravity / Cursor）、ファーストパーティ主権型 CLI（`claude`、`agy`、`codex`）、マルチプレクサ・監督基板（`herdr`、`tmux`、Harnel L5）、派生サブエージェントのどれで実行されるかによって、影響を与えるコーパスと制御境界は大きく変わります。HSO v2.0 はこれらを単一の座標系に固定します。
+Claude、ChatGPT/Codex、Cursor、Antigravity を使い込む開発者なら誰でも同じ壁にぶつかります。**まったく同じモデル**なのに、ターミナル CLI では優秀なシニアエンジニアのように振る舞い、デスクトップアプリではプロジェクト規則を無視し、サブエージェントとして起動した途端に別人のように劣化するのです。
 
-- **5大実行ベッセル (`V1`-`V5`)**: コンシューマー GUI アプリ、エージェンティック IDE、ファーストパーティ主権型 CLI、マルチプレクサ・監督基板、派生・隔離サブエージェント。
-- **7大固定コーパス・制御軸 (`C1`-`C7`)**: ベンダー基幹コーパス、階層型指示コーパス、段階的公開スキル、ツール・外部知覚サーフェス、記憶・状態・アーティファクト台帳、実行境界・権限エンベロープ、ライフサイクルフック・マルチモデルループ制御。
-- **4段階実在状態 (`S1`-`S4`)**: `Declared`（宣言） -> `Applied`（適用） -> `Exposed`（露出） -> `Used`（実使用）。
-- **4大スポーン伝播規則 (`P1`-`P4`)**: `Carry`、`Reload`、`Cond`、`Cut`（`harness-map` の `SPAWN_RULES` と 1:1 対応）。
-- **7大結合・変異演算子 (`O1`-`O7`)**: 上書き、階層連結、拒否優先マージ、フック全実行、予算降格・遅延ロード、プレフィックス固定、環境洗浄・スポーン切断。
+世の中の多くのエージェント・オーケストレーション OSS は「とにかく出力を増やすラッパー」を上に重ねるだけで、**実際にモデルのコンテキスト窓へ何が何トークン入り、どのバイナリや仮想マシンが動き、設定の半分以上が静かに切り捨てられていないか**を計測しません。**`harness-ontology` (HSO v3.0)** は依存関係ゼロ・API 課金ゼロ・2.3 秒のローカル実測でそのブラックボックスをこじ開け、Claude・Codex・Antigravity を横断制御する物理エンジンです。
 
-## Dominic Harness Suite — 5段階統合パイプライン
+---
 
-| ステージ | リポジトリ | パイプライン内の役割 | 担当 HSO 座標 |
+## 実機 Mac 1台の 2.3 秒 X-Ray で判明した 4 つの現実
+
+| モデル劣化と誤解されがちな症状 | HSO v3.0 が特定した物理原因 | 実機での実測証拠 | HSO v3.0 による解決 |
 | --- | --- | --- | --- |
-| **Stage 0** | **[harness-ontology](https://github.com/Dominic-DK/harness-ontology)** *(本リポジトリ)* | 標準語彙、JSON Schema/JSON-LD、ローカル X-Ray スキャナー、オフライン・アトラス | `V1`-`V5`, `C1`-`C7`, `S1`-`S3`, `O1`-`O7` |
-| **Stage 1** | **[harness-map](https://github.com/Dominic-DK/harness-map)** | 起動フォルダ (`--cwd`)・スポーン伝播マップ、マルチランタイムドリフト診断、6分野スコアカード | `V3`, `V5`, `S1`-`S3`, `P1`-`P4`, `O1`-`O4` |
-| **Stage 2** | **[harnist](https://github.com/Dominic-DK/harnist)** | 実使用ログに基づくスキル軽量化、`base`/`domain`/`project` モジュール、`harnist-stub`・`roles:` 最適化 | `V3`, `V5`, `C2`-`C4`, `S3`-`S4`, `O5`, `O7` |
-| **Stage 3** | **[harnel](https://github.com/Dominic-DK/harnel)** | 社内マルチマシン 7層アーキテクチャ（入口、ゲートウェイ、観測、監督プロセス、隔離ホスト、知識 Wiki） | `V1`-`V5`, `C5`-`C7`, `S4` |
-| **Stage 4** | **[foundry-doctor](https://github.com/Dominic-DK/foundry-doctor)** | マルチモデルチーム生成（`--owned-path` + 異種モデル相互批評）および決定論 5軸 (設計 80 + 成熟度 20) 監査・修復 | `V3`-`V5`, `C6`-`C7`, `S1`-`S4`, `O7` |
+| *「サブエージェントが変なスキルを選ぶ」* | **初回ターン税**が 200k モデルの 8,000 文字スキル予算を超過し、説明が静かに切断される。 | 初回ターン中央値 **48,947 tok** (`p90: 53,959`) · `skill_listing` **16,581 文字** · `instructions` **10,492 文字** | `lens` 実測解剖と `V5` 役割コンパイラでインライン負荷を 80% 以上削減 |
+| *「同じアカウントなのにアプリと CLI で挙動が違う」* | **密かに分裂した内蔵バイナリと VM。** アプリバンドルが端末 CLI と別バージョンを内包している。 | `Claude.app` は 3 層 (Chat / `claude-code-vm` / 内蔵 Code タブ `2.1.353`) でホスト `2.1.348` とドリフト; `ChatGPT.app` (`com.openai.codex`) は内蔵 `codex-cli 0.171.0-alpha.13.2` でホスト `0.172.0` とドリフト | `plistlib` とバンドル解剖でバイナリドリフトと `V1`/`V2`/`V3` 境界を可視化 |
+| *「スキルや MCP を大量に入れたのに効かない」* | **宣言 (`S1`) != 実使用 (`S4`)。** 半数以上が予算降格や壊れたスタブのままエラーなしで休眠。 | **宣言 132 -> 露出 82 -> 実使用 58 (43.9%)** · 壊れた `harnist-stub` **8 件**を検出 | `S1 -> S2 -> S3 -> S4` ファネルと SHA-256 ドリフト・破損スタブ自動検知 |
+| *「未使用スキルを掃除したら別ツールが壊れた」* | **単一ランタイム掃除の誤爆。** Claude ログの 0 回だけで消すと Codex/AGY で毎日使う資産を破壊する。 | Claude 0 回だが Codex/AGY で実稼働中の **21 スキルを救出** · Codex 256 / AGY 186 スポンを復元 | **Stage 3 統合制御盤 (`harness_control.py` + `harnist hso` + `foundry-doctor --hso`)** で 3 ランタイム和集合保護と SHA-256 ロールバックを提供 |
 
-## クイックスタート
+---
+
+## 30 秒で自分のマシンを X-Ray 診断
 
 ```bash
-# 公開向け NDA-safe スキャン（非公開スキル・ローカル MCP・ローカルパスを自動匿名化）
-python3 harness_xray.py \
-  --workspace /path/to/your/workspace \
-  --nda-safe \
-  --json-out docs/live-scan.json \
-  --inject-html docs/index.html
+git clone https://github.com/Dominic-DK/harness-ontology.git
+cd harness-ontology
 
-# 契約ユニットテスト実行
+# 公開共有向け NDA-safe スキャン (Python 3.9+ 標準ライブラリのみ)
+python3 harness_xray.py --workspace /path/to/your/workspace --nda-safe --json-out docs/live-scan.json --inject-html docs/index.html
+
+# Stage 3 クロスランタイム制御プラン (既定は dry-run、実環境を変更しない)
+python3 harness_control.py plan-diet --from-hso docs/live-scan.json
+python3 harness_control.py compile-roles --from-hso docs/live-scan.json
+
+# 契約ユニットテスト 10 件実行
 python3 -m unittest discover -s tests -v
 ```
+
+---
+
+## Dominic Harness Suite — Stage 3 閉ループ統合
+
+| ステージ | リポジトリ | 役割 | HSO 連携 |
+| --- | --- | --- | --- |
+| **Stage 0** | **[harness-ontology](https://github.com/Dominic-DK/harness-ontology)** *(本リポジトリ)* | 標準座標 (`V1`-`V5` · `C1`-`C7` · `S1`-`S4` · `P1`-`P4` · `O1`-`O7`), App-vs-CLI 解剖, 制御盤, 7ビュー・アトラス | `harness_xray.py` · `harness_control.py` |
+| **Stage 1** | **[harness-map](https://github.com/Dominic-DK/harness-map)** | `--cwd`・スポーン伝播マップ、マルチランタイムドリフト、6分野スコアカード | `SPAWN_RULES` · `SCORECARD` |
+| **Stage 2** | **[harnist](https://github.com/Dominic-DK/harnist)** | 実使用ログに基づくモジュール軽量化、`harnist-stub`、4ベンダー子プロフィール | `harnist hso --scan` · `demote --hso` 保護 |
+| **Stage 3** | **[harnel](https://github.com/Dominic-DK/harnel)** | 社内マルチマシン 7 層エージェント配置アーキテクチャ | `L1`-`L7` -> `V1`-`V5`, `C5`-`C7` |
+| **Stage 4** | **[foundry-doctor](https://github.com/Dominic-DK/foundry-doctor)** | マルチモデルチーム生成 (`--owned-path` + 異種批評) ・ 5 軸 (設計 80 + 成熟度 20) 監査 | `foundry-doctor audit --hso` + Codex/AGY 採掘 |
 
 ## ライセンス
 
