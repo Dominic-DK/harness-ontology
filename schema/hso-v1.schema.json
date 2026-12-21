@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hso.dev/schema/hso-v1.schema.json",
+  "title": "Harness Standard Ontology (HSO) v1.0 Live Scan & Fingerprint",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "generated_at",
+    "workspace",
+    "ontology",
+    "runtimes",
+    "corpus_axes",
+    "artifacts",
+    "shadow_conflicts",
+    "vessel_profiles",
+    "spawn_simulations",
+    "cli_comparison",
+    "summary"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "hso-v1.0" },
+    "generated_at": { "type": "string" },
+    "workspace": { "type": "string" },
+    "ontology": {
+      "type": "object",
+      "required": ["vessels", "corpus_axes", "operators", "lifecycle_phases"],
+      "properties": {
+        "vessels": {
+          "type": "array",
+          "minItems": 5,
+          "items": {
+            "type": "object",
+            "required": ["id", "name_en", "name_ko", "summary_ko", "examples"],
+            "properties": {
+              "id": { "type": "string", "pattern": "^V[1-5]$" },
+              "name_en": { "type": "string" },
+              "name_ko": { "type": "string" },
+              "summary_ko": { "type": "string" },
+              "examples": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        },
+        "corpus_axes": {
+          "type": "array",
+          "minItems": 7,
+          "items": {
+            "type": "object",
+            "required": ["id", "name_en", "name_ko", "layer_kind", "summary_ko", "operators"],
+            "properties": {
+              "id": { "type": "string", "pattern": "^C[1-7]$" },
+              "name_en": { "type": "string" },
+              "name_ko": { "type": "string" },
+              "layer_kind": { "type": "string", "enum": ["text_corpus", "schema_corpus", "state_corpus", "control_envelope"] },
+              "summary_ko": { "type": "string" },
+              "operators": { "type": "array", "items": { "type": "string", "pattern": "^O[1-6]$" } }
+            }
+          }
+        },
+        "operators": {
+          "type": "array",
+          "minItems": 6,
+          "items": {
+            "type": "object",
+            "required": ["id", "name_en", "name_ko", "summary_ko"],
+            "properties": {
+              "id": { "type": "string", "pattern": "^O[1-6]$" },
+              "name_en": { "type": "string" },
+              "name_ko": { "type": "string" },
+              "summary_ko": { "type": "string" }
+            }
+          }
+        },
+        "lifecycle_phases": {
+          "type": "array",
+          "minItems": 8,
+          "items": {
+            "type": "object",
+            "required": ["id", "name_en", "name_ko", "axes"],
+            "properties": {
+              "id": { "type": "string", "pattern": "^T[0-7]$" },
+              "name_en": { "type": "string" },
+              "name_ko": { "type": "string" },
+              "axes": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        }
+      }
+    },
+    "runtimes": { "type": "object" },
+    "corpus_axes": { "type": "object" },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "axis", "runtime", "scope", "kind", "name", "path_display", "bytes", "est_tokens", "loading_mode"],
+        "properties": {
+          "id": { "type": "string" },
+          "axis": { "type": "string", "pattern": "^C[1-7]$" },
+          "runtime": { "type": "string" },
+          "scope": { "type": "string" },
+          "kind": { "type": "string" },
+          "name": { "type": "string" },
+          "path_display": { "type": "string" },
+          "bytes": { "type": "integer", "minimum": 0 },
+          "est_tokens": { "type": "integer", "minimum": 0 },
+          "inline_tokens": { "type": "integer", "minimum": 0 },
+          "loading_mode": { "type": "string", "enum": ["always_on", "progressive", "lazy_schema", "external_ledger", "runtime_gate", "event_hook"] }
+        }
+      }
+    },
+    "shadow_conflicts": { "type": "array" },
+    "vessel_profiles": { "type": "array", "minItems": 8 },
+    "spawn_simulations": { "type": "array", "minItems": 5 },
+    "cli_comparison": { "type": "array", "minItems": 3 },
+    "summary": { "type": "object" }
+  }
+}

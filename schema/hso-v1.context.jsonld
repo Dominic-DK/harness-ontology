@@ -1,0 +1,26 @@
+{
+  "@context": {
+    "hso": "https://hso.dev/ns/v1#",
+    "schema": "https://schema.org/",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "ExecutionVessel": "hso:ExecutionVessel",
+    "CorpusAxis": "hso:CorpusAxis",
+    "InfluenceOperator": "hso:InfluenceOperator",
+    "LifecyclePhase": "hso:LifecyclePhase",
+    "CorpusArtifact": "hso:CorpusArtifact",
+    "ShadowConflict": "hso:ShadowConflict",
+    "SpawnAmputationDiff": "hso:SpawnAmputationDiff",
+    "vesselId": "hso:vesselId",
+    "axisId": "hso:axisId",
+    "operatorId": "hso:operatorId",
+    "phaseId": "hso:phaseId",
+    "loadingMode": "hso:loadingMode",
+    "estimatedTokens": { "@id": "hso:estimatedTokens", "@type": "xsd:integer" },
+    "inlineTokens": { "@id": "hso:inlineTokens", "@type": "xsd:integer" },
+    "governs": { "@id": "hso:governs", "@type": "@id" },
+    "shadows": { "@id": "hso:shadows", "@type": "@id" },
+    "amputates": { "@id": "hso:amputates", "@type": "@id" },
+    "intercepts": { "@id": "hso:intercepts", "@type": "@id" },
+    "inheritsFrom": { "@id": "hso:inheritsFrom", "@type": "@id" }
+  }
+}
