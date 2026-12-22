@@ -1,6 +1,6 @@
 {
   "schema_version": "hso-v3.2",
-  "generated_at": "2026-12-22T05:50:12+00:00",
+  "generated_at": "2026-12-22T05:59:23+00:00",
   "workspace": "~/workspace",
   "ontology": {
     "vessels": [
@@ -357,8 +357,8 @@
       "exists": true,
       "path_display": "~/suite/harness-ontology",
       "git_branch": "main",
-      "git_head": "46e2f6f",
-      "git_date": "2026-12-21",
+      "git_head": "8d37b91",
+      "git_date": "2026-12-22",
       "role_ko": "5대 실행 그릇(V1-V5), 7대 코퍼스 축(C1-C7), 4단계 실재성(S1-S4), 7연산자(O1-O7) 공통 표준과 실시간 엑스레이 스캐너.",
       "owns": [
         "V1-V5",
@@ -802,7 +802,7 @@
             "isolation": "IDE GUI + shared ~/.gemini/config + brain artifact ledger",
             "observed": {
               "app_version": "2.5.0",
-              "shared_brain_conversations": 958,
+              "shared_brain_conversations": 962,
               "shared_rules_and_hooks": true
             }
           }
@@ -856,7 +856,7 @@
       "first_turn_tokens_p90": 54016,
       "cache_hit_pct_median": 68.8,
       "ttft_ms_median": 1039,
-      "sampled_cost_usd": 11864.45,
+      "sampled_cost_usd": 12120.3,
       "attachment_chars_median": {
         "agent_listing_delta": 6790,
         "auto_mode": 493,
@@ -886,11 +886,11 @@
       "top_tools": [
         {
           "name": "Bash",
-          "calls": 9279
+          "calls": 9281
         },
         {
           "name": "Read",
-          "calls": 1286
+          "calls": 1288
         },
         {
           "name": "Write",
@@ -1098,11 +1098,11 @@
       "exposed_tools_median": 4
     },
     "agy": {
-      "transcripts_total": 949,
+      "transcripts_total": 953,
       "transcripts_sampled": 150,
-      "planner_steps": 4253,
-      "non_planner_steps": 8173,
-      "subagent_spawns_observed": 527,
+      "planner_steps": 4288,
+      "non_planner_steps": 8250,
+      "subagent_spawns_observed": 531,
       "workflow_runs_observed": 6,
       "swarm_steps_observed": 0
     },
@@ -1175,10 +1175,10 @@
       },
       {
         "name": "skill-private-14",
-        "calls_total": 86,
+        "calls_total": 98,
         "by_runtime": {
           "codex": 8,
-          "agy": 78
+          "agy": 90
         },
         "runtimes_used": [
           "agy",
@@ -1610,7 +1610,7 @@
           "agy",
           "codex"
         ],
-        "calls_total": 86,
+        "calls_total": 98,
         "projects_or_brains": 13,
         "inline_tokens": 253,
         "has_harnist_stub": true,
@@ -2396,8 +2396,8 @@
     },
     "C5": {
       "count": 7,
-      "total_bytes": 108420785,
-      "potential_tokens": 31888467,
+      "total_bytes": 108655431,
+      "potential_tokens": 31957481,
       "inline_tokens": 0
     },
     "C6": {
@@ -2439,7 +2439,7 @@
       "runtime": "agy",
       "scope": "vendor",
       "kind": "vendor_core",
-      "name": "Antigravity Core + Plan/Execute (949 brains)",
+      "name": "Antigravity Core + Plan/Execute (953 brains)",
       "path_display": "(runtime-internal)",
       "bytes": 26000,
       "est_tokens": 7647,
@@ -2448,7 +2448,7 @@
       "epistemic_state": "S4",
       "evidence_tier": "heuristic_fallback",
       "meta": {
-        "transcripts_total": 949
+        "transcripts_total": 953
       }
     },
     {
@@ -3410,10 +3410,10 @@
         "is_stub": false,
         "stub_valid": null,
         "s4_usage": {
-          "calls_total": 86,
+          "calls_total": 98,
           "by_runtime": {
             "codex": 8,
-            "agy": 78
+            "agy": 90
           },
           "runtimes_used": [
             "agy",
@@ -4892,10 +4892,10 @@
         "is_stub": true,
         "stub_valid": true,
         "s4_usage": {
-          "calls_total": 86,
+          "calls_total": 98,
           "by_runtime": {
             "codex": 8,
-            "agy": 78
+            "agy": 90
           },
           "runtimes_used": [
             "agy",
@@ -6953,8 +6953,8 @@
       "kind": "sqlite_summaries",
       "name": "conversation_summaries.db",
       "path_display": "~/.gemini/antigravity-cli/conversation_summaries.db",
-      "bytes": 36478976,
-      "est_tokens": 10729111,
+      "bytes": 36712448,
+      "est_tokens": 10797779,
       "inline_tokens": 0,
       "loading_mode": "external_ledger",
       "epistemic_state": "S4",
@@ -6968,8 +6968,8 @@
       "kind": "history_jsonl",
       "name": "history.jsonl",
       "path_display": "~/.gemini/antigravity-cli/history.jsonl",
-      "bytes": 562949,
-      "est_tokens": 165573,
+      "bytes": 564123,
+      "est_tokens": 165919,
       "inline_tokens": 0,
       "loading_mode": "external_ledger",
       "epistemic_state": "S4",
@@ -8695,12 +8695,12 @@
       "amputated_count": 186,
       "kept_inline_tokens": 24768,
       "amputated_inline_tokens": 29542,
-      "amputated_potential_tokens": 32262944,
+      "amputated_potential_tokens": 32331958,
       "kept_axes": [
         "C1"
       ],
       "amputated_sample": [
-        "C1:Antigravity Core + Plan/Execute (949 brains)",
+        "C1:Antigravity Core + Plan/Execute (953 brains)",
         "C1:Codex CLI Core (2441 threads, 4 tools/turn)",
         "C2:CLAUDE.md",
         "C2:GEMINI.md",
@@ -8723,13 +8723,13 @@
       "amputated_count": 183,
       "kept_inline_tokens": 24768,
       "amputated_inline_tokens": 29542,
-      "amputated_potential_tokens": 32262767,
+      "amputated_potential_tokens": 32331781,
       "kept_axes": [
         "C1",
         "C6"
       ],
       "amputated_sample": [
-        "C1:Antigravity Core + Plan/Execute (949 brains)",
+        "C1:Antigravity Core + Plan/Execute (953 brains)",
         "C1:Codex CLI Core (2441 threads, 4 tools/turn)",
         "C2:CLAUDE.md",
         "C2:GEMINI.md",
@@ -8752,7 +8752,7 @@
       "amputated_count": 184,
       "kept_inline_tokens": 9854,
       "amputated_inline_tokens": 44456,
-      "amputated_potential_tokens": 32277858,
+      "amputated_potential_tokens": 32346872,
       "kept_axes": [
         "C1",
         "C2"
@@ -8781,7 +8781,7 @@
       "amputated_count": 179,
       "kept_inline_tokens": 38807,
       "amputated_inline_tokens": 15503,
-      "amputated_potential_tokens": 32248728,
+      "amputated_potential_tokens": 32317742,
       "kept_axes": [
         "C1",
         "C2",
@@ -8942,8 +8942,8 @@
     "issues": []
   },
   "fleet_health": {
-    "generated_at": "2026-12-22T05:50:12+00:00",
-    "scan_duration_ms": 275,
+    "generated_at": "2026-12-22T05:59:23+00:00",
+    "scan_duration_ms": 216,
     "spaces": [
       {
         "id": "S_GLOBAL",
@@ -8984,10 +8984,10 @@
       "rotten_repos_total": 0,
       "priority_active_rot_repos": 2,
       "unmanaged_claude_repos": 6,
-      "shadow_rot_collisions_total": 3,
+      "shadow_rot_collisions_total": 0,
       "pipelines_total": 6,
-      "pipelines_healthy": 4,
-      "pipelines_degraded": 2,
+      "pipelines_healthy": 5,
+      "pipelines_degraded": 1,
       "pipelines_broken": 0,
       "worst_space": "S_PRODUCT",
       "worst_axis": "C1"
@@ -9054,7 +9054,7 @@
         "repos_with_harnist_yaml": 17,
         "repos_with_role_slimming": 2,
         "unmanaged_claude_repos": 6,
-        "shadow_rot_collisions_total": 3,
+        "shadow_rot_collisions_total": 0,
         "total_local_inline_tokens": 88867,
         "avg_local_inline_tokens": 966
       }
@@ -9149,13 +9149,12 @@
         {
           "space_id": "S_SUITE",
           "axis_id": "C3",
-          "health_score": 76.7,
-          "decay_score": 23.3,
+          "health_score": 91.7,
+          "decay_score": 8.3,
           "entity_count": 3,
-          "decayed_count": 2,
+          "decayed_count": 1,
           "top_issues": [
-            "unmanaged_local_claude (repo-suite-06)",
-            "P_HARNIST_DIET:harnist_fleet"
+            "unmanaged_local_claude (repo-suite-06)"
           ]
         },
         {
@@ -9444,8 +9443,8 @@
           "label_en": "Harness System Suite",
           "repo_count": 12,
           "pipeline_count": 2,
-          "health_score": 93.4,
-          "decay_score": 6.6,
+          "health_score": 95.9,
+          "decay_score": 4.1,
           "rotten_repos": 0,
           "aging_repos": 7,
           "worst_axis": "C3"
@@ -9504,9 +9503,9 @@
         },
         {
           "axis_id": "C3",
-          "health_score": 92.5,
-          "decay_score": 7.5,
-          "decayed_entities": 7,
+          "health_score": 95.5,
+          "decay_score": 4.5,
+          "decayed_entities": 6,
           "worst_space": "S_SUITE"
         },
         {
@@ -10434,7 +10433,7 @@
       },
       "repos_with_role_slimming": 2,
       "repos_with_local_harness": 51,
-      "repos_with_shadow_rot": 3,
+      "repos_with_shadow_rot": 0,
       "observed_spawns_summary": {
         "claude_main": 149,
         "claude_subagent": 353,
@@ -10442,7 +10441,7 @@
         "med_claude_main": 50299,
         "med_claude_subagent": 32704,
         "med_claude_exec": 26036,
-        "agy_main": 958,
+        "agy_main": 962,
         "agy_subagent": 4,
         "codex_main": 813,
         "codex_exec": 1372,
@@ -10460,8 +10459,8 @@
           "observed_spawns": 149,
           "token_basis": "empirical_median",
           "empirical_first_turn_tokens": 50299,
-          "health_score": 77.9,
-          "decay_score": 22.1,
+          "health_score": 85.0,
+          "decay_score": 15.0,
           "global_tokens": 33582,
           "local_tokens": 1743,
           "history_overhead": 0,
@@ -10524,8 +10523,8 @@
           "observed_spawns": 0,
           "token_basis": "model_estimate",
           "empirical_first_turn_tokens": null,
-          "health_score": 92.9,
-          "decay_score": 7.1,
+          "health_score": 100.0,
+          "decay_score": 0.0,
           "global_tokens": 33582,
           "local_tokens": 1743,
           "history_overhead": 12000,
@@ -10588,8 +10587,8 @@
           "observed_spawns": 353,
           "token_basis": "empirical_median",
           "empirical_first_turn_tokens": 32704,
-          "health_score": 92.9,
-          "decay_score": 7.1,
+          "health_score": 100.0,
+          "decay_score": 0.0,
           "global_tokens": 31417,
           "local_tokens": 1743,
           "history_overhead": 0,
@@ -10716,8 +10715,8 @@
           "observed_spawns": 0,
           "token_basis": "model_estimate",
           "empirical_first_turn_tokens": null,
-          "health_score": 92.9,
-          "decay_score": 7.1,
+          "health_score": 100.0,
+          "decay_score": 0.0,
           "global_tokens": 28844,
           "local_tokens": 1743,
           "history_overhead": 0,
@@ -10780,8 +10779,8 @@
           "observed_spawns": 69,
           "token_basis": "empirical_median",
           "empirical_first_turn_tokens": 26036,
-          "health_score": 92.9,
-          "decay_score": 7.1,
+          "health_score": 100.0,
+          "decay_score": 0.0,
           "global_tokens": 25342,
           "local_tokens": 1569,
           "history_overhead": 0,
@@ -10921,8 +10920,8 @@
               "observed_spawns": 149,
               "token_basis": "empirical_median",
               "empirical_first_turn_tokens": 50299,
-              "health_score": 77.9,
-              "decay_score": 22.1,
+              "health_score": 85.0,
+              "decay_score": 15.0,
               "global_tokens": 33582,
               "local_tokens": 1743,
               "history_overhead": 0,
@@ -10985,8 +10984,8 @@
               "observed_spawns": 0,
               "token_basis": "model_estimate",
               "empirical_first_turn_tokens": null,
-              "health_score": 92.9,
-              "decay_score": 7.1,
+              "health_score": 100.0,
+              "decay_score": 0.0,
               "global_tokens": 33582,
               "local_tokens": 1743,
               "history_overhead": 12000,
@@ -11049,8 +11048,8 @@
               "observed_spawns": 353,
               "token_basis": "empirical_median",
               "empirical_first_turn_tokens": 32704,
-              "health_score": 92.9,
-              "decay_score": 7.1,
+              "health_score": 100.0,
+              "decay_score": 0.0,
               "global_tokens": 31417,
               "local_tokens": 1743,
               "history_overhead": 0,
@@ -11177,8 +11176,8 @@
               "observed_spawns": 0,
               "token_basis": "model_estimate",
               "empirical_first_turn_tokens": null,
-              "health_score": 92.9,
-              "decay_score": 7.1,
+              "health_score": 100.0,
+              "decay_score": 0.0,
               "global_tokens": 28844,
               "local_tokens": 1743,
               "history_overhead": 0,
@@ -11241,8 +11240,8 @@
               "observed_spawns": 69,
               "token_basis": "empirical_median",
               "empirical_first_turn_tokens": 26036,
-              "health_score": 92.9,
-              "decay_score": 7.1,
+              "health_score": 100.0,
+              "decay_score": 0.0,
               "global_tokens": 25342,
               "local_tokens": 1569,
               "history_overhead": 0,
@@ -11382,8 +11381,8 @@
               "observed_spawns": 813,
               "token_basis": "model_estimate",
               "empirical_first_turn_tokens": null,
-              "health_score": 92.9,
-              "decay_score": 7.1,
+              "health_score": 100.0,
+              "decay_score": 0.0,
               "global_tokens": 11464,
               "local_tokens": 1743,
               "history_overhead": 0,
@@ -11446,8 +11445,8 @@
               "observed_spawns": 0,
               "token_basis": "model_estimate",
               "empirical_first_turn_tokens": null,
-              "health_score": 92.9,
-              "decay_score": 7.1,
+              "health_score": 100.0,
+              "decay_score": 0.0,
               "global_tokens": 11464,
               "local_tokens": 1743,
               "history_overhead": 12000,
@@ -11510,8 +11509,8 @@
               "observed_spawns": 256,
               "token_basis": "model_estimate",
               "empirical_first_turn_tokens": null,
-              "health_score": 92.9,
-              "decay_score": 7.1,
+              "health_score": 100.0,
+              "decay_score": 0.0,
               "global_tokens": 9978,
               "local_tokens": 1743,
               "history_overhead": 0,
@@ -11638,8 +11637,8 @@
               "observed_spawns": 0,
               "token_basis": "model_estimate",
               "empirical_first_turn_tokens": null,
-              "health_score": 92.9,
-              "decay_score": 7.1,
+              "health_score": 100.0,
+              "decay_score": 0.0,
               "global_tokens": 8096,
               "local_tokens": 1743,
               "history_overhead": 0,
@@ -11702,8 +11701,8 @@
               "observed_spawns": 1372,
               "token_basis": "model_estimate",
               "empirical_first_turn_tokens": null,
-              "health_score": 92.9,
-              "decay_score": 7.1,
+              "health_score": 100.0,
+              "decay_score": 0.0,
               "global_tokens": 5670,
               "local_tokens": 1569,
               "history_overhead": 0,
@@ -11840,11 +11839,11 @@
               "code": "P1",
               "summary_ko": "전역(~/)과 프로젝트 로컬(R/)의 C1-C7 전체를 승계. 전역 토큰세와 로컬 O1 섀도 부패를 그대로 노출.",
               "runtime": "agy",
-              "observed_spawns": 958,
+              "observed_spawns": 962,
               "token_basis": "model_estimate",
               "empirical_first_turn_tokens": null,
-              "health_score": 92.9,
-              "decay_score": 7.1,
+              "health_score": 100.0,
+              "decay_score": 0.0,
               "global_tokens": 14140,
               "local_tokens": 1743,
               "history_overhead": 0,
@@ -11907,8 +11906,8 @@
               "observed_spawns": 0,
               "token_basis": "model_estimate",
               "empirical_first_turn_tokens": null,
-              "health_score": 92.9,
-              "decay_score": 7.1,
+              "health_score": 100.0,
+              "decay_score": 0.0,
               "global_tokens": 14140,
               "local_tokens": 1743,
               "history_overhead": 12000,
@@ -11971,8 +11970,8 @@
               "observed_spawns": 4,
               "token_basis": "model_estimate",
               "empirical_first_turn_tokens": null,
-              "health_score": 92.9,
-              "decay_score": 7.1,
+              "health_score": 100.0,
+              "decay_score": 0.0,
               "global_tokens": 12562,
               "local_tokens": 1743,
               "history_overhead": 0,
@@ -12099,8 +12098,8 @@
               "observed_spawns": 0,
               "token_basis": "model_estimate",
               "empirical_first_turn_tokens": null,
-              "health_score": 92.9,
-              "decay_score": 7.1,
+              "health_score": 100.0,
+              "decay_score": 0.0,
               "global_tokens": 10666,
               "local_tokens": 1743,
               "history_overhead": 0,
@@ -12163,8 +12162,8 @@
               "observed_spawns": 0,
               "token_basis": "model_estimate",
               "empirical_first_turn_tokens": null,
-              "health_score": 92.9,
-              "decay_score": 7.1,
+              "health_score": 100.0,
+              "decay_score": 0.0,
               "global_tokens": 8088,
               "local_tokens": 1569,
               "history_overhead": 0,
@@ -12358,10 +12357,10 @@
           "C6",
           "C7"
         ],
-        "status": "degraded",
-        "health_score": 91.0,
-        "decay_score": 9.0,
-        "bottleneck_stage": "매니페스트 플릿 · O1 섀도",
+        "status": "healthy",
+        "health_score": 100.0,
+        "decay_score": 0.0,
+        "bottleneck_stage": "없음 (전 구간 정상)",
         "stages": [
           {
             "stage_id": "harnist_registry",
@@ -12376,8 +12375,8 @@
             "stage_id": "harnist_fleet",
             "label_ko": "매니페스트 플릿 · O1 섀도",
             "axis": "C3",
-            "status": "degraded",
-            "detail": "관리 레포 17개(오류 0, 드리프트 0) · 미관리 .claude 6개 · O1 섀도 부패 3건",
+            "status": "healthy",
+            "detail": "관리 레포 17개(오류 0, 드리프트 0) · 미관리 .claude 6개 · O1 섀도 부패 0건",
             "path_display": "~/Documents/github",
             "id": "harnist_fleet"
           },
@@ -13327,15 +13326,8 @@
           ],
           "has_role_slimming": false,
           "role_names": [],
-          "shadow_rot_count": 1,
-          "shadow_rot_collisions": [
-            {
-              "skill_name": "skill-local-01",
-              "local_sha": "c6d0c8fadd2d",
-              "global_sha": "6f63b735c190",
-              "managed_by_harnist": true
-            }
-          ],
+          "shadow_rot_count": 0,
+          "shadow_rot_collisions": [],
           "unmanaged_claude": false
         },
         "epistemic_counts": {
@@ -15770,7 +15762,7 @@
             "code": "unprocessed_trail_backlog",
             "penalty": 25,
             "target": "wiki/inbox/_trail/questions.jsonl",
-            "detail": "미소화 위키 트레일 대기열 913줄 누적",
+            "detail": "미소화 위키 트레일 대기열 922줄 누적",
             "prescription": "tools/dream.py 실행으로 위키 소화"
           },
           {
@@ -18832,15 +18824,8 @@
           ],
           "has_role_slimming": false,
           "role_names": [],
-          "shadow_rot_count": 1,
-          "shadow_rot_collisions": [
-            {
-              "skill_name": "skill-local-01",
-              "local_sha": "c6d0c8fadd2d",
-              "global_sha": "6f63b735c190",
-              "managed_by_harnist": true
-            }
-          ],
+          "shadow_rot_count": 0,
+          "shadow_rot_collisions": [],
           "unmanaged_claude": false
         },
         "epistemic_counts": {
@@ -20724,15 +20709,8 @@
           ],
           "has_role_slimming": false,
           "role_names": [],
-          "shadow_rot_count": 1,
-          "shadow_rot_collisions": [
-            {
-              "skill_name": "skill-local-01",
-              "local_sha": "c6d0c8fadd2d",
-              "global_sha": "6f63b735c190",
-              "managed_by_harnist": true
-            }
-          ],
+          "shadow_rot_count": 0,
+          "shadow_rot_collisions": [],
           "unmanaged_claude": false
         },
         "epistemic_counts": {
@@ -21794,7 +21772,7 @@
         "space_id": "S_PRODUCT",
         "is_git": true,
         "is_worktree": false,
-        "last_commit_days_ago": 103,
+        "last_commit_days_ago": 104,
         "has_harness_yaml": false,
         "harnist_status": "unmanaged",
         "claude_sessions": 0,
@@ -22083,7 +22061,7 @@
   "summary": {
     "total_artifacts": 187,
     "total_inline_tokens": 54310,
-    "total_potential_tokens": 32287712,
+    "total_potential_tokens": 32356726,
     "c2_rules_budget_pct": 40.3,
     "c3_progressive_savings_pct": 97.7,
     "shadow_conflict_count": 0,
@@ -22107,10 +22085,10 @@
     "fleet_mean_health": 91.9,
     "fleet_mean_decay": 8.1,
     "fleet_rotten_repos_count": 0,
-    "fleet_shadow_rot_count": 3,
-    "fleet_pipelines_healthy": 4,
+    "fleet_shadow_rot_count": 0,
+    "fleet_pipelines_healthy": 5,
     "fleet_pipelines_total": 6,
-    "scan_duration_ms": 609,
+    "scan_duration_ms": 505,
     "zero_secret_verified": true,
     "nda_safe": true,
     "cross_runtime_protected_count": 25,
@@ -22123,8 +22101,8 @@
           "name": "skill-private-14",
           "claude_calls": 0,
           "codex_calls": 8,
-          "agy_calls": 78,
-          "calls_total": 86,
+          "agy_calls": 90,
+          "calls_total": 98,
           "runtimes_used": [
             "agy",
             "codex"
@@ -22832,15 +22810,15 @@
     "telemetry_bridge": {
       "schema_version": "hso-telemetry-v3.0",
       "source_hso_version": "hso-v3.2",
-      "generated_at": "2026-12-22T05:50:12+00:00",
+      "generated_at": "2026-12-22T05:59:23+00:00",
       "app_binary_drift_count": 1,
       "s4_used_artifacts_count": 98,
       "cross_runtime_protected_count": 25,
       "safe_global_slim_count": 6,
       "codex_spawn_edges_total": 256,
-      "agy_subagent_spawns_observed": 527,
+      "agy_subagent_spawns_observed": 531,
       "skill_calls": {
-        "skill-private-14": 86,
+        "skill-private-14": 98,
         "skill-private-02": 85,
         "skill-private-15": 42,
         "skill-private-11": 41,
@@ -22881,11 +22859,11 @@
   },
   "snapshot_diff": {
     "schema_version": "hso-v3.2",
-    "generated_at": "2026-12-22T05:50:12+00:00",
+    "generated_at": "2026-12-22T05:59:23+00:00",
     "before_label": "before-calibrated",
     "after_label": "after-compiled",
     "before_generated_at": "2026-12-21T06:36:18+00:00",
-    "after_generated_at": "2026-12-22T05:50:12+00:00",
+    "after_generated_at": "2026-12-22T05:59:23+00:00",
     "schema_parity": {
       "before": "hso-v3.0",
       "after": "hso-v3.2",
@@ -22915,8 +22893,8 @@
       },
       "shadow_rot_collisions_total": {
         "before": 1,
-        "after": 3,
-        "delta": 2
+        "after": 0,
+        "delta": -1
       },
       "unmanaged_claude_repos": {
         "before": 11,
@@ -22925,8 +22903,8 @@
       },
       "pipelines_healthy": {
         "before": 4,
-        "after": 4,
-        "delta": 0
+        "after": 5,
+        "delta": 1
       },
       "pipelines_total": {
         "before": 6,
@@ -23351,14 +23329,14 @@
         "space_id": "S_SUITE",
         "axis_id": "C3",
         "before_health": 76.7,
-        "after_health": 76.7,
-        "health_delta": 0.0,
+        "after_health": 91.7,
+        "health_delta": 15.0,
         "before_decay": 23.3,
-        "after_decay": 23.3,
-        "decay_delta": 0.0,
+        "after_decay": 8.3,
+        "decay_delta": -15.0,
         "before_decayed_count": 2,
-        "after_decayed_count": 2,
-        "decayed_count_delta": 0
+        "after_decayed_count": 1,
+        "decayed_count_delta": -1
       },
       "S_SUITE:C4": {
         "space_id": "S_SUITE",
@@ -23746,7 +23724,7 @@
         "target": "wiki/inbox/_trail/questions.jsonl",
         "severity": "moderate",
         "penalty": 25,
-        "detail": "미소화 위키 트레일 대기열 913줄 누적"
+        "detail": "미소화 위키 트레일 대기열 922줄 누적"
       },
       {
         "repo": "repo-private-12",
