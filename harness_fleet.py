@@ -25,6 +25,7 @@ import shutil
 import sqlite3
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.request
 from collections import Counter
@@ -418,6 +419,37 @@ def _collect_s4_session_index(home: Path) -> tuple[dict[str, int], dict[str, int
     u_sub: list[int] = []
     u_exec: list[int] = []
 
+    s4_cache_path = (
+        Path(tempfile.gettempdir())
+        / f"hso-s4-idx-cache-v1-{hashlib.sha256(str(home).encode()).hexdigest()[:12]}.json"
+    )
+    s4_cache: dict[str, Any] = {}
+    try:
+        if s4_cache_path.is_file():
+            loaded = json.loads(s4_cache_path.read_text(encoding="utf-8"))
+            if isinstance(loaded, dict):
+                s4_cache = loaded
+    except Exception:
+        s4_cache = {}
+    new_s4_cache: dict[str, Any] = {}
+    s4_dirty = False
+
+    def _cached_extract(f: Path) -> tuple[str | None, str | None, int | None]:
+        nonlocal s4_dirty
+        try:
+            st = f.stat()
+            sig = f"{f}|{st.st_mtime_ns}|{st.st_size}"
+        except OSError:
+            return _extract_cwd_entry_usage(f)
+        hit = s4_cache.get(sig)
+        if isinstance(hit, list) and len(hit) == 3:
+            new_s4_cache[sig] = hit
+            return hit[0], hit[1], hit[2]
+        res = _extract_cwd_entry_usage(f)
+        new_s4_cache[sig] = [res[0], res[1], res[2]]
+        s4_dirty = True
+        return res
+
     c_proj = home / ".claude" / "projects"
     if c_proj.is_dir():
         for pdir in c_proj.iterdir():
@@ -429,7 +461,7 @@ def _collect_s4_session_index(home: Path) -> tuple[dict[str, int], dict[str, int
                 continue
             fallback_cwd: str | None = None
             for mf in main_files:
-                mcwd, ment, utok = _extract_cwd_entry_usage(mf)
+                mcwd, ment, utok = _cached_extract(mf)
                 if mcwd:
                     fallback_cwd = mcwd
                     claude_main[mcwd] += 1
@@ -442,13 +474,20 @@ def _collect_s4_session_index(home: Path) -> tuple[dict[str, int], dict[str, int
                     if utok:
                         u_main.append(utok)
             for sf in sub_files:
-                scwd, _, utok = _extract_cwd_entry_usage(sf)
+                scwd, _, utok = _cached_extract(sf)
                 use_cwd = scwd or fallback_cwd
                 if use_cwd:
                     claude_sub[use_cwd] += 1
                 if utok:
                     u_sub.append(utok)
             obs_spawns["claude_subagent"] += len(sub_files)
+    if s4_dirty and new_s4_cache:
+        try:
+            tmp_s4 = s4_cache_path.with_suffix(f".tmp.{os.getpid()}")
+            tmp_s4.write_text(json.dumps(new_s4_cache, ensure_ascii=False), encoding="utf-8")
+            os.replace(tmp_s4, s4_cache_path)
+        except OSError:
+            pass
 
     def _med(vals: list[int]) -> int:
         if not vals:
@@ -1599,8 +1638,12 @@ def build_fleet_health_report(
     harnist_scan_cache: dict[str, Any] | None = None,
     s4_skill_calls: dict[str, int] | None = None,
     s4_mcp_calls: dict[str, int] | None = None,
+    precollected_s4_index: tuple[dict[str, int], dict[str, int], dict[str, int], dict[str, int]] | None = None,
+    precollected_lctl: dict[str, tuple[str, str]] | None = None,
 ) -> FleetHealthReport:
     """Run full multi-axis health & decay audit across all repos, pipelines, spaces, scopes, and spawn modes."""
+    from concurrent.futures import ThreadPoolExecutor
+
     t0 = time.monotonic()
     now_ts = time.time()
     home = home.expanduser().resolve()
@@ -1612,19 +1655,26 @@ def build_fleet_health_report(
     h_cache = harnist_scan_cache
     sk_calls = s4_skill_calls
     mcp_calls = s4_mcp_calls
+    s4_idx = precollected_s4_index
+    lctl = precollected_lctl
     if g_arts is None or pi_data is None:
-        from concurrent.futures import ThreadPoolExecutor
         import harness_xray
 
         h_tmp: dict[str, Any] = {}
-        with ThreadPoolExecutor(max_workers=2) as pool:
+        with ThreadPoolExecutor(max_workers=4) as pool:
             f_emp = pool.submit(harness_xray.probe_empirical_s3_s4, home, 150)
             f_pi = pool.submit(harness_xray.probe_personal_integrity, home, workspace, h_tmp) if pi_data is None else None
+            f_s4 = pool.submit(_collect_s4_session_index, home) if s4_idx is None else None
+            f_lc = pool.submit(_inspect_launchctl_map) if lctl is None else None
             emp = f_emp.result()
             if f_pi is not None:
                 pi_data = f_pi.result()
                 if h_cache is None and h_tmp:
                     h_cache = h_tmp
+            if f_s4 is not None:
+                s4_idx = f_s4.result()
+            if f_lc is not None:
+                lctl = f_lc.result()
         if g_arts is None:
             g_arts, _, _, _ = harness_xray.collect_artifacts(workspace, home, emp)
         if sk_calls is None:
@@ -1650,7 +1700,9 @@ def build_fleet_health_report(
             canon_skills[smd.parent.name] = _sha12(smd)
 
     harnist_map = _load_harnist_scan_map(home, cached_scan=h_cache)
-    claude_main_idx, claude_sub_idx, codex_cwd_idx, obs_spawns = _collect_s4_session_index(home)
+    claude_main_idx, claude_sub_idx, codex_cwd_idx, obs_spawns = (
+        s4_idx if s4_idx is not None else _collect_s4_session_index(home)
+    )
     global_s4_skills = {k for k, v in (sk_calls or {}).items() if int(v) > 0}
     global_s4_mcps = {k for k, v in (mcp_calls or {}).items() if int(v) > 0}
 
@@ -1678,16 +1730,23 @@ def build_fleet_health_report(
     cl_sub_rolled = _roll_up_by_repo(claude_sub_idx)
     cx_rolled = _roll_up_by_repo(codex_cwd_idx)
 
-    for rp in repo_paths:
+    def _audit_one(rp: Path) -> tuple[RepoHealthRecord, list[dict[str, Any]]]:
         sp_id = _classify_space(rp, home, company_paths)
         rstr = str(rp)
         cl_cnt = cl_main_rolled.get(rstr, 0)
         sub_cnt = cl_sub_rolled.get(rstr, 0)
         cx_cnt = cx_rolled.get(rstr, 0)
         h_ent = harnist_map.get(str(rp.resolve()))
-        rec, l_arts = _audit_single_repo(
+        return _audit_single_repo(
             rp, home, now_ts, sp_id, cl_cnt, sub_cnt, cx_cnt, h_ent, canon_skills, global_s4_skills, global_s4_mcps
         )
+
+    if len(repo_paths) > 4:
+        with ThreadPoolExecutor(max_workers=8) as rpool:
+            audited = list(rpool.map(_audit_one, repo_paths))
+    else:
+        audited = [_audit_one(rp) for rp in repo_paths]
+    for rec, l_arts in audited:
         records.append(rec)
         all_local_artifacts.extend(l_arts)
 
@@ -1695,7 +1754,8 @@ def build_fleet_health_report(
 
     unmanaged_cnt = sum(1 for r in records if r["local_layer"]["unmanaged_claude"])
     shadow_rot_total = sum(int(r["local_layer"]["shadow_rot_count"]) for r in records)
-    lctl = _inspect_launchctl_map()
+    if lctl is None:
+        lctl = _inspect_launchctl_map()
     pipelines = _probe_pipelines(home, harnist_map, unmanaged_cnt, shadow_rot_total, lctl)
 
     axis_space_matrix = _build_axis_space_matrix(records, pipelines)

@@ -23,6 +23,7 @@ import sqlite3
 import statistics
 import subprocess
 import sys
+import tempfile
 import time
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -514,55 +515,86 @@ def probe_suite_repos(home: Path) -> list[dict[str, Any]]:
 
 def probe_runtimes(home: Path) -> dict[str, Any]:
     runtimes: dict[str, Any] = {}
+    cli_sigs: dict[str, str] = {}
     for cli in ("claude", "agy", "codex"):
         bin_path = shutil.which(cli)
-        ver_ok, ver_out = run_cmd_text([cli, "--version"]) if bin_path else (False, "")
-        help_ok, help_out = run_cmd_text([cli, "--help"]) if bin_path else (False, "")
-        flags = sorted(set(re.findall(r"--[a-z][a-z0-9_-]+", help_out))) if help_ok else []
-        info: dict[str, Any] = {
-            "installed": bin_path is not None,
-            "version": ver_out.splitlines()[0] if ver_ok and ver_out else "not_installed",
-            "flag_count": len(flags),
-            "key_flags": [
-                f
-                for f in flags
-                if f
-                in {
-                    "--bare",
-                    "--safe-mode",
-                    "--restricted",
-                    "--system-prompt",
-                    "--append-system-prompt",
-                    "--system-prompt-snapshot",
-                    "--exclude-dynamic-system-prompt-sections",
-                    "--setting-sources",
-                    "--permission-mode",
-                    "--strict-mcp-config",
-                    "--autocompact",
-                    "--worktree",
-                    "--effort",
-                    "--mode",
-                    "--sandbox",
-                    "--no-server",
-                    "--server",
-                    "--hub",
-                    "--remote-agent",
-                    "--remote-control",
-                    "--disable-slash-commands",
-                    "--json-schema",
-                    "--settings",
-                    "--config",
-                    "--enable",
-                    "--disable",
-                }
-            ],
-        }
-        if cli == "codex" and bin_path:
-            f_ok, f_out = run_cmd_text(["codex", "features", "list"])
-            if f_ok:
-                info["feature_flags_stable_on"] = sum(1 for ln in f_out.splitlines() if " stable " in ln and ln.strip().endswith("true"))
-                info["feature_flags_experimental"] = sum(1 for ln in f_out.splitlines() if "experimental" in ln or "under development" in ln)
-        runtimes[cli] = info
+        if bin_path:
+            try:
+                rp = Path(bin_path).resolve()
+                st = rp.stat()
+                cli_sigs[cli] = f"{rp}|{st.st_mtime_ns}|{st.st_size}"
+            except OSError:
+                cli_sigs[cli] = bin_path
+        else:
+            cli_sigs[cli] = "missing"
+    rt_cache_path = Path(tempfile.gettempdir()) / "hso-cli-runtimes-cache-v1.json"
+    cached_clis: dict[str, Any] = {}
+    try:
+        if rt_cache_path.is_file():
+            raw_c = json.loads(rt_cache_path.read_text(encoding="utf-8"))
+            if isinstance(raw_c, dict) and raw_c.get("sigs") == cli_sigs and isinstance(raw_c.get("clis"), dict):
+                cached_clis = raw_c["clis"]
+    except Exception:
+        cached_clis = {}
+
+    if cached_clis:
+        runtimes.update(cached_clis)
+    else:
+        for cli in ("claude", "agy", "codex"):
+            bin_path = shutil.which(cli)
+            ver_ok, ver_out = run_cmd_text([cli, "--version"]) if bin_path else (False, "")
+            help_ok, help_out = run_cmd_text([cli, "--help"]) if bin_path else (False, "")
+            flags = sorted(set(re.findall(r"--[a-z][a-z0-9_-]+", help_out))) if help_ok else []
+            info: dict[str, Any] = {
+                "installed": bin_path is not None,
+                "version": ver_out.splitlines()[0] if ver_ok and ver_out else "not_installed",
+                "flag_count": len(flags),
+                "key_flags": [
+                    f
+                    for f in flags
+                    if f
+                    in {
+                        "--bare",
+                        "--safe-mode",
+                        "--restricted",
+                        "--system-prompt",
+                        "--append-system-prompt",
+                        "--system-prompt-snapshot",
+                        "--exclude-dynamic-system-prompt-sections",
+                        "--setting-sources",
+                        "--permission-mode",
+                        "--strict-mcp-config",
+                        "--autocompact",
+                        "--worktree",
+                        "--effort",
+                        "--mode",
+                        "--sandbox",
+                        "--no-server",
+                        "--server",
+                        "--hub",
+                        "--remote-agent",
+                        "--remote-control",
+                        "--disable-slash-commands",
+                        "--json-schema",
+                        "--settings",
+                        "--config",
+                        "--enable",
+                        "--disable",
+                    }
+                ],
+            }
+            if cli == "codex" and bin_path:
+                f_ok, f_out = run_cmd_text(["codex", "features", "list"])
+                if f_ok:
+                    info["feature_flags_stable_on"] = sum(1 for ln in f_out.splitlines() if " stable " in ln and ln.strip().endswith("true"))
+                    info["feature_flags_experimental"] = sum(1 for ln in f_out.splitlines() if "experimental" in ln or "under development" in ln)
+            runtimes[cli] = info
+        try:
+            tmp_rt = rt_cache_path.with_suffix(f".tmp.{os.getpid()}")
+            tmp_rt.write_text(json.dumps({"sigs": cli_sigs, "clis": {k: runtimes[k] for k in ("claude", "agy", "codex")}}, ensure_ascii=False), encoding="utf-8")
+            os.replace(tmp_rt, rt_cache_path)
+        except OSError:
+            pass
 
     apps_support = home / "Library" / "Application Support"
     runtimes["desktop_apps"] = {
@@ -854,6 +886,26 @@ def probe_empirical_s3_s4(home: Path, max_trace_files: int = 300) -> dict[str, A
     mcp_calls: dict[str, Counter[str]] = defaultdict(Counter)
     mcp_contexts: dict[str, set[str]] = defaultdict(set)
 
+    # Per-file (path, mtime_ns, size) incremental cache stored in OS tempdir (never pollutes synthetic test homes)
+    cache_path = Path(tempfile.gettempdir()) / f"hso-trace-cache-v1-{hashlib.sha256(str(home).encode()).hexdigest()[:12]}.json"
+    trace_cache: dict[str, Any] = {}
+    try:
+        if cache_path.is_file():
+            loaded = json.loads(cache_path.read_text(encoding="utf-8"))
+            if isinstance(loaded, dict):
+                trace_cache = loaded
+    except Exception:
+        trace_cache = {}
+    new_cache: dict[str, Any] = {}
+    cache_dirty = False
+
+    def _file_sig(p: Path) -> str | None:
+        try:
+            st = p.stat()
+            return f"{p}|{st.st_mtime_ns}|{st.st_size}"
+        except OSError:
+            return None
+
     # --- 1. Claude Code: ~/.claude/lens/*.jsonl (S3) + ~/.claude/projects/*/*.jsonl (S4) ---
     lens_dir = home / ".claude" / "lens"
     lens_all = sorted(lens_dir.glob("*.jsonl"), key=lambda p: p.stat().st_mtime, reverse=True) if lens_dir.is_dir() else []
@@ -868,7 +920,33 @@ def probe_empirical_s3_s4(home: Path, max_trace_files: int = 300) -> dict[str, A
     lens_total_cost = 0.0
 
     for lf in lens_sampled:
+        fsig = _file_sig(lf)
+        cached = trace_cache.get(fsig) if fsig else None
+        if isinstance(cached, dict) and cached.get("k") == "lens":
+            new_cache[fsig] = cached  # type: ignore[index]
+            lens_interactive += int(cached.get("inter") or 0)
+            lens_headless += int(cached.get("head") or 0)
+            for mk, mv in (cached.get("models") or {}).items():
+                lens_models[mk] += int(mv)
+            if cached.get("tok") is not None:
+                lens_first_turn_tokens.append(int(cached["tok"]))
+            if cached.get("ch") is not None:
+                lens_cache_hit_pcts.append(float(cached["ch"]))
+            if cached.get("ttft") is not None:
+                lens_ttft_ms.append(float(cached["ttft"]))
+            for ak, av in (cached.get("att") or {}).items():
+                lens_attach_chars[ak].extend(av)
+            lens_total_cost += float(cached.get("cost") or 0.0)
+            continue
+
         got_first_step = False
+        f_inter = f_head = 0
+        f_models: Counter[str] = Counter()
+        f_tok: int | None = None
+        f_ch: float | None = None
+        f_ttft: float | None = None
+        f_att: dict[str, list[int]] = defaultdict(list)
+        f_cost = 0.0
         try:
             with lf.open("r", encoding="utf-8", errors="ignore") as fp:
                 for ln in fp:
@@ -876,11 +954,11 @@ def probe_empirical_s3_s4(home: Path, max_trace_files: int = 300) -> dict[str, A
                         try:
                             o = json.loads(ln)
                             if o.get("interactive"):
-                                lens_interactive += 1
+                                f_inter += 1
                             else:
-                                lens_headless += 1
+                                f_head += 1
                             if o.get("model"):
-                                lens_models[str(o["model"])] += 1
+                                f_models[str(o["model"])] += 1
                         except Exception:
                             pass
                     elif '"kind":"attachment"' in ln or '"kind": "attachment"' in ln:
@@ -889,7 +967,7 @@ def probe_empirical_s3_s4(home: Path, max_trace_files: int = 300) -> dict[str, A
                             atype = str(o.get("type") or "other")
                             ch = int(o.get("chars") or 0)
                             if ch > 0:
-                                lens_attach_chars[atype].append(ch)
+                                f_att[atype].append(ch)
                         except Exception:
                             pass
                     elif not got_first_step and ('"kind":"step"' in ln or '"kind": "step"' in ln):
@@ -902,21 +980,47 @@ def probe_empirical_s3_s4(home: Path, max_trace_files: int = 300) -> dict[str, A
                                 cw = int(o.get("cacheWrite") or 0)
                                 tot = inp + cr + cw
                                 if tot > 0:
-                                    lens_first_turn_tokens.append(tot)
-                                    lens_cache_hit_pcts.append(round((cr / tot) * 100.0, 1))
+                                    f_tok = tot
+                                    f_ch = round((cr / tot) * 100.0, 1)
                                 ttft = float(o.get("ttft") or 0)
                                 if ttft > 0:
-                                    lens_ttft_ms.append(ttft)
+                                    f_ttft = ttft
                         except Exception:
                             pass
                     elif '"kind":"cost"' in ln or '"kind": "cost"' in ln:
                         try:
                             o = json.loads(ln)
-                            lens_total_cost += float(o.get("usd") or 0.0)
+                            f_cost += float(o.get("usd") or 0.0)
                         except Exception:
                             pass
         except Exception:
             continue
+        lens_interactive += f_inter
+        lens_headless += f_head
+        for mk, mv in f_models.items():
+            lens_models[mk] += mv
+        if f_tok is not None:
+            lens_first_turn_tokens.append(f_tok)
+        if f_ch is not None:
+            lens_cache_hit_pcts.append(f_ch)
+        if f_ttft is not None:
+            lens_ttft_ms.append(f_ttft)
+        for ak, av in f_att.items():
+            lens_attach_chars[ak].extend(av)
+        lens_total_cost += f_cost
+        if fsig:
+            new_cache[fsig] = {
+                "k": "lens",
+                "inter": f_inter,
+                "head": f_head,
+                "models": dict(f_models),
+                "tok": f_tok,
+                "ch": f_ch,
+                "ttft": f_ttft,
+                "att": dict(f_att),
+                "cost": f_cost,
+            }
+            cache_dirty = True
 
     c_proj_dir = home / ".claude" / "projects"
     c_proj_files = sorted(c_proj_dir.glob("*/*.jsonl"), key=lambda p: p.stat().st_mtime, reverse=True) if c_proj_dir.is_dir() else []
@@ -925,19 +1029,39 @@ def probe_empirical_s3_s4(home: Path, max_trace_files: int = 300) -> dict[str, A
     c_tool_counts: Counter[str] = Counter()
     for pf in c_proj_sampled:
         proj_slug = f"claude:{pf.parent.name}"
+        fsig = _file_sig(pf)
+        cached = trace_cache.get(fsig) if fsig else None
+        if isinstance(cached, dict) and cached.get("k") == "cproj":
+            new_cache[fsig] = cached  # type: ignore[index]
+            c_shape_hashes.update(cached.get("shapes") or [])
+            for tn, cnt in (cached.get("tools") or {}).items():
+                c_tool_counts[tn] += int(cnt)
+            for sn, cnt in (cached.get("skills") or {}).items():
+                skill_calls[sn]["claude"] += int(cnt)
+                skill_contexts[sn].add(proj_slug)
+            for srv, cnt in (cached.get("mcps") or {}).items():
+                mcp_calls[srv]["claude"] += int(cnt)
+                mcp_contexts[srv].add(proj_slug)
+            continue
+
+        f_shapes: set[str] = set()
+        f_tools: Counter[str] = Counter()
+        f_skills: Counter[str] = Counter()
+        f_mcps: Counter[str] = Counter()
         try:
-            with pf.open("r", encoding="utf-8", errors="ignore") as fp:
-                for ln in fp:
-                    if '"api-request-shape"' in ln:
+            with pf.open("rb") as fp:
+                for bln in fp:
+                    head = bln[:400]
+                    if b'"api-request-shape"' in head:
                         try:
-                            o = json.loads(ln)
+                            o = json.loads(bln)
                             if o.get("shapeHash"):
-                                c_shape_hashes.add(str(o["shapeHash"]))
+                                f_shapes.add(str(o["shapeHash"]))
                         except Exception:
                             pass
-                    elif '"tool_use"' in ln:
+                    elif (b'"role":"assistant"' in head or b'"role": "assistant"' in head) and b'"tool_use"' in bln:
                         try:
-                            o = json.loads(ln)
+                            o = json.loads(bln)
                             msg = o.get("message")
                             if not isinstance(msg, dict):
                                 continue
@@ -950,22 +1074,38 @@ def probe_empirical_s3_s4(home: Path, max_trace_files: int = 300) -> dict[str, A
                                 tname = str(blk.get("name") or "")
                                 if not tname:
                                     continue
-                                c_tool_counts[tname] += 1
+                                f_tools[tname] += 1
                                 if tname == "Skill":
                                     inp = blk.get("input") or {}
                                     sn = str(inp.get("skill") or inp.get("name") or "").strip().lstrip("/")
                                     if sn:
-                                        skill_calls[sn]["claude"] += 1
-                                        skill_contexts[sn].add(proj_slug)
+                                        f_skills[sn] += 1
                                 elif tname.startswith("mcp__"):
                                     parts = tname.split("__")
                                     srv = parts[1] if len(parts) >= 2 else tname
-                                    mcp_calls[srv]["claude"] += 1
-                                    mcp_contexts[srv].add(proj_slug)
+                                    f_mcps[srv] += 1
                         except Exception:
                             pass
         except Exception:
             continue
+        c_shape_hashes.update(f_shapes)
+        for tn, cnt in f_tools.items():
+            c_tool_counts[tn] += cnt
+        for sn, cnt in f_skills.items():
+            skill_calls[sn]["claude"] += cnt
+            skill_contexts[sn].add(proj_slug)
+        for srv, cnt in f_mcps.items():
+            mcp_calls[srv]["claude"] += cnt
+            mcp_contexts[srv].add(proj_slug)
+        if fsig:
+            new_cache[fsig] = {
+                "k": "cproj",
+                "shapes": sorted(f_shapes),
+                "tools": dict(f_tools),
+                "skills": dict(f_skills),
+                "mcps": dict(f_mcps),
+            }
+            cache_dirty = True
 
     lens_attach_medians = {k: int(_safe_median(v)) for k, v in sorted(lens_attach_chars.items())}
     claude_emp = {
@@ -1044,39 +1184,78 @@ def probe_empirical_s3_s4(home: Path, max_trace_files: int = 300) -> dict[str, A
 
     for sf in cx_sess_sampled:
         s_ctx = f"codex:{sf.stem}"
+        fsig = _file_sig(sf)
+        cached = trace_cache.get(fsig) if fsig else None
+        if isinstance(cached, dict) and cached.get("k") == "cxsess":
+            new_cache[fsig] = cached  # type: ignore[index]
+            for k, v in (cached.get("orig") or {}).items():
+                cx_originators[k] += int(v)
+            for k, v in (cached.get("ver") or {}).items():
+                cx_cli_versions[k] += int(v)
+            cx_ctx_windows.extend(cached.get("cw") or [])
+            cx_exposed_tools_counts.extend(cached.get("tools_cnt") or [])
+            for m, cnt in (cached.get("skills") or {}).items():
+                skill_calls[m]["codex"] += int(cnt)
+                skill_contexts[m].add(s_ctx)
+            continue
+
+        f_orig: Counter[str] = Counter()
+        f_ver: Counter[str] = Counter()
+        f_cw: list[int] = []
+        f_tools_cnt: list[int] = []
+        f_skills: Counter[str] = Counter()
         try:
             with sf.open("r", encoding="utf-8", errors="ignore") as fp:
                 for ln in fp:
-                    if '"session_meta"' in ln:
+                    head = ln[:450]
+                    if '"session_meta"' in head:
                         try:
                             p = json.loads(ln).get("payload") or {}
                             if p.get("originator"):
-                                cx_originators[str(p["originator"])] += 1
+                                f_orig[str(p["originator"])] += 1
                             if p.get("cli_version"):
-                                cx_cli_versions[str(p["cli_version"])] += 1
+                                f_ver[str(p["cli_version"])] += 1
                         except Exception:
                             pass
-                    elif '"model_context_window"' in ln:
+                    elif '"model_context_window"' in head:
                         try:
                             p = json.loads(ln).get("payload") or {}
                             cw = int(p.get("model_context_window") or 0)
                             if cw > 0:
-                                cx_ctx_windows.append(cw)
+                                f_cw.append(cw)
                         except Exception:
                             pass
-                    elif '"tools":' in ln and '"response_item"' in ln:
+                    elif '"response_item"' in head and '"tools":' in ln[:4096]:
                         try:
                             p = json.loads(ln).get("payload") or {}
                             if isinstance(p.get("tools"), list):
-                                cx_exposed_tools_counts.append(len(p["tools"]))
+                                f_tools_cnt.append(len(p["tools"]))
                         except Exception:
                             pass
                     if "SKILL.md" in ln:
                         for m in skill_path_re.findall(ln):
-                            skill_calls[m]["codex"] += 1
-                            skill_contexts[m].add(s_ctx)
+                            f_skills[m] += 1
         except Exception:
             continue
+        for k, v in f_orig.items():
+            cx_originators[k] += v
+        for k, v in f_ver.items():
+            cx_cli_versions[k] += v
+        cx_ctx_windows.extend(f_cw)
+        cx_exposed_tools_counts.extend(f_tools_cnt)
+        for m, cnt in f_skills.items():
+            skill_calls[m]["codex"] += cnt
+            skill_contexts[m].add(s_ctx)
+        if fsig:
+            new_cache[fsig] = {
+                "k": "cxsess",
+                "orig": dict(f_orig),
+                "ver": dict(f_ver),
+                "cw": f_cw,
+                "tools_cnt": f_tools_cnt,
+                "skills": dict(f_skills),
+            }
+            cache_dirty = True
 
     cx_ctx_med = int(_safe_median(cx_ctx_windows))
     codex_emp = {
@@ -1113,29 +1292,78 @@ def probe_empirical_s3_s4(home: Path, max_trace_files: int = 300) -> dict[str, A
 
     for af in agy_sampled:
         b_ctx = f"agy:{af.parent.parent.parent.name}"
+        fsig = _file_sig(af)
+        cached = trace_cache.get(fsig) if fsig else None
+        if isinstance(cached, dict) and cached.get("k") == "agy":
+            new_cache[fsig] = cached  # type: ignore[index]
+            agy_planner_steps += int(cached.get("planner") or 0)
+            agy_other_steps += int(cached.get("other") or 0)
+            agy_subagent_spawns += int(cached.get("spawns") or 0)
+            agy_workflow_runs += int(cached.get("workflows") or 0)
+            agy_swarm_calls += int(cached.get("swarms") or 0)
+            for m, cnt in (cached.get("skills") or {}).items():
+                skill_calls[m]["agy"] += int(cnt)
+                skill_contexts[m].add(b_ctx)
+            for srv, cnt in (cached.get("mcps") or {}).items():
+                mcp_calls[srv]["agy"] += int(cnt)
+                mcp_contexts[srv].add(b_ctx)
+            continue
+
+        p_s = o_s = sp_s = wf_s = sw_s = 0
+        f_skills = Counter()
+        f_mcps = Counter()
         try:
             with af.open("r", encoding="utf-8", errors="ignore") as fp:
                 for ln in fp:
                     if '"PLANNER_RESPONSE"' in ln:
-                        agy_planner_steps += 1
+                        p_s += 1
                     elif '"USER_INPUT"' not in ln:
-                        agy_other_steps += 1
+                        o_s += 1
                     if "SKILL.md" in ln:
                         for m in skill_path_re.findall(ln):
-                            skill_calls[m]["agy"] += 1
-                            skill_contexts[m].add(b_ctx)
+                            f_skills[m] += 1
                     if "call_mcp_tool" in ln:
                         for srv in mcp_srv_re.findall(ln):
-                            mcp_calls[srv]["agy"] += 1
-                            mcp_contexts[srv].add(b_ctx)
+                            f_mcps[srv] += 1
                     if "invoke_subagent" in ln:
-                        agy_subagent_spawns += ln.count("invoke_subagent")
+                        sp_s += ln.count("invoke_subagent")
                     if "run_workflow" in ln:
-                        agy_workflow_runs += ln.count("run_workflow")
+                        wf_s += ln.count("run_workflow")
                     if '"swarm"' in ln:
-                        agy_swarm_calls += 1
+                        sw_s += 1
         except Exception:
             continue
+        agy_planner_steps += p_s
+        agy_other_steps += o_s
+        agy_subagent_spawns += sp_s
+        agy_workflow_runs += wf_s
+        agy_swarm_calls += sw_s
+        for m, cnt in f_skills.items():
+            skill_calls[m]["agy"] += cnt
+            skill_contexts[m].add(b_ctx)
+        for srv, cnt in f_mcps.items():
+            mcp_calls[srv]["agy"] += cnt
+            mcp_contexts[srv].add(b_ctx)
+        if fsig:
+            new_cache[fsig] = {
+                "k": "agy",
+                "planner": p_s,
+                "other": o_s,
+                "spawns": sp_s,
+                "workflows": wf_s,
+                "swarms": sw_s,
+                "skills": dict(f_skills),
+                "mcps": dict(f_mcps),
+            }
+            cache_dirty = True
+
+    if cache_dirty and new_cache:
+        try:
+            tmp_c = cache_path.with_suffix(f".tmp.{os.getpid()}")
+            tmp_c.write_text(json.dumps(new_cache, ensure_ascii=False), encoding="utf-8")
+            os.replace(tmp_c, cache_path)
+        except OSError:
+            pass
 
     agy_emp = {
         "transcripts_total": len(agy_all),
@@ -1863,20 +2091,95 @@ def probe_personal_integrity(home: Path, workspace: Path, _harnist_cache_out: di
             hf_f += 1
             issues.append({"circuit": "harnist_fleet", "severity": "FAIL", "item": "harnist:registry", "detail": "Shared registry has 0 module.yaml definitions", "path_display": "~/.harnist/registry"})
     if h_repo is not None:
-        try:
-            r = subprocess.run([sys.executable, str(h_repo / "harnist.py"), "scan", "--json"], capture_output=True, text=True, timeout=15)
-            if r.returncode == 0 and r.stdout.strip():
-                sd = json.loads(r.stdout)
-                if _harnist_cache_out is not None and isinstance(sd, dict):
-                    _harnist_cache_out.update(sd)
-                projs = sd.get("projects") or []
-                for pr in projs:
-                    hf_chk += 1
-                    if pr.get("status") == "error":
-                        hf_f += 1
-                        issues.append({"circuit": "harnist_fleet", "severity": "FAIL", "item": f"harnist:{pr.get('name', '?')}", "detail": str(pr.get("error") or "module resolution error")[:160], "path_display": disp(pr.get("path") or "")})
-        except Exception:
-            pass
+        sd: dict[str, Any] | None = None
+        use_h_cache = home.resolve() == Path.home().resolve()
+        h_cache_path = (
+            Path(tempfile.gettempdir())
+            / f"hso-harnist-scan-cache-v1-{hashlib.sha256(str(home).encode()).hexdigest()[:12]}.json"
+        )
+
+        def _harnist_base_sig() -> str:
+            parts: list[str] = []
+            for p in [h_repo / "harnist.py", home / ".claude" / ".harnist" / "ledger.json"]:
+                try:
+                    st = p.stat()
+                    parts.append(f"{p}:{st.st_mtime_ns}:{st.st_size}")
+                except OSError:
+                    parts.append(f"{p}:missing")
+            if reg_dir.is_dir():
+                for mp in sorted(reg_dir.rglob("module.yaml")):
+                    try:
+                        st = mp.stat()
+                        parts.append(f"{mp}:{st.st_mtime_ns}:{st.st_size}")
+                    except OSError:
+                        pass
+            return hashlib.sha256("|".join(parts).encode()).hexdigest()
+
+        def _harnist_projects_sig(projs_list: list[dict[str, Any]]) -> str:
+            parts: list[str] = []
+            for pr in projs_list:
+                pid = pr.get("id") or pr.get("path")
+                if not pid:
+                    continue
+                base_p = Path(str(pid)).expanduser()
+                for rel in ("harness.yaml", ".claude/.harnist/ledger.json"):
+                    fp = base_p / rel
+                    try:
+                        st = fp.stat()
+                        parts.append(f"{fp}:{st.st_mtime_ns}:{st.st_size}")
+                    except OSError:
+                        parts.append(f"{fp}:missing")
+            return hashlib.sha256("|".join(parts).encode()).hexdigest()
+
+        base_sig = _harnist_base_sig() if use_h_cache else ""
+        if use_h_cache and h_cache_path.is_file():
+            try:
+                hc = json.loads(h_cache_path.read_text(encoding="utf-8"))
+                if (
+                    isinstance(hc, dict)
+                    and time.time() - float(hc.get("saved_at") or 0) < 120.0
+                    and hc.get("base_sig") == base_sig
+                    and isinstance(hc.get("data"), dict)
+                ):
+                    cand_projs = hc["data"].get("projects") or []
+                    if _harnist_projects_sig(cand_projs) == hc.get("proj_sig"):
+                        sd = hc["data"]
+            except Exception:
+                sd = None
+        if sd is None:
+            try:
+                r = subprocess.run([sys.executable, str(h_repo / "harnist.py"), "scan", "--json"], capture_output=True, text=True, timeout=25)
+                if r.returncode == 0 and r.stdout.strip():
+                    sd = json.loads(r.stdout)
+                    if use_h_cache and isinstance(sd, dict):
+                        try:
+                            tmp_h = h_cache_path.with_suffix(f".tmp.{os.getpid()}")
+                            tmp_h.write_text(
+                                json.dumps(
+                                    {
+                                        "saved_at": time.time(),
+                                        "base_sig": base_sig,
+                                        "proj_sig": _harnist_projects_sig(sd.get("projects") or []),
+                                        "data": sd,
+                                    },
+                                    ensure_ascii=False,
+                                ),
+                                encoding="utf-8",
+                            )
+                            os.replace(tmp_h, h_cache_path)
+                        except OSError:
+                            pass
+            except Exception:
+                sd = None
+        if isinstance(sd, dict):
+            if _harnist_cache_out is not None:
+                _harnist_cache_out.update(sd)
+            projs = sd.get("projects") or []
+            for pr in projs:
+                hf_chk += 1
+                if pr.get("status") == "error":
+                    hf_f += 1
+                    issues.append({"circuit": "harnist_fleet", "severity": "FAIL", "item": f"harnist:{pr.get('name', '?')}", "detail": str(pr.get("error") or "module resolution error")[:160], "path_display": disp(pr.get("path") or "")})
     record_circuit("harnist_fleet", "harnist 공유 레지스트리·레포 플릿", hf_chk, hf_w, hf_f)
 
     # 6. launchd_daemons
@@ -2115,23 +2418,24 @@ def build_spawn_simulations(artifacts: list[dict[str, Any]]) -> list[dict[str, A
 
 def build_scan(workspace: Path, home: Path, max_trace_files: int = 150) -> dict[str, Any]:
     from concurrent.futures import ThreadPoolExecutor
+    import harness_fleet
 
     t0 = time.monotonic()
     harnist_scan_cache: dict[str, Any] = {}
-    with ThreadPoolExecutor(max_workers=3) as pool:
+    with ThreadPoolExecutor(max_workers=4) as pool:
         f_rt = pool.submit(probe_runtimes, home)
         f_emp = pool.submit(probe_empirical_s3_s4, home, max_trace_files)
         f_pi = pool.submit(probe_personal_integrity, home, workspace, harnist_scan_cache)
+        f_s4 = pool.submit(harness_fleet._collect_s4_session_index, home)
         runtimes = f_rt.result()
         empirical_raw = f_emp.result()
         personal_integrity = f_pi.result()
+        s4_index = f_s4.result()
     suite_projects = probe_suite_repos(home)
     app_vs_cli = probe_app_vs_cli_dissection(home, runtimes)
     artifacts, shadow_conflicts, skill_drift, diagnostics = collect_artifacts(workspace, home, empirical_raw)
     epistemic_funnel = build_epistemic_funnel(artifacts)
     empirical_public = {k: v for k, v in empirical_raw.items() if not k.startswith("_")}
-
-    import harness_fleet
 
     s4_skill_calls = {r["name"]: int(r["calls_total"]) for r in empirical_public.get("top_skills") or []}
     for k, v in (empirical_raw.get("_skill_index") or {}).items():
@@ -2147,6 +2451,7 @@ def build_scan(workspace: Path, home: Path, max_trace_files: int = 150) -> dict[
         harnist_scan_cache=harnist_scan_cache or None,
         s4_skill_calls=s4_skill_calls,
         s4_mcp_calls=s4_mcp_calls,
+        precollected_s4_index=s4_index,
     )
 
     axis_rollups: dict[str, Any] = {}
@@ -2351,6 +2656,9 @@ def apply_nda_anonymization(report: dict[str, Any]) -> dict[str, Any]:
     if isinstance(report.get("fleet_health"), dict):
         import harness_fleet
         harness_fleet.anonymize_fleet_health(report["fleet_health"])
+    if isinstance(report.get("snapshot_diff"), dict):
+        import harness_diff
+        report["snapshot_diff"] = harness_diff.anonymize_snapshot_diff(report["snapshot_diff"])
     return report
 
 
@@ -2372,11 +2680,38 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--inject-html", help="Inject live scan JSON into offline Atlas HTML")
     parser.add_argument("--nda-safe", action="store_true", help="Anonymize private local paths and skill/MCP names for public demos")
     parser.add_argument("--max-trace-files", type=int, default=150, help="Max recent trace files parsed per runtime")
+    parser.add_argument("--diff-baseline", default=None, help="Optional baseline HSO scan JSON to compute Before/After snapshot_diff")
+    parser.add_argument("--diff-before-label", default="before-calibrated", help="Label for the baseline snapshot")
+    parser.add_argument("--diff-after-label", default="after-compiled", help="Label for the current snapshot")
+    parser.add_argument("--spawn-ab", default=None, help="Optional llm-assemble compare-receipts JSON to embed in snapshot_diff")
+    parser.add_argument("--save-snapshot-dir", default=None, help="Optional directory to archive timestamped raw scan snapshots")
     args = parser.parse_args(argv)
 
     workspace = Path(args.workspace).expanduser().resolve()
     home = Path.home().resolve()
     report = build_scan(workspace, home, max_trace_files=max(10, args.max_trace_files))
+    if args.save_snapshot_dir:
+        snap_dir = Path(args.save_snapshot_dir).expanduser()
+        snap_dir.mkdir(parents=True, exist_ok=True)
+        stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+        (snap_dir / f"scan-{stamp}.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    if args.diff_baseline:
+        import harness_diff
+        base_scan = json.loads(Path(args.diff_baseline).expanduser().read_text(encoding="utf-8"))
+        spawn_ab = (
+            json.loads(Path(args.spawn_ab).expanduser().read_text(encoding="utf-8"))
+            if args.spawn_ab
+            else None
+        )
+        report["snapshot_diff"] = harness_diff.compare_scans(
+            base_scan,
+            report,
+            before_label=args.diff_before_label,
+            after_label=args.diff_after_label,
+            spawn_ab=spawn_ab,
+        )
+
     if args.nda_safe:
         report = apply_nda_anonymization(report)
 

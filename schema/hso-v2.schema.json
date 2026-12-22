@@ -73,6 +73,10 @@
     "fleet_health": {
       "type": "object",
       "required": ["spaces", "summary", "global_vs_local", "axis_space_matrix", "epistemic_heatmaps", "spawn_matrix", "pipelines", "repositories"]
+    },
+    "snapshot_diff": {
+      "type": "object",
+      "required": ["schema_parity", "fleet_summary", "corpus_summary", "cell_deltas", "resolved_count", "new_regressions_count"]
     }
   }
 }
